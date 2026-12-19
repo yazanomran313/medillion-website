@@ -642,7 +642,7 @@ html.cursor-an:not(.ed-on) :is(input,textarea,select,[contenteditable]){cursor:a
      <button type="button" class="link-btn button-sm" id="backBtn" hidden><svg class="ph" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"/></svg>Zurück</button>
      <p class="rest caption-1" id="restZeit" aria-live="off"></p>
     </div>
-    <noscript><p class="body-3">Der Finanzbefund braucht JavaScript. Schreiben Sie mir gern direkt per WhatsApp: 0152 02623618.</p></noscript>
+    <noscript><p class="body-3">Der Finanzbefund braucht JavaScript. Schreiben Sie uns gern direkt per WhatsApp: 0152 02623618.</p></noscript>
    </div>
 
    <ul class="vertrauen caption-1">
@@ -677,7 +677,7 @@ html.cursor-an:not(.ed-on) :is(input,textarea,select,[contenteditable]){cursor:a
 <footer class="foot">
  <div class="wrap foot-grid">
   <p class="caption-2"><strong class="body-1">Medillion</strong><br>Finanzberatung für Ärzte, Berlin</p>
-  <nav class="caption-1" aria-label="Weitere Seiten"><a href="index.html">Startseite</a><a href="ueber-mich.html">Über mich</a><a href="index.html#impressum">Impressum</a><a href="index.html#datenschutz">Datenschutz</a><a href="index.html#erstinformation">Erstinformation</a></nav>
+  <nav class="caption-1" aria-label="Weitere Seiten"><a href="index.html">Startseite</a><a href="ueber-mich.html">Über uns</a><a href="index.html#impressum">Impressum</a><a href="index.html#datenschutz">Datenschutz</a><a href="index.html#erstinformation">Erstinformation</a></nav>
  </div>
 </footer>
 
@@ -1325,7 +1325,7 @@ function formHtml() {
  const k = s.kontakt, pills = [["de", "Deutsch"], ["ar", "Arabisch"], ["en", "Englisch"]].map(([v, l]) => `<label class="pill body-5"><input type="radio" name="sprache" value="${v}"${k.sprache === v ? " checked" : ""}><span>${l}</span></label>`).join("");
  return `<form class="gate" id="gate" novalidate>
   <h3 class="heading-5">Ihr Befund per E-Mail</h3>
-  <p class="body-6 gate-sub">Mit allen Werten zum Nachlesen. Danach melde ich mich für ein kostenloses Gespräch.</p>
+  <p class="body-6 gate-sub">Mit allen Werten zum Nachlesen. Danach melden wir uns für ein kostenloses Gespräch.</p>
   <div class="gate-felder">
    <div><label class="field body-5" for="vorname">Vorname</label><input class="input body-3" id="vorname" type="text" autocomplete="given-name" maxlength="40" value="${esc(k.vorname)}" aria-describedby="vornameErr"><p class="err caption-2" id="vornameErr" hidden>Bitte geben Sie Ihren Vornamen ein.</p></div>
    <div><label class="field body-5" for="nachname">Nachname</label><input class="input body-3" id="nachname" type="text" autocomplete="family-name" maxlength="40" value="${esc(k.nachname)}" aria-describedby="nachnameErr"><p class="err caption-2" id="nachnameErr" hidden>Bitte geben Sie Ihren Nachnamen ein.</p></div>
@@ -1336,13 +1336,13 @@ function formHtml() {
   <input class="hp" id="hp" name="firma" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
   <button class="btn btn-mint button-lg send" type="submit">${ICON.mail}<span>Befund per E-Mail erhalten</span></button>
   <p class="err caption-2" id="sendErr" role="alert" hidden></p>
-  <p class="note caption-2">Mit dem Klick erhalten Sie Ihren Befund per E-Mail. Ich melde mich danach einmal per Telefon oder E-Mail, um ein kostenloses Gespräch zu vereinbaren. Ihre Angaben nutze ich nur dafür. Widersprechen können Sie jederzeit mit einer kurzen Nachricht. <a href="index.html#datenschutz">Datenschutzerklärung</a></p>
+  <p class="note caption-2">Mit dem Klick erhalten Sie Ihren Befund per E-Mail. Wir melden uns danach einmal per Telefon oder E-Mail, um ein kostenloses Gespräch zu vereinbaren. Ihre Angaben nutze ich nur dafür. Widersprechen können Sie jederzeit mit einer kurzen Nachricht. <a href="index.html#datenschutz">Datenschutzerklärung</a></p>
  </form>`;
 }
 function erfolgHtml() {
  return `<div class="gate erfolg" role="status">
   <p class="sent">${ICON.ok}<span>Ihr Befund ist unterwegs an ${esc(s.gesendetAn)}.</span></p>
-  <p class="body-6 gate-sub">Kommt er in ein paar Minuten nicht an, schauen Sie bitte im Spam-Ordner nach. Ich melde mich in den nächsten Tagen bei Ihnen.</p>
+  <p class="body-6 gate-sub">Kommt er in ein paar Minuten nicht an, schauen Sie bitte im Spam-Ordner nach. Wir melden uns in den nächsten Tagen bei Ihnen.</p>
   <a class="btn btn-mint button-md" href="${KALENDER}" target="_blank" rel="noopener">${ICON.kalender}<span>Lieber direkt einen Termin buchen</span></a>
   ${s.gesendetWert != null && s.gesendetWert !== rechne(s.a).wert ? `<button type="button" class="link-btn button-sm" data-neu-senden>${ICON.mail}Aktualisierten Befund noch einmal senden</button>` : ""}
  </div>`;
@@ -1352,7 +1352,7 @@ function ersatzHtml(grund) {
  const text = `Hallo Herr Omran, ich habe den Finanzbefund gemacht: Wert ${r.wert} von 100. Ich möchte ihn gern besprechen. ${[k.vorname, k.nachname].filter(Boolean).join(" ")}`.trim();
  return `<div class="gate ersatz" role="alert">
   <p class="sent warn">${ICON.info}<span>${esc(grund)}</span></p>
-  <p class="body-6 gate-sub">Ihr Befund bleibt hier gespeichert. Schreiben Sie mir kurz, oder buchen Sie direkt einen Termin.</p>
+  <p class="body-6 gate-sub">Ihr Befund bleibt hier gespeichert. Schreiben Sie uns kurz, oder buchen Sie direkt einen Termin.</p>
   <div class="gate-knoepfe"><a class="btn btn-mint button-md" href="https://wa.me/${KONTAKT.wa}?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">${ICON.wa}<span>Per WhatsApp schreiben</span></a>
   <a class="btn btn-outline-hell button-md" href="${KALENDER}" target="_blank" rel="noopener">${ICON.kalender}<span>Termin buchen</span></a></div>
   <button type="button" class="link-btn button-sm" data-nochmal>Noch einmal versuchen</button>
