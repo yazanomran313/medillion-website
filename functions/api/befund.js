@@ -61,10 +61,10 @@ function pruefe(d) {
  const antworten = {};
  if (d.antworten && typeof d.antworten === "object") for (const [a, v] of Object.entries(d.antworten).slice(0, 40)) if (/^[a-z_]{2,20}$/.test(a) && typeof v === "string" && /^[a-z0-9_<>\-]{1,15}$/.test(v)) antworten[a] = v;
  const zusammenfassung = (Array.isArray(d.zusammenfassung) ? d.zusammenfassung : []).slice(0, 30)
-  .filter(z => Array.isArray(z) && typeof z[0] === "string" && typeof z[1] === "string").map(z => [z[0].slice(0, 60), z[1].slice(0, 80)]);
+  .filter(z => Array.isArray(z) && typeof z[0] === "string" && typeof z[1] === "string").map(z => [z[0].slice(0, 60), z[1].slice(0, 80), ganz(z[2], 1, 4)]);
  const link = typeof d.link === "string" && LINK_RE.test(d.link) ? d.link : "https://www.medillion.de/befund";
  return {ok: true, vorname, nachname, email, tel, sprache, wert, stufe: e.stufe, bereiche, luecken,
-  quote: ganz(e.quote, 0, 400), luecke: ganz(e.luecke, 0, 1e6), rAlter: ganz(e.rAlter, 40, 80), antworten, zusammenfassung, link,
+  quote: ganz(e.quote, 0, 400), lage: LAGE[e.lage] ? e.lage : null, luecke: ganz(e.luecke, 0, 1e6), rAlter: ganz(e.rAlter, 40, 80), antworten, zusammenfassung, link,
   dauer: ganz(d.dauer, 0, 86400), version: typeof d.v === "string" ? d.v.slice(0, 20) : ""};
 }
 
@@ -103,36 +103,121 @@ ${x.luecken.length ? `<h2 style="margin:28px 0 12px;font-size:20px;line-height:2
  return {html, text};
 }
 
+const LAGE = {darunter: "unter dem Durchschnitt seiner Gruppe", bereich: "im Durchschnitt seiner Gruppe", darueber: "über dem Durchschnitt seiner Gruppe"};
+const TEIL_NAME = {1: "Person", 2: "Beruf", 3: "Vermögen", 4: "Absicherung"};
+// Einstiegsfragen fürs Erstgespräch (B1), je Lücke
+const FRAGE_B1 = {
+ bu_fehlt: "Was passiert mit Ihrem Einkommen, wenn Sie ab morgen ein Jahr nicht arbeiten können?",
+ bu_fehlt_op: "Was passiert mit Ihrem Einkommen, wenn Sie ab morgen ein Jahr nicht arbeiten können?",
+ bu_hoehe: "Wann wurde Ihre BU-Rente zuletzt an Ihr Gehalt angepasst?",
+ bu_niedrig: "Wann wurde Ihre BU-Rente zuletzt an Ihr Gehalt angepasst?",
+ ktg: "Ab welchem Tag bekommen Sie heute Geld, wenn Sie länger krank sind?",
+ ktg_praxis: "Wer zahlt die Praxiskosten, wenn Sie sechs Wochen krank sind?",
+ familie_nein: "Wer wäre finanziell betroffen, wenn Ihnen etwas zustößt?",
+ familie_teil: "Reicht die heutige Absicherung, damit Ihre Familie die Wohnung halten kann?",
+ haftung: "Kennen Sie die Deckungssumme Ihrer Berufshaftpflicht?",
+ praxis_ausfall: "Wie lange trägt sich die Praxis, wenn Sie drei Monate ausfallen?",
+ haende: "Wäre Ihr Einkommen gesichert, wenn Sie wegen einer Handverletzung nicht mehr operieren können?",
+ dispo: "Wofür nutzen Sie den Dispo gerade, und was kostet er Sie im Jahr?",
+ ruecklage: "Wie viele Monatsausgaben könnten Sie heute aus der Rücklage zahlen?",
+ sparquote: "Wohin fließt das Geld, das am Monatsende übrig bleibt?",
+ rente: "Mit wie viel Netto im Monat wollen Sie im Ruhestand leben?",
+ rente_kurz: "Mit wie viel Netto im Monat wollen Sie im Ruhestand leben?",
+ konto: "Was hält Sie davon ab, das Geld auf dem Konto anzulegen?"
+};
+
+// Einheiten, damit kurze Antworten allein verständlich sind
+const EINHEIT = {"Einkommen": " brutto im Jahr", "Sparrate": " im Monat", "Rücklage": " Monatsausgaben", "BU-Rente": " im Monat"};
+const mitEinheit = (f, a) => a && EINHEIT[f] && /\d/.test(a) ? a + EINHEIT[f] : a;
+
+function antwortVon(x, kurz) {
+ const z = x.zusammenfassung.find(z => z[0] === kurz);
+ return z && z[1] ? z[1] : null;
+}
+
+// Ein Satz, der sagt, wer der Kunde ist
+function kurzprofil(x) {
+ const a = k => antwortVon(x, k);
+ const beruf = [a("Position"), a("Fachrichtung"), a("Arbeitgeber")].filter(Boolean).join(", ");
+ const klein = t => t ? t.charAt(0).toLowerCase() + t.slice(1) : t;
+ const al = a("Alter");
+ const alter = !al ? null : al.includes("oder älter") ? al.replace(" oder älter", " Jahre oder älter") : klein(al) + " Jahre";
+ const person = [alter, klein(a("Familie"))].filter(Boolean).join(", ");
+ const geld = [a("Einkommen") ? `verdient ${klein(mitEinheit("Einkommen", a("Einkommen")))}` : null,
+  a("Sparrate") ? `spart ${klein(mitEinheit("Sparrate", a("Sparrate")))}` : null,
+  a("Vermögen") ? `Vermögen ${klein(a("Vermögen"))}` : null].filter(Boolean).join(", ");
+ const gross = t => t.charAt(0).toUpperCase() + t.slice(1);
+ return [beruf, person, geld].filter(Boolean).map(gross).join(". ") + ".";
+}
+
+function waText(x) {
+ const n = x.luecken.length;
+ return `Hallo ${x.vorname} ${x.nachname}, hier ist Yazan Omran von Medillion. Danke für Ihren Finanzbefund. ` +
+  `Ihr Wert liegt bei ${x.wert} von 100` + (n ? `, und ich sehe ${n === 1 ? "eine Lücke" : n + " Lücken"}, die ich mir mit Ihnen genauer ansehen würde.` : ".") +
+  ` Passt Ihnen diese Woche ein kurzes Telefonat von 20 Minuten? Wann erreiche ich Sie am besten?`;
+}
+
 function hinweisMail(x) {
- const wa = `https://wa.me/${x.tel.slice(1)}`;
- const zeile = (k, v) => `<tr><td style="padding:6px 12px 6px 0;color:#4E5D75;white-space:nowrap;vertical-align:top">${esc(k)}</td><td style="padding:6px 0;color:#16335F">${v}</td></tr>`;
- const html = `<div style="font-family:Segoe UI,Helvetica,Arial,sans-serif;font-size:15px;line-height:22px;color:#16335F">
-<p style="margin:0 0 12px"><strong>Neue Befund-Anfrage</strong> vom ${heute()}</p>
+ const wa = `https://wa.me/${x.tel.slice(1)}?text=${encodeURIComponent(waText(x))}`;
+ const C = {text: "#16335F", grau: "#4E5D75", linie: "#E3E8F0", mint: "#1FA37A", hell: "#F4F7FB"};
+ const zeile = (k, v) => `<tr><td style="padding:5px 14px 5px 0;color:${C.grau};white-space:nowrap;vertical-align:top">${esc(k)}</td><td style="padding:5px 0;color:${C.text}">${v}</td></tr>`;
+ const kopf = t => `<p style="margin:22px 0 6px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:${C.grau}"><strong>${esc(t)}</strong></p>`;
+ const balken = (p, m) => { const w = Math.round(p / m * 100); return `<span style="white-space:nowrap"><span style="display:inline-block;width:90px;height:8px;background:${C.linie};border-radius:4px;vertical-align:middle"><span style="display:block;width:${w}%;height:8px;background:${w >= 70 ? C.mint : w >= 45 ? "#E0A526" : "#D9534F"};border-radius:4px"></span></span> ${p} von ${m}</span>`; };
+ const selbst = antwortVon(x, "Einschätzung");
+ const teile = [1, 2, 3, 4].map(t => [t, x.zusammenfassung.filter(z => z[2] === t && z[0] !== "Einschätzung")]).filter(([, l]) => l.length);
+ const ohneTeil = x.zusammenfassung.filter(z => !z[2] && z[0] !== "Einschätzung");
+ const fragen = [...new Set(x.luecken.map(l => FRAGE_B1[l.id]).filter(Boolean))];
+ const knopf = (href, t, farbe) => `<a href="${esc(href)}" style="display:inline-block;margin:0 8px 8px 0;padding:10px 16px;border-radius:8px;background:${farbe};color:#fff;text-decoration:none;font-weight:600">${t}</a>`;
+
+ return `<div style="font-family:Segoe UI,Helvetica,Arial,sans-serif;font-size:15px;line-height:22px;color:${C.text};max-width:640px">
+<p style="margin:0 0 4px;color:${C.grau}">Neue Befund-Anfrage vom ${heute()}${x.dauer ? `, ausgefüllt in ${Math.max(1, Math.round(x.dauer / 60))} Minuten` : ""}</p>
+<p style="margin:0 0 6px;font-size:22px;line-height:28px"><strong>${esc(x.vorname)} ${esc(x.nachname)}</strong></p>
+<p style="margin:0 0 14px">${esc(kurzprofil(x))}</p>
+<p style="margin:0 0 6px">${knopf(wa, "WhatsApp mit Text öffnen", "#25A35A")}${knopf("tel:" + x.tel, "Anrufen", C.text)}${knopf("mailto:" + x.email, "E-Mail", C.grau)}</p>
 <table cellpadding="0" cellspacing="0">
-${zeile("Name", `${esc(x.vorname)} ${esc(x.nachname)}`)}
-${zeile("Handy", `<a href="tel:${esc(x.tel)}">${esc(x.tel)}</a> · <a href="${esc(wa)}">WhatsApp</a>`)}
-${zeile("E-Mail", `<a href="mailto:${esc(x.email)}">${esc(x.email)}</a>`)}
-${zeile("Sprache", esc(SPRACHE[x.sprache] || "keine Angabe"))}
-${zeile("Wert", `<strong>${x.wert} von 100</strong>, ${esc(x.stufe)}`)}
-${x.bereiche.map(([id, p, m]) => zeile(BEREICH_NAME[id], `${p} von ${m}`)).join("")}
-${x.quote !== null ? zeile("Ruhestand", `${x.quote} % des Nettos${x.luecke ? `, Lücke rund ${euro(x.luecke)} im Monat` : ""}`) : ""}
+${zeile("Handy", esc(x.tel))}
+${zeile("E-Mail", esc(x.email))}
+${zeile("Gesprächssprache", `<strong>${esc(SPRACHE[x.sprache] || "keine Angabe")}</strong>`)}
 </table>
-<p style="margin:16px 0 4px"><strong>Lücken</strong></p>
-<ol style="margin:0;padding-left:20px">${x.luecken.map(l => `<li>${esc(LUECKEN[l.id].titel)}: ${esc(fuelle(LUECKEN[l.id].text, l))}</li>`).join("")}</ol>
-<p style="margin:16px 0 4px"><strong>Antworten</strong></p>
-<table cellpadding="0" cellspacing="0">${x.zusammenfassung.map(([f, a]) => zeile(f, esc(a))).join("")}</table>
-<p style="margin:16px 0 0"><a href="${esc(x.link)}">Befund öffnen</a>${x.dauer ? ` · ausgefüllt in ${Math.round(x.dauer / 6) / 10} Minuten` : ""}</p>
+
+${kopf("Ergebnis")}
+<table cellpadding="0" cellspacing="0" style="width:100%;background:${C.hell};border-radius:10px"><tr><td style="padding:14px 16px">
+<p style="margin:0 0 8px;font-size:20px"><strong>${x.wert} von 100</strong> · ${esc(x.stufe)}</p>
+<table cellpadding="0" cellspacing="0">${x.bereiche.map(([id, p, m]) => zeile(BEREICH_NAME[id], balken(p, m))).join("")}</table>
+${selbst ? `<p style="margin:10px 0 0">Selbsteinschätzung vorher: <strong>${esc(selbst)}</strong>. Guter Einstieg: Wie passt das zum Ergebnis?</p>` : ""}
+${x.quote !== null ? `<p style="margin:6px 0 0">Ruhestand${x.rAlter ? ` mit ${x.rAlter}` : ""}: rund <strong>${x.quote} %</strong> des heutigen Nettos${x.luecke ? `, Lücke rund <strong>${euro(x.luecke)}</strong> im Monat` : ""}.</p>` : ""}
+${x.lage ? `<p style="margin:6px 0 0">Einkommen liegt ${LAGE[x.lage]}.</p>` : ""}
+</td></tr></table>
+
+${x.luecken.length ? kopf("Größte Lücken") + `<ol style="margin:0;padding-left:20px">${x.luecken.map(l => `<li style="margin:0 0 6px"><strong>${esc(LUECKEN[l.id].titel)}</strong>: ${esc(fuelle(LUECKEN[l.id].text, l))}</li>`).join("")}</ol>` : ""}
+
+${fragen.length ? kopf("Für dein Erstgespräch") + `<ol style="margin:0;padding-left:20px">${fragen.map(f => `<li style="margin:0 0 4px">${esc(f)}</li>`).join("")}</ol>
+<p style="margin:8px 0 0;color:${C.grau}">Ziel: Termin für B1 vereinbaren, am besten innerhalb von 24 Stunden.</p>` : ""}
+
+${kopf("Alle Antworten")}
+${teile.map(([t, l]) => `<p style="margin:10px 0 2px"><strong>${TEIL_NAME[t]}</strong></p><table cellpadding="0" cellspacing="0">${l.map(([f, a]) => zeile(f, esc(mitEinheit(f, a) || "keine Angabe"))).join("")}</table>`).join("")}
+${ohneTeil.length ? `<table cellpadding="0" cellspacing="0">${ohneTeil.map(([f, a]) => zeile(f, esc(mitEinheit(f, a) || "keine Angabe"))).join("")}</table>` : ""}
+
+<p style="margin:20px 0 0;padding-top:12px;border-top:1px solid ${C.linie}"><a href="${esc(x.link)}">Befund so öffnen, wie der Kunde ihn sieht</a> · Kontakt und Deal liegen im Brevo-CRM.</p>
 </div>`;
- return html;
+}
+
+function betreff(x) {
+ const a = k => antwortVon(x, k);
+ const wer = [a("Position"), a("Fachrichtung")].filter(Boolean).join(" ");
+ return `Neuer Lead: ${x.vorname} ${x.nachname}${wer ? ", " + wer : ""} · Wert ${x.wert}`;
 }
 
 function notiz(x) {
- return [`Finanzbefund vom ${heute()}: ${x.wert} von 100 (${x.stufe})`,
+ const teile = [1, 2, 3, 4].map(t => [t, x.zusammenfassung.filter(z => z[2] === t)]).filter(([, l]) => l.length);
+ return [`Finanzbefund vom ${heute()}: ${x.wert} von 100 (${x.stufe})`, kurzprofil(x),
   ...x.bereiche.map(([id, p, m]) => `${BEREICH_NAME[id]}: ${p} von ${m}`),
-  x.quote !== null ? `Ruhestand: ${x.quote} % des Nettos` : "",
+  x.quote !== null ? `Ruhestand: ${x.quote} % des Nettos${x.luecke ? `, Lücke ${euro(x.luecke)} im Monat` : ""}` : "",
+  x.lage ? `Einkommen ${LAGE[x.lage]}` : "",
   `Gesprächssprache: ${SPRACHE[x.sprache] || "keine Angabe"}`, "",
   "Lücken:", ...x.luecken.map((l, i) => `${i + 1}. ${LUECKEN[l.id].titel}: ${fuelle(LUECKEN[l.id].text, l)}`), "",
-  "Antworten:", ...x.zusammenfassung.map(([f, a]) => `${f}: ${a}`), "", `Befund: ${x.link}`].filter(z => z !== null).join("\n");
+  "Fragen fürs Erstgespräch:", ...[...new Set(x.luecken.map(l => FRAGE_B1[l.id]).filter(Boolean))].map(f => "- " + f), "",
+  ...teile.flatMap(([t, l]) => [`${TEIL_NAME[t]}:`, ...l.map(([f, a]) => `  ${f}: ${mitEinheit(f, a)}`)]), "", `Befund: ${x.link}`].join("\n");
 }
 
 async function brevo(env, pfad, methode, body) {
@@ -204,7 +289,7 @@ export async function onRequestPost({request, env, waitUntil}) {
   brevo(env, "/smtp/email", "POST", {sender: von, to: [{email: x.email, name: `${x.vorname} ${x.nachname}`}], replyTo: antwort,
    subject: `Ihr Finanzbefund: ${x.wert} von 100`, htmlContent: html, textContent: text, tags: ["finanzbefund"]}),
   brevo(env, "/smtp/email", "POST", {sender: von, to: [{email: env.MAIL_AN}], replyTo: {email: x.email, name: `${x.vorname} ${x.nachname}`},
-   subject: `Neue Befund-Anfrage: ${x.vorname} ${x.nachname}, Wert ${x.wert}`, htmlContent: hinweisMail(x), tags: ["befund-hinweis"]})
+   subject: betreff(x), htmlContent: hinweisMail(x), tags: ["befund-hinweis"]})
  ]);
  waitUntil(crm(env, x).catch(() => null));
  const arztOk = arzt.status === "fulfilled" && arzt.value.ok;

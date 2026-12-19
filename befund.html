@@ -1508,9 +1508,9 @@ function bindeForm() {
   const daten = {
    v: VERSION, kontakt, hp: $("#hp", f).value, dauer: s.t0 && s.tErg ? Math.round((s.tErg - s.t0) / 1e3) : null,
    antworten: s.a,
-   ergebnis: {wert: r.wert, stufe: r.stufe, bereiche: r.bereiche.map(B => [B.id, B.punkte, B.max]), quote: Math.round(r.quote * 100), luecke: Math.round(r.luecke), rAlter: r.rAlter,
+   ergebnis: {wert: r.wert, stufe: r.stufe, bereiche: r.bereiche.map(B => [B.id, B.punkte, B.max]), quote: Math.round(r.quote * 100), lage: lage(norm(s.a), vergleich(norm(s.a))), luecke: Math.round(r.luecke), rAlter: r.rAlter,
     luecken: lk.map(x => ({id: x.id, b1: x.b1 ?? null, b2: x.b2 ?? null, p1: x.p1 ?? null}))},
-   zusammenfassung: fragenListe().filter(x => !FRAGE[x.slice(2)].nur).map(x => { const fr = FRAGE[x.slice(2)]; return [fr.kurz, LABEL[fr.id][s.a[fr.id]] || ""]; }),
+   zusammenfassung: fragenListe().filter(x => !FRAGE[x.slice(2)].nur).map(x => { const fr = FRAGE[x.slice(2)]; return [fr.kurz, LABEL[fr.id][s.a[fr.id]] || "", fr.teil]; }),
    link: befundLink()
   };
   btn.disabled = true; lbl.textContent = "Befund wird gesendet"; err.hidden = true;
