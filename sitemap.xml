@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://www.medillion.de/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.medillion.de/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.medillion.de/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.medillion.de/"/>
+  </url>
+  <url>
+    <loc>https://www.medillion.de/de/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.medillion.de/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.medillion.de/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.medillion.de/"/>
+  </url>
+  <url>
+    <loc>https://www.medillion.de/ueber-mich</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.medillion.de/ueber-mich"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.medillion.de/de/ueber-mich"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.medillion.de/ueber-mich"/>
+  </url>
+  <url>
+    <loc>https://www.medillion.de/de/ueber-mich</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.medillion.de/ueber-mich"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.medillion.de/de/ueber-mich"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.medillion.de/ueber-mich"/>
+  </url>
+  <url>
+    <loc>https://www.medillion.de/befund</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.medillion.de/befund"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.medillion.de/de/befund"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.medillion.de/befund"/>
+  </url>
+  <url>
+    <loc>https://www.medillion.de/de/befund</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.medillion.de/befund"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.medillion.de/de/befund"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.medillion.de/befund"/>
+  </url>
+</urlset>
