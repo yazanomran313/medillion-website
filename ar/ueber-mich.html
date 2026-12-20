@@ -12,7 +12,7 @@
 <meta content="كان أول عميل لي والدي، رئيس قسم جراحة الأوعية الدموية الذي تلقّى استشارات خاطئة. واليوم أساعد الأطباء العرب على بناء الثروة وتوفير التكاليف." property="og:description"/>
 <meta content="summary" name="twitter:card"/>
 <meta content="#16335F" name="theme-color"/>
-<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2316335F'/%3E%3Cpath d='M9 36h11l5-13 8 22 6-15 3 6h12' fill='none' stroke='%2343D0B1' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" rel="icon"/>
+
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "لماذا أسّست Medillion؟", "acceptedAnswer": {"@type": "Answer", "text": "لأنني شعرت بخيبة أمل عميقة حين رأيت والدي يخسر أمواله التي تعب في جمعها بسبب استشارات خاطئة. كان يظن أنه اتخذ قرارات جيدة، مثل خطة الادخار لي ولأختي، لكنها تبيّنت في النهاية قرارًا خاطئًا تمامًا. وأريد أن أجنّبك هذا الألم بالذات، عبر استشارة مالية قائمة على الأدلة."}}, {"@type": "Question", "name": "كيف تتقاضى أجرك؟", "acceptedAnswer": {"@type": "Answer", "text": "لا تدفع مقابل الاستشارة شيئًا. وإذا أبرمت عقدًا عن طريقنا، تدفع لنا شركة التأمين عمولة. هذا هو الاتفاق مع شركات التأمين، وأوضحه لك بصراحة قبل أن توقّع."}}, {"@type": "Question", "name": "مع أي شركات تأمين تعمل؟", "acceptedAnswer": {"@type": "Answer", "text": "بصفتنا وسطاء تأمين مرخّصين وفق المادة 34d، نعمل مع أغلب الشركات في ألمانيا. وما نوصيك به يعتمد على نسبة السعر إلى الخدمة التي تناسبك. ولا تملك أي شركة تأمين حصة فينا، لأن الاستشارة المستقلة تهمّنا."}}, {"@type": "Question", "name": "وماذا لو كان كل شيء عندي على ما يرام؟", "acceptedAnswer": {"@type": "Answer", "text": "سيسعدني ذلك، لكنه نادر. هكذا ظن أغلب عملائي في البداية، حتى أريتهم بالأرقام أين يمكنهم التحسّن بوضوح. وإن كان كل شيء عندك على ما يرام فعلًا، أقول لك ذلك بصراحة. فالأمر يتعلق بك، لا بربحي."}}, {"@type": "Question", "name": "هل تقدّم الاستشارة بالعربية فقط؟", "acceptedAnswer": {"@type": "Answer", "text": "لا. أتحدث الألمانية والعربية والإنجليزية بطلاقة."}}, {"@type": "Question", "name": "أين تجري الاستشارة؟", "acceptedAnswer": {"@type": "Answer", "text": "عن بُعد عبر Google Meet، أو وجهًا لوجه في برلين وما حولها."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "يزن عمران", "jobTitle": "مستشار مالي للأطباء", "worksFor": {"@type": "Organization", "name": "Medillion"}, "knowsLanguage": ["de", "ar", "en"], "workLocation": {"@type": "Place", "address": {"@type": "PostalAddress", "addressLocality": "Berlin", "addressCountry": "DE"}}}</script>
 <style>
@@ -518,36 +518,23 @@ html :lang(ar){letter-spacing:0}
 
 /* Dunkle Abschnitte ohne eigene Fläche, damit das Raster der Seite durchläuft */
 main,.u-hero,.tagline,.u-ablauf{background-color:transparent}
-
-/* 7 Eigener Cursor: nur am Desktop mit Maus, nicht bei "Bewegung reduzieren".
-   Der normale Cursor verschwindet erst, wenn das Skript läuft (Klasse cursor-an).
-   Über Text zum Markieren und in Eingabefeldern bleibt der normale Text-Cursor. */
-html.cursor-an:not(.ed-on),html.cursor-an:not(.ed-on) *{cursor:none!important}
-/* Über Buchstaben zeigt das Skript den normalen Text-Cursor (Klasse cur-text), in Eingabefeldern gilt immer der normale */
-html.cursor-an.cur-text:not(.ed-on),html.cursor-an.cur-text:not(.ed-on) *{cursor:text!important}
-html.cursor-an:not(.ed-on) :is(input,textarea,select,[contenteditable]){cursor:auto!important}
-.cur{position:fixed;top:0;left:0;z-index:1000;pointer-events:none;color:#fff;transition:color .2s ease-out}
-.cur.hell{color:#16335F}
-.cur-punkt,.cur-ring{position:absolute;top:0;left:0;will-change:transform;transition:opacity .2s ease-out}
-.cur-punkt{width:4px;height:4px;border-radius:50%;background:currentColor}
-.cur-ring{width:24px;height:24px}
-.cur-ring svg{display:block;width:24px;height:24px;overflow:visible;transition:transform .2s ease-out}
-.cur-ring circle{fill:none;stroke:currentColor;stroke-width:1;stroke-opacity:.7;vector-effect:non-scaling-stroke}
-.cur.aktiv .cur-ring svg{transform:scale(1.5)}
-.cur.weg .cur-punkt,.cur.weg .cur-ring,.cur.text .cur-punkt,.cur.text .cur-ring,.ed-on .cur{opacity:0}
 </style>
-<style>
-/* Sprachwahl: zwei Flaggen, immer genau in der Mitte der Leiste, in beiden Sprachen gleich (i18n/bauen.py) */
+<link href="/favicon-48.png" rel="icon" sizes="48x48" type="image/png"/><link href="/icon-192.png" rel="icon" sizes="192x192" type="image/png"/><link href="/apple-touch-icon.png" rel="apple-touch-icon"/><style>
+/* Sprachwahl als Text „DE | عربي“, immer genau in der Mitte der Leiste, in beiden Sprachen gleich (i18n/bauen.py) */
 .nav,.top-in{position:relative}
 .sprache{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:2px;direction:ltr;z-index:1}
-.sprache a{display:grid;place-items:center;width:32px;height:32px;border-radius:8px;opacity:.5;transition:opacity .3s cubic-bezier(.22,1,.36,1)}
-.sprache a[aria-current="true"]{opacity:1}
+.sprache a{display:grid;place-items:center;min-width:40px;height:32px;padding:0 8px;border-radius:8px;color:#F4F7FB;font-size:14px;line-height:20px;font-weight:600;text-decoration:none;opacity:.6;transition:opacity .3s cubic-bezier(.22,1,.36,1)}
+.sprache a[lang="ar"]{font-family:"Plex Arabic",var(--font),sans-serif}
+.sprache a[aria-current="true"]{opacity:1;color:#43D0B1}
 .sprache a:focus-visible{outline:2px solid #43D0B1;outline-offset:1px;opacity:1}
-.sprache img,.sprache svg{display:block;width:24px;height:16px;border-radius:3px;box-shadow:0 0 0 1px rgba(244,247,251,.3)}
-.sprache a[aria-current="true"] img,.sprache a[aria-current="true"] svg{box-shadow:0 0 0 2px #43D0B1}
+.sprache .trenner{width:1px;height:16px;background:rgba(244,247,251,.35)}
 @media (hover:hover){.sprache a:hover{opacity:.9}}
 @media (max-width:479px){.nav .nav-link{display:none}}
 @media (min-width:768px){.top-in{justify-content:flex-end}}
+/* Logo (20.12.2026): Zeichen in der Leiste, Siegel im Fuß */
+.mark img,.marke img{display:block;width:28px;height:28px}
+.foot-siegel{display:block;width:96px;height:96px;margin-bottom:16px}
+@media (max-width:359px){.mark img{display:none}}
 
 /* Arabisch, rechts nach links (i18n/bauen.py) */
 @font-face{font-family:"Plex Arabic";src:url(../fonts/plex-arabic-400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
@@ -570,10 +557,10 @@ html[lang="ar"] :is([class*="caption-"],[class*="title-"]){line-height:1.6}
 <header class="nav-wrap">
 <nav aria-label="القائمة الرئيسية" class="nav">
 <a aria-label="Medillion، إلى الصفحة الرئيسية" class="mark body-1" href="index.html">
-<svg aria-hidden="true" viewbox="0 0 40 20"><path d="M1 12h10l3-7 5 13 4-10 2 4h14"></path></svg>
+<img alt="" height="28" src="../logo-zeichen.webp" width="28"/>
 <span>Medillion</span>
 </a>
-<div aria-label="اللغة" class="sprache" role="group"><a aria-label="Deutsch" href="../ueber-mich.html" hreflang="de" lang="de"><svg aria-hidden="true" focusable="false" preserveaspectratio="none" viewbox="0 0 5 3"><path d="M0 0h5v1H0z" fill="#000"></path><path d="M0 1h5v1H0z" fill="#DD0000"></path><path d="M0 2h5v1H0z" fill="#FFCE00"></path></svg></a><a aria-current="true" aria-label="العربية" href="ueber-mich.html" hreflang="ar" lang="ar"><img alt="" height="16" src="../flagge-ar.webp" width="24"/></a></div><a aria-current="page" class="nav-link body-5" href="ueber-mich.html">من أنا</a> <a class="btn btn-befund button-sm" href="befund.html">ابدأ التشخيص</a>
+<div aria-label="اللغة" class="sprache" role="group"><a aria-label="DE, Deutsch" href="../ueber-mich.html" hreflang="de" lang="de">DE</a><span aria-hidden="true" class="trenner"></span><a aria-current="true" href="ueber-mich.html" hreflang="ar" lang="ar">عربي</a></div><a aria-current="page" class="nav-link body-5" href="ueber-mich.html">من أنا</a> <a class="btn btn-befund button-sm" href="befund.html">ابدأ التشخيص</a>
 </nav>
 </header>
 <main id="start">
@@ -628,7 +615,7 @@ html[lang="ar"] :is([class*="caption-"],[class*="title-"]){line-height:1.6}
 <div>
 <p class="jahr caption-1">2024</p>
 <h3 class="heading-5">أول عميل لي كان والدي</h3>
-<p class="body-3 muted">والدي قدوتي، وهو رئيس قسم جراحة الأوعية الدموية. كان أول عميل لي. وقبل ذلك خسر أكثر من 10,000 يورو بسبب استشارات خاطئة. كان ذلك مؤلمًا، لكنه أثبت لي أمرًا واحدًا: السوق يحتاج إلى استشارة مهنية، خاصة للأطباء القادمين من البلدان العربية. ومنذ ذلك الحين أفعل هذا بالضبط للأطباء الذين ينقذون الأرواح كل يوم.</p>
+<p class="body-3 muted">والدي قدوتي، وهو رئيس قسم <span dir="ltr" lang="de">(Chefarzt)</span> جراحة الأوعية الدموية. كان أول عميل لي. وقبل ذلك خسر أكثر من 10,000 يورو بسبب استشارات خاطئة. كان ذلك مؤلمًا، لكنه أثبت لي أمرًا واحدًا: السوق يحتاج إلى استشارة مهنية، خاصة للأطباء القادمين من البلدان العربية. ومنذ ذلك الحين أفعل هذا بالضبط للأطباء الذين ينقذون الأرواح كل يوم.</p>
 </div>
 <figure><div class="foto foto-32" data-foto="vater"><img alt="يزن عمران مع والده" data-foto-img="" decoding="async" height="867" loading="lazy" src="../vater-quer.webp" width="1300"/></div><figcaption class="caption-2 muted">مع والدي، رئيس القسم وأول عملائي</figcaption></figure>
 </li>
@@ -659,7 +646,7 @@ html[lang="ar"] :is([class*="caption-"],[class*="title-"]){line-height:1.6}
 <div class="wrap">
 <h2 class="heading-2" id="f-h">ماذا يستفيد عملائي</h2>
 <p class="unter body-7 muted">تكاليف أقل، وحماية أفضل، وثروة تُبنى.</p>
-<ul class="erfolg-grid"><li class="erfolg"><span class="chip caption-3">تكاليف أقل</span><p class="wert"><bdi dir="ltr">−172 €</bdi> شهريًا</p><p class="body-3 muted">رئيس قسم ربّ أسرة: تأمين العجز المهني والحوادث والمسؤولية المدنية والسيارتين صار أرخص، بالتغطية نفسها أو بتغطية أفضل.</p><p class="vn caption-1"><span class="vn-alt"><span class="vh">قبل: </span>493 €</span><span aria-hidden="true">←</span><span class="vn-neu"><span class="vh">بعد: </span>321 €</span></p></li><li class="erfolg"><span class="chip caption-3">تكاليف أقل</span><p class="wert"><bdi dir="ltr">−78 €</bdi> شهريًا</p><p class="body-3 muted">والدي: تأميناته القائمة صارت أرخص بالتغطية نفسها أو بتغطية أفضل، وفوق ذلك حصل لأول مرة على معاش في حال العجز المهني، والعائلة كلها مؤمَّنة ضد الحوادث.</p><p class="vn caption-1"><span class="vn-alt"><span class="vh">قبل: </span>324 €</span><span aria-hidden="true">←</span><span class="vn-neu"><span class="vh">بعد: </span>246 €</span></p></li><li class="erfolg"><span class="chip caption-3">ثروة تُبنى</span><p class="wert">1,050 € شهريًا</p><p class="body-3 muted">رئيس قسم ربّ أسرة: بدأ بناء الثروة للوالدين والأطفال الثلاثة. ولم يكن لديه من قبل أي ادخار خاص للتقاعد.</p><p class="vn caption-1"><span class="vn-alt"><span class="vh">قبل: </span>لا يوجد</span><span aria-hidden="true">←</span><span class="vn-neu"><span class="vh">بعد: </span>1,050 €</span></p></li><li class="erfolg"><span class="chip caption-3">حماية أفضل</span><p class="wert">حتى 67</p><p class="body-3 muted">طبيب بدرجة Oberarzt، ربّ أسرة: معاش العجز المهني حتى التقاعد بدل 56 فقط، و5,000 يورو بدل 3,716 يورو شهريًا.</p><p class="vn caption-1"><span class="vn-alt"><span class="vh">قبل: </span>3,716 €</span><span aria-hidden="true">←</span><span class="vn-neu"><span class="vh">بعد: </span>5,000 €</span></p></li><li class="erfolg"><span class="chip caption-3">حماية أفضل</span><p class="wert">معاش 3,500 €</p><p class="body-3 muted">طبيب أسنان صاحب عيادة: تأمين القدرة على العمل لأول مرة، وتأمين العيادة والسيارة أرخص بـ75 يورو شهريًا.</p><p class="vn caption-1"><span class="vn-alt"><span class="vh">قبل: </span>لا يوجد</span><span aria-hidden="true">←</span><span class="vn-neu"><span class="vh">بعد: </span>3,500 €</span></p></li><li class="erfolg"><span class="chip caption-3">ثغرات اكتُشفت</span><p class="wert">5 ثغرات</p><p class="body-3 muted">مركز جراحي (MVZ): لم تكن المعدات والأجهزة الإلكترونية والمخاطر السيبرانية والنزاعات القانونية ومسؤولية المنشأة مؤمَّنة.</p></li></ul>
+<ul class="erfolg-grid"><li class="erfolg"><span class="chip caption-3">تكاليف أقل</span><p class="wert"><bdi dir="ltr">−175 €</bdi> شهريًا</p><p class="body-3 muted">رئيس قسم ربّ أسرة: تأمين العجز المهني <span dir="ltr" lang="de">(BU)</span> والحوادث والمسؤولية المدنية والسيارتين صار أرخص، بالتغطية نفسها أو بتغطية أفضل.</p><p class="vn caption-1"><span class="vn-alt"><span class="vh">قبل: </span>536 €</span><span aria-hidden="true">←</span><span class="vn-neu"><span class="vh">بعد: </span>361 €</span></p></li><li class="erfolg"><span class="chip caption-3">تكاليف أقل</span><p class="wert"><bdi dir="ltr">−78 €</bdi> شهريًا</p><p class="body-3 muted">والدي: تأميناته القائمة صارت أرخص بالتغطية نفسها أو بتغطية أفضل، وفوق ذلك حصل لأول مرة على معاش في حال العجز المهني، والعائلة كلها مؤمَّنة ضد الحوادث.</p><p class="vn caption-1"><span class="vn-alt"><span class="vh">قبل: </span>324 €</span><span aria-hidden="true">←</span><span class="vn-neu"><span class="vh">بعد: </span>246 €</span></p></li><li class="erfolg"><span class="chip caption-3">ثروة تُبنى</span><p class="wert">1,050 € شهريًا</p><p class="body-3 muted">رئيس قسم ربّ أسرة: بدأ بناء الثروة للوالدين والأطفال الثلاثة. ولم يكن لديه من قبل أي ادخار خاص للتقاعد.</p><p class="vn caption-1"><span class="vn-alt"><span class="vh">قبل: </span>لا يوجد</span><span aria-hidden="true">←</span><span class="vn-neu"><span class="vh">بعد: </span>1,050 €</span></p></li><li class="erfolg"><span class="chip caption-3">حماية أفضل</span><p class="wert">حتى 67</p><p class="body-3 muted">طبيب بدرجة Oberarzt، ربّ أسرة: معاش العجز المهني حتى التقاعد بدل 56 فقط، و5,000 يورو بدل 3,716 يورو شهريًا.</p><p class="vn caption-1"><span class="vn-alt"><span class="vh">قبل: </span>3,716 €</span><span aria-hidden="true">←</span><span class="vn-neu"><span class="vh">بعد: </span>5,000 €</span></p></li><li class="erfolg"><span class="chip caption-3">حماية أفضل</span><p class="wert">معاش 3,500 €</p><p class="body-3 muted">طبيب أسنان صاحب عيادة: تأمين القدرة على العمل لأول مرة، وتأمين العيادة والسيارة أرخص بـ75 يورو شهريًا.</p><p class="vn caption-1"><span class="vn-alt"><span class="vh">قبل: </span>لا يوجد</span><span aria-hidden="true">←</span><span class="vn-neu"><span class="vh">بعد: </span>3,500 €</span></p></li><li class="erfolg"><span class="chip caption-3">ثغرات اكتُشفت</span><p class="wert">5 ثغرات</p><p class="body-3 muted">مركز جراحي (MVZ): لم تكن المعدات والأجهزة الإلكترونية والمخاطر السيبرانية والنزاعات القانونية ومسؤولية المنشأة مؤمَّنة.</p></li></ul>
 <p class="hinweis caption-2 muted">نتائج حقيقية من عام 2026، معروضة دون أسماء وبموافقة أصحابها. الأقساط الشهرية وقت التنفيذ. كل حالة مختلفة، ونتيجتك تعتمد على وضعك.</p>
 </div>
 </section>
@@ -726,7 +713,7 @@ html[lang="ar"] :is([class*="caption-"],[class*="title-"]){line-height:1.6}
 </main>
 <footer class="foot">
 <div class="wrap foot-grid">
-<p class="caption-2"><strong class="body-1">Medillion</strong><br/>استشارات مالية للأطباء، برلين</p>
+<p class="caption-2"><img alt="Medillion، استشارات مالية للأطباء" class="foot-siegel" decoding="async" height="96" loading="lazy" src="../logo-siegel.webp" width="96"/><strong class="body-1">Medillion</strong><br/>استشارات مالية للأطباء، برلين</p>
 <nav aria-label="صفحات أخرى" class="caption-1"><a href="befund.html">التشخيص المالي</a><a href="index.html#impressum">بيانات الناشر</a><a href="index.html#datenschutz">حماية البيانات</a><a href="index.html#erstinformation">المعلومات الأولية</a></nav>
 </div>
 </footer>
@@ -1010,124 +997,6 @@ html[lang="ar"] :is([class*="caption-"],[class*="title-"]){line-height:1.6}
       }), { threshold: 1 });
       striche.forEach((s) => sicht.observe(s));
     }
-  }
-})();
-</script>
-<script>
-/* Eigener Cursor (19.12.2026), auf allen Seiten. Ohne Bibliotheken. */
-(() => {
-  const html = document.documentElement;
-  const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const maus = matchMedia('(hover: hover) and (pointer: fine)').matches;
-  /* Eigener Cursor, bewusst fein: 4px-Punkt und 24px-Ring mit 1px Linie.
-     Der Punkt folgt der Maus exakt, der Ring weich (15 % des Abstands
-     pro Bild bei 60 Hz, auf schnelleren Bildschirmen gleich schnell). Über Links und Buttons
-     wächst der Ring. Über Buchstaben und in Eingabefeldern gilt der normale Text-Cursor. */
-  if (maus && !ruhig) {
-    const cur = document.createElement('div');
-    cur.className = 'cur weg';
-    cur.setAttribute('aria-hidden', 'true');
-    cur.innerHTML = '<div class="cur-ring"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11.5"/></svg></div><div class="cur-punkt"></div>';
-    document.body.appendChild(cur);
-    const ring = cur.firstElementChild;
-    const punkt = cur.lastElementChild;
-    html.classList.add('cursor-an');
-    const KLICK = 'a,button,summary,label,[role="button"]';
-    const EINGABE = 'input:not([type="button"],[type="submit"],[type="checkbox"],[type="radio"],[type="range"],[type="file"]),textarea,select,[contenteditable]';
-
-    /* Heller oder dunkler Untergrund? Danach richtet sich die Farbe (Navy oder Weiß).
-       Ohne Zwischenspeicher, weil sich Hintergründe beim Überfahren ändern können. */
-    const linear = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
-    const istHell = (el) => {
-      for (let e = el; e && e !== html; e = e.parentElement) {
-        const w = (getComputedStyle(e).backgroundColor.match(/[\d.]+/g) || []).map(Number);
-        if (w.length >= 3 && (w.length === 3 || w[3] >= 0.5)) {
-          return 0.2126 * linear(w[0]) + 0.7152 * linear(w[1]) + 0.0722 * linear(w[2]) > 0.35;
-        }
-      }
-      return false;
-    };
-
-    /* Liegt die Maus über Buchstaben? Mit Spielraum, damit es zwischen Zeilen nicht flackert */
-    const zeichenBox = document.createRange();
-    const ueberText = (x, y, rand) => {
-      let knoten = null;
-      let stelle = 0;
-      if (document.caretPositionFromPoint) {
-        const p = document.caretPositionFromPoint(x, y);
-        if (p) { knoten = p.offsetNode; stelle = p.offset; }
-      } else if (document.caretRangeFromPoint) {
-        const r = document.caretRangeFromPoint(x, y);
-        if (r) { knoten = r.startContainer; stelle = r.startOffset; }
-      }
-      if (!knoten || knoten.nodeType !== 3 || !knoten.data.trim()) return false;
-      const eltern = knoten.parentElement;
-      if (!eltern || eltern.closest(KLICK) || getComputedStyle(eltern).userSelect === 'none') return false;
-      for (const [von, bis] of [[stelle, stelle + 1], [stelle - 1, stelle]]) {
-        if (von < 0 || bis > knoten.length) continue;
-        zeichenBox.setStart(knoten, von);
-        zeichenBox.setEnd(knoten, bis);
-        for (const q of zeichenBox.getClientRects()) {
-          if (x >= q.left - rand && x <= q.right + rand && y >= q.top - rand && y <= q.bottom + rand) return true;
-        }
-      }
-      return false;
-    };
-
-    let mx = 0;
-    let my = 0;
-    let rx = 0;
-    let ry = 0;
-    let ziel = null;
-    let gedrueckt = false;
-    let zuletzt = 0;
-    let laeuft = false;
-    let neu = true;
-    let bewegt = false;
-    let imText = false;
-    const zustand = () => {
-      if (!ziel || html.classList.contains('ed-on')) return;
-      const eingabe = ziel.closest(EINGABE);
-      const klick = !eingabe && ziel.closest(KLICK);
-      const markiert = gedrueckt && !document.getSelection().isCollapsed;
-      imText = !eingabe && !klick && (markiert || ueberText(mx, my, imText ? 6 : 1));
-      html.classList.toggle('cur-text', imText);
-      cur.classList.toggle('aktiv', !!klick);
-      cur.classList.toggle('text', imText || !!eingabe);
-      cur.classList.toggle('hell', istHell(ziel));
-    };
-    const schritt = (t) => {
-      if (bewegt) { bewegt = false; zustand(); }
-      const dt = zuletzt ? Math.min(64, t - zuletzt) : 16.7;
-      zuletzt = t;
-      const k = 1 - Math.pow(0.85, dt / 16.7);
-      rx += (mx - rx) * k;
-      ry += (my - ry) * k;
-      punkt.style.transform = `translate3d(${mx - 2}px,${my - 2}px,0)`;
-      ring.style.transform = `translate3d(${(rx - 12).toFixed(2)}px,${(ry - 12).toFixed(2)}px,0)`;
-      if (bewegt || Math.abs(mx - rx) + Math.abs(my - ry) > 0.1) requestAnimationFrame(schritt);
-      else { laeuft = false; zuletzt = 0; }
-    };
-    addEventListener('pointermove', (e) => {
-      if (e.pointerType !== 'mouse') { cur.classList.add('weg'); neu = true; return; }
-      mx = e.clientX;
-      my = e.clientY;
-      ziel = e.target instanceof Element ? e.target : null;
-      gedrueckt = (e.buttons & 1) === 1;
-      bewegt = true;
-      if (neu) { rx = mx; ry = my; neu = false; }
-      cur.classList.remove('weg');
-      if (!laeuft) { laeuft = true; requestAnimationFrame(schritt); }
-    }, { passive: true });
-    addEventListener('scroll', () => {
-      if (neu) return;
-      ziel = document.elementFromPoint(mx, my) || ziel;
-      bewegt = true;
-      if (!laeuft) { laeuft = true; requestAnimationFrame(schritt); }
-    }, { passive: true });
-    document.addEventListener('mouseout', (e) => {
-      if (!e.relatedTarget) { cur.classList.add('weg'); html.classList.remove('cur-text'); neu = true; }
-    });
   }
 })();
 </script>

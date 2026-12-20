@@ -12,7 +12,7 @@
 <meta content="Mein erster Kunde war mein Vater, Chefarzt für Gefäßchirurgie und falsch beraten. Heute helfe ich arabischen Ärzten, Vermögen aufzubauen und Kosten zu sparen." property="og:description"/>
 <meta content="summary" name="twitter:card"/>
 <meta content="#16335F" name="theme-color"/>
-<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2316335F'/%3E%3Cpath d='M9 36h11l5-13 8 22 6-15 3 6h12' fill='none' stroke='%2343D0B1' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" rel="icon"/>
+
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Warum haben Sie Medillion gegründet?", "acceptedAnswer": {"@type": "Answer", "text": "Weil es mich zutiefst enttäuscht hat, wie mein eigener Vater sein hart erarbeitetes Geld durch falsche Beratung verloren hat. Er dachte, er hätte gute Entscheidungen getroffen, zum Beispiel mit der Kindervorsorge für meine Schwester und mich. Am Ende war sie eine komplette Fehlentscheidung. Genau diesen Schmerz möchte ich Ihnen ersparen, mit einer evidenzbasierten Finanzberatung."}}, {"@type": "Question", "name": "Wie werden Sie bezahlt?", "acceptedAnswer": {"@type": "Answer", "text": "Für die Beratung zahlen Sie keinen Cent. Schließen Sie über uns einen Vertrag ab, zahlt uns der Versicherer eine Provision. So ist es mit den Versicherern vereinbart, und ich lege es Ihnen offen, bevor Sie unterschreiben."}}, {"@type": "Question", "name": "Mit welchen Versicherern arbeiten Sie?", "acceptedAnswer": {"@type": "Answer", "text": "Als Versicherungsmakler mit Erlaubnis nach § 34d arbeiten wir mit den meisten Gesellschaften in Deutschland zusammen. Welche wir Ihnen empfehlen, hängt davon ab, welches Preis-Leistungs-Verhältnis zu Ihnen passt. Kein Versicherer ist an uns beteiligt, denn uns ist unabhängige Beratung wichtig."}}, {"@type": "Question", "name": "Was ist, wenn bei mir schon alles passt?", "acceptedAnswer": {"@type": "Answer", "text": "Das würde mich freuen. Es kommt aber selten vor. Das dachten die meisten meiner Kunden am Anfang auch, bis ich ihnen schwarz auf weiß gezeigt habe, wo sie sich deutlich verbessern können. Passt bei Ihnen wirklich alles, sage ich Ihnen das offen. Es geht um Sie und nicht um meinen Profit."}}, {"@type": "Question", "name": "Beraten Sie nur auf Arabisch?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Ich spreche fließend Deutsch, Arabisch und Englisch."}}, {"@type": "Question", "name": "Wo findet die Beratung statt?", "acceptedAnswer": {"@type": "Answer", "text": "Digital per Google Meet oder gern persönlich in Berlin und Umgebung."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Yazan Omran", "jobTitle": "Finanzberater für Ärzte", "worksFor": {"@type": "Organization", "name": "Medillion"}, "knowsLanguage": ["de", "ar", "en"], "workLocation": {"@type": "Place", "address": {"@type": "PostalAddress", "addressLocality": "Berlin", "addressCountry": "DE"}}}</script>
 <style>
@@ -518,36 +518,23 @@ html :lang(ar){letter-spacing:0}
 
 /* Dunkle Abschnitte ohne eigene Fläche, damit das Raster der Seite durchläuft */
 main,.u-hero,.tagline,.u-ablauf{background-color:transparent}
-
-/* 7 Eigener Cursor: nur am Desktop mit Maus, nicht bei "Bewegung reduzieren".
-   Der normale Cursor verschwindet erst, wenn das Skript läuft (Klasse cursor-an).
-   Über Text zum Markieren und in Eingabefeldern bleibt der normale Text-Cursor. */
-html.cursor-an:not(.ed-on),html.cursor-an:not(.ed-on) *{cursor:none!important}
-/* Über Buchstaben zeigt das Skript den normalen Text-Cursor (Klasse cur-text), in Eingabefeldern gilt immer der normale */
-html.cursor-an.cur-text:not(.ed-on),html.cursor-an.cur-text:not(.ed-on) *{cursor:text!important}
-html.cursor-an:not(.ed-on) :is(input,textarea,select,[contenteditable]){cursor:auto!important}
-.cur{position:fixed;top:0;left:0;z-index:1000;pointer-events:none;color:#fff;transition:color .2s ease-out}
-.cur.hell{color:#16335F}
-.cur-punkt,.cur-ring{position:absolute;top:0;left:0;will-change:transform;transition:opacity .2s ease-out}
-.cur-punkt{width:4px;height:4px;border-radius:50%;background:currentColor}
-.cur-ring{width:24px;height:24px}
-.cur-ring svg{display:block;width:24px;height:24px;overflow:visible;transition:transform .2s ease-out}
-.cur-ring circle{fill:none;stroke:currentColor;stroke-width:1;stroke-opacity:.7;vector-effect:non-scaling-stroke}
-.cur.aktiv .cur-ring svg{transform:scale(1.5)}
-.cur.weg .cur-punkt,.cur.weg .cur-ring,.cur.text .cur-punkt,.cur.text .cur-ring,.ed-on .cur{opacity:0}
 </style>
-<style>
-/* Sprachwahl: zwei Flaggen, immer genau in der Mitte der Leiste, in beiden Sprachen gleich (i18n/bauen.py) */
+<link href="/favicon-48.png" rel="icon" sizes="48x48" type="image/png"/><link href="/icon-192.png" rel="icon" sizes="192x192" type="image/png"/><link href="/apple-touch-icon.png" rel="apple-touch-icon"/><style>
+/* Sprachwahl als Text „DE | عربي“, immer genau in der Mitte der Leiste, in beiden Sprachen gleich (i18n/bauen.py) */
 .nav,.top-in{position:relative}
 .sprache{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:2px;direction:ltr;z-index:1}
-.sprache a{display:grid;place-items:center;width:32px;height:32px;border-radius:8px;opacity:.5;transition:opacity .3s cubic-bezier(.22,1,.36,1)}
-.sprache a[aria-current="true"]{opacity:1}
+.sprache a{display:grid;place-items:center;min-width:40px;height:32px;padding:0 8px;border-radius:8px;color:#F4F7FB;font-size:14px;line-height:20px;font-weight:600;text-decoration:none;opacity:.6;transition:opacity .3s cubic-bezier(.22,1,.36,1)}
+.sprache a[lang="ar"]{font-family:"Plex Arabic",var(--font),sans-serif}
+.sprache a[aria-current="true"]{opacity:1;color:#43D0B1}
 .sprache a:focus-visible{outline:2px solid #43D0B1;outline-offset:1px;opacity:1}
-.sprache img,.sprache svg{display:block;width:24px;height:16px;border-radius:3px;box-shadow:0 0 0 1px rgba(244,247,251,.3)}
-.sprache a[aria-current="true"] img,.sprache a[aria-current="true"] svg{box-shadow:0 0 0 2px #43D0B1}
+.sprache .trenner{width:1px;height:16px;background:rgba(244,247,251,.35)}
 @media (hover:hover){.sprache a:hover{opacity:.9}}
 @media (max-width:479px){.nav .nav-link{display:none}}
 @media (min-width:768px){.top-in{justify-content:flex-end}}
+/* Logo (20.12.2026): Zeichen in der Leiste, Siegel im Fuß */
+.mark img,.marke img{display:block;width:28px;height:28px}
+.foot-siegel{display:block;width:96px;height:96px;margin-bottom:16px}
+@media (max-width:359px){.mark img{display:none}}
 </style></head>
 <body>
 <div aria-hidden="true" class="nav-marke"></div>
@@ -555,10 +542,10 @@ html.cursor-an:not(.ed-on) :is(input,textarea,select,[contenteditable]){cursor:a
 <header class="nav-wrap">
 <nav aria-label="Hauptnavigation" class="nav">
 <a aria-label="Medillion, zur Startseite" class="mark body-1" href="index.html">
-<svg aria-hidden="true" viewbox="0 0 40 20"><path d="M1 12h10l3-7 5 13 4-10 2 4h14"></path></svg>
+<img alt="" height="28" src="logo-zeichen.webp" width="28"/>
 <span>Medillion</span>
 </a>
-<div aria-label="Sprache" class="sprache" role="group"><a aria-current="true" aria-label="Deutsch" href="ueber-mich.html" hreflang="de" lang="de"><svg aria-hidden="true" focusable="false" preserveaspectratio="none" viewbox="0 0 5 3"><path d="M0 0h5v1H0z" fill="#000"></path><path d="M0 1h5v1H0z" fill="#DD0000"></path><path d="M0 2h5v1H0z" fill="#FFCE00"></path></svg></a><a aria-label="العربية" href="ar/ueber-mich.html" hreflang="ar" lang="ar"><img alt="" height="16" src="flagge-ar.webp" width="24"/></a></div><a aria-current="page" class="nav-link body-5" href="ueber-mich.html">Über mich</a>
+<div aria-label="Sprache" class="sprache" role="group"><a aria-current="true" aria-label="DE, Deutsch" href="ueber-mich.html" hreflang="de" lang="de">DE</a><span aria-hidden="true" class="trenner"></span><a href="ar/ueber-mich.html" hreflang="ar" lang="ar">عربي</a></div><a aria-current="page" class="nav-link body-5" href="ueber-mich.html">Über mich</a>
 <a class="btn btn-befund button-sm" href="befund.html">Befund starten</a>
 </nav>
 </header>
@@ -646,7 +633,7 @@ html.cursor-an:not(.ed-on) :is(input,textarea,select,[contenteditable]){cursor:a
 <div class="wrap">
 <h2 class="heading-2" id="f-h">Was meine Kunden davon haben</h2>
 <p class="unter body-7 muted">Kosten gespart, besser abgesichert, Vermögen aufgebaut.</p>
-<ul class="erfolg-grid"><li class="erfolg"><span class="chip caption-3">Kosten gespart</span><p class="wert">−172 € im Monat</p><p class="body-3 muted">Chefarzt mit Familie: Berufsunfähigkeit, Unfall, Haftpflicht und zwei Autos günstiger versichert, bei gleicher oder besserer Leistung.</p><p class="vn caption-1"><span class="vn-alt"><span class="vh">vorher </span>493 €</span><span aria-hidden="true">→</span><span class="vn-neu"><span class="vh">nachher </span>321 €</span></p></li><li class="erfolg"><span class="chip caption-3">Kosten gespart</span><p class="wert">−78 € im Monat</p><p class="body-3 muted">Mein Vater: seine bisherigen Versicherungen bei gleicher oder besserer Leistung günstiger, dazu zum ersten Mal eine Berufsunfähigkeitsrente und die ganze Familie unfallversichert.</p><p class="vn caption-1"><span class="vn-alt"><span class="vh">vorher </span>324 €</span><span aria-hidden="true">→</span><span class="vn-neu"><span class="vh">nachher </span>246 €</span></p></li><li class="erfolg"><span class="chip caption-3">Vermögen aufgebaut</span><p class="wert">1.050 € im Monat</p><p class="body-3 muted">Chefarzt mit Familie: Vermögensaufbau für Eltern und drei Kinder gestartet. Vorher gab es keine private Altersvorsorge.</p><p class="vn caption-1"><span class="vn-alt"><span class="vh">vorher </span>keine</span><span aria-hidden="true">→</span><span class="vn-neu"><span class="vh">nachher </span>1.050 €</span></p></li><li class="erfolg"><span class="chip caption-3">Besser abgesichert</span><p class="wert">bis 67</p><p class="body-3 muted">Oberarzt mit Familie: Berufsunfähigkeitsrente bis zur Rente statt nur bis 56, und 5.000 € statt 3.716 € im Monat.</p><p class="vn caption-1"><span class="vn-alt"><span class="vh">vorher </span>3.716 €</span><span aria-hidden="true">→</span><span class="vn-neu"><span class="vh">nachher </span>5.000 €</span></p></li><li class="erfolg"><span class="chip caption-3">Besser abgesichert</span><p class="wert">3.500 € Rente</p><p class="body-3 muted">Zahnarzt mit eigener Praxis: Arbeitskraft zum ersten Mal abgesichert, dazu Praxis und Auto 75 € im Monat günstiger versichert.</p><p class="vn caption-1"><span class="vn-alt"><span class="vh">vorher </span>keine</span><span aria-hidden="true">→</span><span class="vn-neu"><span class="vh">nachher </span>3.500 €</span></p></li><li class="erfolg"><span class="chip caption-3">Lücken gefunden</span><p class="wert">5 Lücken</p><p class="body-3 muted">Chirurgisches MVZ: Inventar, Elektronik, Cyberrisiken, Rechtsstreit und Betriebshaftpflicht waren nicht versichert.</p></li></ul>
+<ul class="erfolg-grid"><li class="erfolg"><span class="chip caption-3">Kosten gespart</span><p class="wert">−175 € im Monat</p><p class="body-3 muted">Chefarzt mit Familie: Berufsunfähigkeit, Unfall, Haftpflicht und zwei Autos günstiger versichert, bei gleicher oder besserer Leistung.</p><p class="vn caption-1"><span class="vn-alt"><span class="vh">vorher </span>536 €</span><span aria-hidden="true">→</span><span class="vn-neu"><span class="vh">nachher </span>361 €</span></p></li><li class="erfolg"><span class="chip caption-3">Kosten gespart</span><p class="wert">−78 € im Monat</p><p class="body-3 muted">Mein Vater: seine bisherigen Versicherungen bei gleicher oder besserer Leistung günstiger, dazu zum ersten Mal eine Berufsunfähigkeitsrente und die ganze Familie unfallversichert.</p><p class="vn caption-1"><span class="vn-alt"><span class="vh">vorher </span>324 €</span><span aria-hidden="true">→</span><span class="vn-neu"><span class="vh">nachher </span>246 €</span></p></li><li class="erfolg"><span class="chip caption-3">Vermögen aufgebaut</span><p class="wert">1.050 € im Monat</p><p class="body-3 muted">Chefarzt mit Familie: Vermögensaufbau für Eltern und drei Kinder gestartet. Vorher gab es keine private Altersvorsorge.</p><p class="vn caption-1"><span class="vn-alt"><span class="vh">vorher </span>keine</span><span aria-hidden="true">→</span><span class="vn-neu"><span class="vh">nachher </span>1.050 €</span></p></li><li class="erfolg"><span class="chip caption-3">Besser abgesichert</span><p class="wert">bis 67</p><p class="body-3 muted">Oberarzt mit Familie: Berufsunfähigkeitsrente bis zur Rente statt nur bis 56, und 5.000 € statt 3.716 € im Monat.</p><p class="vn caption-1"><span class="vn-alt"><span class="vh">vorher </span>3.716 €</span><span aria-hidden="true">→</span><span class="vn-neu"><span class="vh">nachher </span>5.000 €</span></p></li><li class="erfolg"><span class="chip caption-3">Besser abgesichert</span><p class="wert">3.500 € Rente</p><p class="body-3 muted">Zahnarzt mit eigener Praxis: Arbeitskraft zum ersten Mal abgesichert, dazu Praxis und Auto 75 € im Monat günstiger versichert.</p><p class="vn caption-1"><span class="vn-alt"><span class="vh">vorher </span>keine</span><span aria-hidden="true">→</span><span class="vn-neu"><span class="vh">nachher </span>3.500 €</span></p></li><li class="erfolg"><span class="chip caption-3">Lücken gefunden</span><p class="wert">5 Lücken</p><p class="body-3 muted">Chirurgisches MVZ: Inventar, Elektronik, Cyberrisiken, Rechtsstreit und Betriebshaftpflicht waren nicht versichert.</p></li></ul>
 <p class="hinweis caption-2 muted">Echte Ergebnisse aus 2026, anonymisiert und mit Einwilligung gezeigt. Monatsbeiträge zum Zeitpunkt der Umsetzung. Jeder Fall ist anders, Ihr Ergebnis hängt von Ihrer Situation ab.</p>
 </div>
 </section>
@@ -713,7 +700,7 @@ html.cursor-an:not(.ed-on) :is(input,textarea,select,[contenteditable]){cursor:a
 </main>
 <footer class="foot">
 <div class="wrap foot-grid">
-<p class="caption-2"><strong class="body-1">Medillion</strong><br/>Finanzberatung für Ärzte, Berlin</p>
+<p class="caption-2"><img alt="Medillion, Finanzberatung für Ärzte" class="foot-siegel" decoding="async" height="96" loading="lazy" src="logo-siegel.webp" width="96"/><strong class="body-1">Medillion</strong><br/>Finanzberatung für Ärzte, Berlin</p>
 <nav aria-label="Weitere Seiten" class="caption-1"><a href="befund.html">Finanzbefund</a><a href="index.html#impressum">Impressum</a><a href="index.html#datenschutz">Datenschutz</a><a href="index.html#erstinformation">Erstinformation</a></nav>
 </div>
 </footer>
@@ -997,124 +984,6 @@ html.cursor-an:not(.ed-on) :is(input,textarea,select,[contenteditable]){cursor:a
       }), { threshold: 1 });
       striche.forEach((s) => sicht.observe(s));
     }
-  }
-})();
-</script>
-<script>
-/* Eigener Cursor (19.12.2026), auf allen Seiten. Ohne Bibliotheken. */
-(() => {
-  const html = document.documentElement;
-  const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const maus = matchMedia('(hover: hover) and (pointer: fine)').matches;
-  /* Eigener Cursor, bewusst fein: 4px-Punkt und 24px-Ring mit 1px Linie.
-     Der Punkt folgt der Maus exakt, der Ring weich (15 % des Abstands
-     pro Bild bei 60 Hz, auf schnelleren Bildschirmen gleich schnell). Über Links und Buttons
-     wächst der Ring. Über Buchstaben und in Eingabefeldern gilt der normale Text-Cursor. */
-  if (maus && !ruhig) {
-    const cur = document.createElement('div');
-    cur.className = 'cur weg';
-    cur.setAttribute('aria-hidden', 'true');
-    cur.innerHTML = '<div class="cur-ring"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11.5"/></svg></div><div class="cur-punkt"></div>';
-    document.body.appendChild(cur);
-    const ring = cur.firstElementChild;
-    const punkt = cur.lastElementChild;
-    html.classList.add('cursor-an');
-    const KLICK = 'a,button,summary,label,[role="button"]';
-    const EINGABE = 'input:not([type="button"],[type="submit"],[type="checkbox"],[type="radio"],[type="range"],[type="file"]),textarea,select,[contenteditable]';
-
-    /* Heller oder dunkler Untergrund? Danach richtet sich die Farbe (Navy oder Weiß).
-       Ohne Zwischenspeicher, weil sich Hintergründe beim Überfahren ändern können. */
-    const linear = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
-    const istHell = (el) => {
-      for (let e = el; e && e !== html; e = e.parentElement) {
-        const w = (getComputedStyle(e).backgroundColor.match(/[\d.]+/g) || []).map(Number);
-        if (w.length >= 3 && (w.length === 3 || w[3] >= 0.5)) {
-          return 0.2126 * linear(w[0]) + 0.7152 * linear(w[1]) + 0.0722 * linear(w[2]) > 0.35;
-        }
-      }
-      return false;
-    };
-
-    /* Liegt die Maus über Buchstaben? Mit Spielraum, damit es zwischen Zeilen nicht flackert */
-    const zeichenBox = document.createRange();
-    const ueberText = (x, y, rand) => {
-      let knoten = null;
-      let stelle = 0;
-      if (document.caretPositionFromPoint) {
-        const p = document.caretPositionFromPoint(x, y);
-        if (p) { knoten = p.offsetNode; stelle = p.offset; }
-      } else if (document.caretRangeFromPoint) {
-        const r = document.caretRangeFromPoint(x, y);
-        if (r) { knoten = r.startContainer; stelle = r.startOffset; }
-      }
-      if (!knoten || knoten.nodeType !== 3 || !knoten.data.trim()) return false;
-      const eltern = knoten.parentElement;
-      if (!eltern || eltern.closest(KLICK) || getComputedStyle(eltern).userSelect === 'none') return false;
-      for (const [von, bis] of [[stelle, stelle + 1], [stelle - 1, stelle]]) {
-        if (von < 0 || bis > knoten.length) continue;
-        zeichenBox.setStart(knoten, von);
-        zeichenBox.setEnd(knoten, bis);
-        for (const q of zeichenBox.getClientRects()) {
-          if (x >= q.left - rand && x <= q.right + rand && y >= q.top - rand && y <= q.bottom + rand) return true;
-        }
-      }
-      return false;
-    };
-
-    let mx = 0;
-    let my = 0;
-    let rx = 0;
-    let ry = 0;
-    let ziel = null;
-    let gedrueckt = false;
-    let zuletzt = 0;
-    let laeuft = false;
-    let neu = true;
-    let bewegt = false;
-    let imText = false;
-    const zustand = () => {
-      if (!ziel || html.classList.contains('ed-on')) return;
-      const eingabe = ziel.closest(EINGABE);
-      const klick = !eingabe && ziel.closest(KLICK);
-      const markiert = gedrueckt && !document.getSelection().isCollapsed;
-      imText = !eingabe && !klick && (markiert || ueberText(mx, my, imText ? 6 : 1));
-      html.classList.toggle('cur-text', imText);
-      cur.classList.toggle('aktiv', !!klick);
-      cur.classList.toggle('text', imText || !!eingabe);
-      cur.classList.toggle('hell', istHell(ziel));
-    };
-    const schritt = (t) => {
-      if (bewegt) { bewegt = false; zustand(); }
-      const dt = zuletzt ? Math.min(64, t - zuletzt) : 16.7;
-      zuletzt = t;
-      const k = 1 - Math.pow(0.85, dt / 16.7);
-      rx += (mx - rx) * k;
-      ry += (my - ry) * k;
-      punkt.style.transform = `translate3d(${mx - 2}px,${my - 2}px,0)`;
-      ring.style.transform = `translate3d(${(rx - 12).toFixed(2)}px,${(ry - 12).toFixed(2)}px,0)`;
-      if (bewegt || Math.abs(mx - rx) + Math.abs(my - ry) > 0.1) requestAnimationFrame(schritt);
-      else { laeuft = false; zuletzt = 0; }
-    };
-    addEventListener('pointermove', (e) => {
-      if (e.pointerType !== 'mouse') { cur.classList.add('weg'); neu = true; return; }
-      mx = e.clientX;
-      my = e.clientY;
-      ziel = e.target instanceof Element ? e.target : null;
-      gedrueckt = (e.buttons & 1) === 1;
-      bewegt = true;
-      if (neu) { rx = mx; ry = my; neu = false; }
-      cur.classList.remove('weg');
-      if (!laeuft) { laeuft = true; requestAnimationFrame(schritt); }
-    }, { passive: true });
-    addEventListener('scroll', () => {
-      if (neu) return;
-      ziel = document.elementFromPoint(mx, my) || ziel;
-      bewegt = true;
-      if (!laeuft) { laeuft = true; requestAnimationFrame(schritt); }
-    }, { passive: true });
-    document.addEventListener('mouseout', (e) => {
-      if (!e.relatedTarget) { cur.classList.add('weg'); html.classList.remove('cur-text'); neu = true; }
-    });
   }
 })();
 </script>
