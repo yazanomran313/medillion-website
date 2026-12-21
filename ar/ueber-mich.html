@@ -519,7 +519,7 @@ html :lang(ar){letter-spacing:0}
 /* Dunkle Abschnitte ohne eigene Fläche, damit das Raster der Seite durchläuft */
 main,.u-hero,.tagline,.u-ablauf{background-color:transparent}
 </style>
-<link href="/favicon-48.png" rel="icon" sizes="48x48" type="image/png"/><link href="/icon-192.png" rel="icon" sizes="192x192" type="image/png"/><link href="/apple-touch-icon.png" rel="apple-touch-icon"/><style>
+<link href="/favicon.ico" rel="icon" sizes="any"/><link href="/favicon.svg" rel="icon" type="image/svg+xml"/><link href="/favicon-32x32.png" rel="icon" sizes="32x32" type="image/png"/><link href="/favicon-16x16.png" rel="icon" sizes="16x16" type="image/png"/><link href="/android-chrome-192x192.png" rel="icon" sizes="192x192" type="image/png"/><link href="/apple-touch-icon.png" rel="apple-touch-icon"/><meta content="https://www.medillion.de/og-medillion.png" property="og:image"/><meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/><style>
 /* Sprachwahl als Text „DE | عربي“, immer genau in der Mitte der Leiste, in beiden Sprachen gleich (i18n/bauen.py) */
 .nav,.top-in{position:relative}
 .sprache{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:2px;direction:ltr;z-index:1}
@@ -532,9 +532,10 @@ main,.u-hero,.tagline,.u-ablauf{background-color:transparent}
 @media (max-width:479px){.nav .nav-link{display:none}}
 @media (min-width:768px){.top-in{justify-content:flex-end}}
 /* Logo (20.12.2026): Zeichen in der Leiste, Siegel im Fuß */
-.mark img,.marke img{display:block;width:28px;height:28px}
+.mark img,.marke img{display:block;width:auto;height:40px}
+@media (max-width:599px){.mark img,.marke img{height:32px}}
 .foot-siegel{display:block;width:96px;height:96px;margin-bottom:16px}
-@media (max-width:359px){.mark img{display:none}}
+@media (max-width:359px){.mark img,.marke img{height:26px}}
 
 /* Arabisch, rechts nach links (i18n/bauen.py) */
 @font-face{font-family:"Plex Arabic";src:url(../fonts/plex-arabic-400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
@@ -557,9 +558,9 @@ html[lang="ar"] :is([class*="caption-"],[class*="title-"]){line-height:1.6}
 <header class="nav-wrap">
 <nav aria-label="القائمة الرئيسية" class="nav">
 <a aria-label="Medillion، إلى الصفحة الرئيسية" class="mark body-1" href="index.html">
-<img alt="" height="28" src="../logo-zeichen.webp" width="28"/>
-<span>Medillion</span>
-</a>
+
+
+<img alt="Medillion" class="logo-quer" height="250" src="../logo-medillion-dunkel.svg" width="955"/></a>
 <div aria-label="اللغة" class="sprache" role="group"><a aria-label="DE, Deutsch" href="../ueber-mich.html" hreflang="de" lang="de">DE</a><span aria-hidden="true" class="trenner"></span><a aria-current="true" href="ueber-mich.html" hreflang="ar" lang="ar">عربي</a></div><a aria-current="page" class="nav-link body-5" href="ueber-mich.html">من أنا</a> <a class="btn btn-befund button-sm" href="befund.html">ابدأ التشخيص</a>
 </nav>
 </header>
@@ -713,7 +714,7 @@ html[lang="ar"] :is([class*="caption-"],[class*="title-"]){line-height:1.6}
 </main>
 <footer class="foot">
 <div class="wrap foot-grid">
-<p class="caption-2"><img alt="Medillion، استشارات مالية للأطباء" class="foot-siegel" decoding="async" height="96" loading="lazy" src="../logo-siegel.webp" width="96"/><strong class="body-1">Medillion</strong><br/>استشارات مالية للأطباء، برلين</p>
+<p class="caption-2"><img alt="Medillion، استشارات مالية للأطباء" class="foot-siegel" decoding="async" height="96" loading="lazy" src="../siegel.svg" width="96"/><strong class="body-1">Medillion</strong><br/>استشارات مالية للأطباء، برلين</p>
 <nav aria-label="صفحات أخرى" class="caption-1"><a href="befund.html">التشخيص المالي</a><a href="index.html#impressum">بيانات الناشر</a><a href="index.html#datenschutz">حماية البيانات</a><a href="index.html#erstinformation">المعلومات الأولية</a></nav>
 </div>
 </footer>

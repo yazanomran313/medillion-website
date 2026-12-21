@@ -211,7 +211,7 @@ body:not(.test-offen) .privacy{display:none}
 .hook-fein{margin-top:16px;max-width:520px;color:var(--ink-2)}
 .hook-fein strong{color:var(--ink)}
 .hook-quelle{margin-top:12px;color:var(--ink-2)}
-
+.verdeckt{margin:8px 0 0;filter:blur(14px);-webkit-user-select:none;user-select:none}
 
 /* Ergebnis */
 
@@ -582,11 +582,28 @@ body:not(.test-offen) .privacy{display:none}
 .wert-tab tbody tr+tr th,.wert-tab tbody tr+tr td{box-shadow:inset 0 1px 0 var(--line-w)}
 @media (prefers-reduced-motion:reduce){.ber,.sicht{opacity:1;transform:none}.ber-bar span{transform:scaleX(var(--p))}.bf .bar-track .seg{transform:none}.wr-fg{stroke-dashoffset:calc(100 - var(--w))}.beat.akt svg{animation:none}}
 @media (max-width:479px){.gate .send{min-height:52px;padding:14px 20px;font-size:16px;line-height:24px}}
+
+/* ===== 21.12.2026: vollständiger Befund erst nach dem Eintragen (Teaser, Schloss, Freischalten) ===== */
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.verdeckt{filter:blur(6px);-webkit-user-select:none;user-select:none}
+.bf-drei{scroll-margin-top:96px}
+.bf-tz{margin-top:16px}
+.tz-luecke{display:grid;gap:8px}
+.bf-schloss{position:relative;margin-top:16px;max-height:340px;overflow:hidden;border-radius:20px}
+.schloss-vorschau{display:grid;gap:16px;filter:blur(7px);opacity:.7;pointer-events:none;-webkit-user-select:none;user-select:none}
+.schloss-badge{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:8px;padding:24px;text-align:center;background:linear-gradient(-180deg,rgba(255,255,255,.25),rgba(255,255,255,.92) 62%)}
+.schloss-ic{display:grid;place-items:center;width:48px;height:48px;border-radius:9999px;background:var(--navy);color:var(--on-navy)}
+.schloss-ic .ph{width:24px;height:24px;fill:currentColor}
+.bf-tor{margin-top:24px}
+@media (min-width:960px){.bf-tor{grid-template-columns:minmax(0,1fr);max-width:640px;margin-inline:auto}}
+@keyframes bf-scharf{from{filter:blur(8px);opacity:.5}to{filter:none;opacity:1}}
+.bf.frisch .bf-drei,.bf.frisch .bf-sec{animation:bf-scharf .9s var(--ease) both}
+@media (prefers-reduced-motion:reduce){.bf.frisch .bf-drei,.bf.frisch .bf-sec{animation:none}}
 /* Karo-Muster wie auf den anderen Seiten (19.12.2026) */
 body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M48 0H0V48' fill='none' stroke='%23F4F7FB' stroke-opacity='.05'/%3E%3C/svg%3E")}
 .foot{background-color:rgba(8,25,49,.5)}
 </style>
-<link href="/favicon-48.png" rel="icon" sizes="48x48" type="image/png"/><link href="/icon-192.png" rel="icon" sizes="192x192" type="image/png"/><link href="/apple-touch-icon.png" rel="apple-touch-icon"/><style>
+<link href="/favicon.ico" rel="icon" sizes="any"/><link href="/favicon.svg" rel="icon" type="image/svg+xml"/><link href="/favicon-32x32.png" rel="icon" sizes="32x32" type="image/png"/><link href="/favicon-16x16.png" rel="icon" sizes="16x16" type="image/png"/><link href="/android-chrome-192x192.png" rel="icon" sizes="192x192" type="image/png"/><link href="/apple-touch-icon.png" rel="apple-touch-icon"/><meta content="https://www.medillion.de/og-medillion.png" property="og:image"/><meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/><style>
 /* Sprachwahl als Text „DE | عربي“, immer genau in der Mitte der Leiste, in beiden Sprachen gleich (i18n/bauen.py) */
 .nav,.top-in{position:relative}
 .sprache{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:2px;direction:ltr;z-index:1}
@@ -599,9 +616,10 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
 @media (max-width:479px){.nav .nav-link{display:none}}
 @media (min-width:768px){.top-in{justify-content:flex-end}}
 /* Logo (20.12.2026): Zeichen in der Leiste, Siegel im Fuß */
-.mark img,.marke img{display:block;width:28px;height:28px}
+.mark img,.marke img{display:block;width:auto;height:40px}
+@media (max-width:599px){.mark img,.marke img{height:32px}}
 .foot-siegel{display:block;width:96px;height:96px;margin-bottom:16px}
-@media (max-width:359px){.mark img{display:none}}
+@media (max-width:359px){.mark img,.marke img{height:26px}}
 
 /* Arabisch, rechts nach links (i18n/bauen.py) */
 @font-face{font-family:"Plex Arabic";src:url(../fonts/plex-arabic-400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
@@ -623,7 +641,7 @@ html[lang="ar"] :is([class*="caption-"],[class*="title-"]){line-height:1.6}
 <header class="top">
 <div class="top-in">
 <a class="zurueck button-sm" href="index.html"><svg aria-hidden="true" focusable="false" viewbox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z" transform="matrix(-1 0 0 1 256 0)"></path></svg><span class="lang">العودة إلى الصفحة الرئيسية</span><span class="kurz">الرئيسية</span></a>
-<a aria-label="Medillion، إلى الصفحة الرئيسية" class="marke body-1" href="index.html"><img alt="" height="28" src="../logo-zeichen.webp" width="28"/><span>Medillion</span></a>
+<a aria-label="Medillion، إلى الصفحة الرئيسية" class="marke body-1" href="index.html"><img alt="Medillion" class="logo-quer" height="250" src="../logo-medillion-dunkel.svg" width="955"/></a>
 <div aria-label="اللغة" class="sprache" role="group"><a aria-label="DE, Deutsch" href="../befund.html" hreflang="de" lang="de">DE</a><span aria-hidden="true" class="trenner"></span><a aria-current="true" href="befund.html" hreflang="ar" lang="ar">عربي</a></div></div>
 </header>
 <main id="start">
@@ -681,7 +699,7 @@ html[lang="ar"] :is([class*="caption-"],[class*="title-"]){line-height:1.6}
 </main>
 <footer class="foot">
 <div class="wrap foot-grid">
-<p class="caption-2"><img alt="Medillion، استشارات مالية للأطباء" class="foot-siegel" decoding="async" height="96" loading="lazy" src="../logo-siegel.webp" width="96"/><strong class="body-1">Medillion</strong><br/>استشارات مالية للأطباء، برلين</p>
+<p class="caption-2"><img alt="Medillion، استشارات مالية للأطباء" class="foot-siegel" decoding="async" height="96" loading="lazy" src="../siegel.svg" width="96"/><strong class="body-1">Medillion</strong><br/>استشارات مالية للأطباء، برلين</p>
 <nav aria-label="صفحات أخرى" class="caption-1"><a href="index.html">الرئيسية</a><a href="ueber-mich.html">من أنا</a><a href="index.html#impressum">بيانات الناشر</a><a href="index.html#datenschutz">حماية البيانات</a><a href="index.html#erstinformation">المعلومات الأولية</a></nav>
 </div>
 </footer>
@@ -692,7 +710,7 @@ html[lang="ar"] :is([class*="caption-"],[class*="title-"]){line-height:1.6}
    Vier Teile (Person, Beruf, Vermögen, Absicherung), Wert von 1 bis 100 aus drei Bereichen.
    Antworten bleiben im Browser (localStorage), bis der Befund per E-Mail angefordert wird. */
 
-const ICON = {"pfeil": "<svg class=\"ph pfeil\" viewBox=\"0 0 256 256\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z\"/></svg>", "kurve": "<svg class=\"ph\" viewBox=\"0 0 256 256\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M232,208a8,8,0,0,1-8,8H32a8,8,0,0,1-8-8V48a8,8,0,0,1,16,0v94.37L90.73,98a8,8,0,0,1,10.07-.38l58.81,44.11L218.73,90a8,8,0,1,1,10.54,12l-64,56a8,8,0,0,1-10.07.38L96.39,114.29,40,163.63V200H224A8,8,0,0,1,232,208Z\"/></svg>", "chev": "<svg class=\"ph\" viewBox=\"0 0 256 256\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z\"/></svg>", "zurueck": "<svg class=\"ph\" viewBox=\"0 0 256 256\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z\"/></svg>", "wa": "<svg class=\"ph\" viewBox=\"0 0 256 256\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M187.58,144.84l-32-16a8,8,0,0,0-8,.5l-14.69,9.8a40.55,40.55,0,0,1-16-16l9.8-14.69a8,8,0,0,0,.5-8l-16-32A8,8,0,0,0,104,64a40,40,0,0,0-40,40,88.1,88.1,0,0,0,88,88,40,40,0,0,0,40-40A8,8,0,0,0,187.58,144.84ZM152,176a72.08,72.08,0,0,1-72-72A24,24,0,0,1,99.29,80.46l11.48,23L101,118a8,8,0,0,0-.73,7.51,56.47,56.47,0,0,0,30.15,30.15A8,8,0,0,0,138,155l14.61-9.74,23,11.48A24,24,0,0,1,152,176ZM128,24A104,104,0,0,0,36.18,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24Zm0,192a87.87,87.87,0,0,1-44.06-11.81,8,8,0,0,0-6.54-.67L40,216,52.47,178.6a8,8,0,0,0-.66-6.54A88,88,0,1,1,128,216Z\"/></svg>", "phone": "<svg class=\"ph\" viewBox=\"0 0 256 256\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M222.37,158.46l-47.11-21.11-.13-.06a16,16,0,0,0-15.17,1.4,8.12,8.12,0,0,0-.75.56L134.87,160c-15.42-7.49-31.34-23.29-38.83-38.51l20.78-24.71c.2-.25.39-.5.57-.77a16,16,0,0,0,1.32-15.06l0-.12L97.54,33.64a16,16,0,0,0-16.62-9.52A56.26,56.26,0,0,0,32,80c0,79.4,64.6,144,144,144a56.26,56.26,0,0,0,55.88-48.92A16,16,0,0,0,222.37,158.46ZM176,208A128.14,128.14,0,0,1,48,80,40.2,40.2,0,0,1,82.87,40a.61.61,0,0,0,0,.12l21,47L83.2,111.86a6.13,6.13,0,0,0-.57.77,16,16,0,0,0-1,15.7c9.06,18.53,27.73,37.06,46.46,46.11a16,16,0,0,0,15.75-1.14,8.44,8.44,0,0,0,.74-.56L168.89,152l47,21.05h0s.08,0,.11,0A40.21,40.21,0,0,1,176,208Z\"/></svg>", "restart": "<svg class=\"ph\" viewBox=\"0 0 256 256\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M224,128a96,96,0,0,1-94.71,96H128A95.38,95.38,0,0,1,62.1,197.8a8,8,0,0,1,11-11.63A80,80,0,1,0,71.43,71.39a3.07,3.07,0,0,1-.26.25L44.59,96H72a8,8,0,0,1,0,16H24a8,8,0,0,1-8-8V56a8,8,0,0,1,16,0V85.8L60.25,60A96,96,0,0,1,224,128Z\"/></svg>", "ok": "<svg class=\"ph\" viewBox=\"0 0 256 256\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z\"/></svg>", "pdf": "<svg class=\"ph\" viewBox=\"0 0 256 256\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Zm-42.34-61.66a8,8,0,0,1,0,11.32l-24,24a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L120,164.69V120a8,8,0,0,1,16,0v44.69l10.34-10.35A8,8,0,0,1,157.66,154.34Z\"/></svg>", "puls": "<svg class=\"ph\" viewBox=\"0 0 256 256\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M72,144H32a8,8,0,0,1,0-16H67.72l13.62-20.44a8,8,0,0,1,13.32,0l25.34,38,9.34-14A8,8,0,0,1,136,128h24a8,8,0,0,1,0,16H140.28l-13.62,20.44a8,8,0,0,1-13.32,0L88,126.42l-9.34,14A8,8,0,0,1,72,144ZM178,40c-20.65,0-38.73,8.88-50,23.89C116.73,48.88,98.65,40,78,40a62.07,62.07,0,0,0-62,62c0,.75,0,1.5,0,2.25a8,8,0,1,0,16-.5c0-.58,0-1.17,0-1.75A46.06,46.06,0,0,1,78,56c19.45,0,35.78,10.36,42.6,27a8,8,0,0,0,14.8,0c6.82-16.67,23.15-27,42.6-27a46.06,46.06,0,0,1,46,46c0,53.61-77.76,102.15-96,112.8-10.83-6.31-42.63-26-66.68-52.21a8,8,0,1,0-11.8,10.82c31.17,34,72.93,56.68,74.69,57.63a8,8,0,0,0,7.58,0C136.21,228.66,240,172,240,102A62.07,62.07,0,0,0,178,40Z\"/></svg>", "info": "<svg class=\"ph\" viewBox=\"0 0 256 256\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm16-40a8,8,0,0,1-8,8,16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40A8,8,0,0,1,144,176ZM112,84a12,12,0,1,1,12,12A12,12,0,0,1,112,84Z\"/></svg>", "uhr": "<svg class=\"ph\" viewBox=\"0 0 256 256\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M200,75.64V40a16,16,0,0,0-16-16H72A16,16,0,0,0,56,40V76a16.07,16.07,0,0,0,6.4,12.8L114.67,128,62.4,167.2A16.07,16.07,0,0,0,56,180v36a16,16,0,0,0,16,16H184a16,16,0,0,0,16-16V180.36a16.09,16.09,0,0,0-6.35-12.77L141.27,128l52.38-39.6A16.05,16.05,0,0,0,200,75.64ZM72,40H184V75.64L178.23,80H77.33L72,76Zm56,78L98.67,96h58.4Zm56,98H72V180l48-36v24a8,8,0,0,0,16,0V144.08l48,36.28Z\"/></svg>", "kalender": "<svg class=\"ph\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\"><path d=\"M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Z\"></path></svg>", "mail": "<svg class=\"ph\" viewBox=\"0 0 256 256\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z\"/></svg>", "stift": "<svg class=\"ph\" viewBox=\"0 0 256 256\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M227.31,73.37,182.63,28.68a16,16,0,0,0-22.63,0L36.69,152A15.86,15.86,0,0,0,32,163.31V208a16,16,0,0,0,16,16H92.69A15.86,15.86,0,0,0,104,219.31L227.31,96a16,16,0,0,0,0-22.63ZM92.69,208H48V163.31l88-88L180.69,120ZM192,108.68,147.31,64l24-24L216,84.68Z\"/></svg>"};
+const ICON = {"pfeil": "<svg class=\"ph pfeil\" viewBox=\"0 0 256 256\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z\"/></svg>", "kurve": "<svg class=\"ph\" viewBox=\"0 0 256 256\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M232,208a8,8,0,0,1-8,8H32a8,8,0,0,1-8-8V48a8,8,0,0,1,16,0v94.37L90.73,98a8,8,0,0,1,10.07-.38l58.81,44.11L218.73,90a8,8,0,1,1,10.54,12l-64,56a8,8,0,0,1-10.07.38L96.39,114.29,40,163.63V200H224A8,8,0,0,1,232,208Z\"/></svg>", "chev": "<svg class=\"ph\" viewBox=\"0 0 256 256\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z\"/></svg>", "zurueck": "<svg class=\"ph\" viewBox=\"0 0 256 256\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z\"/></svg>", "wa": "<svg class=\"ph\" viewBox=\"0 0 256 256\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M187.58,144.84l-32-16a8,8,0,0,0-8,.5l-14.69,9.8a40.55,40.55,0,0,1-16-16l9.8-14.69a8,8,0,0,0,.5-8l-16-32A8,8,0,0,0,104,64a40,40,0,0,0-40,40,88.1,88.1,0,0,0,88,88,40,40,0,0,0,40-40A8,8,0,0,0,187.58,144.84ZM152,176a72.08,72.08,0,0,1-72-72A24,24,0,0,1,99.29,80.46l11.48,23L101,118a8,8,0,0,0-.73,7.51,56.47,56.47,0,0,0,30.15,30.15A8,8,0,0,0,138,155l14.61-9.74,23,11.48A24,24,0,0,1,152,176ZM128,24A104,104,0,0,0,36.18,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24Zm0,192a87.87,87.87,0,0,1-44.06-11.81,8,8,0,0,0-6.54-.67L40,216,52.47,178.6a8,8,0,0,0-.66-6.54A88,88,0,1,1,128,216Z\"/></svg>", "phone": "<svg class=\"ph\" viewBox=\"0 0 256 256\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M222.37,158.46l-47.11-21.11-.13-.06a16,16,0,0,0-15.17,1.4,8.12,8.12,0,0,0-.75.56L134.87,160c-15.42-7.49-31.34-23.29-38.83-38.51l20.78-24.71c.2-.25.39-.5.57-.77a16,16,0,0,0,1.32-15.06l0-.12L97.54,33.64a16,16,0,0,0-16.62-9.52A56.26,56.26,0,0,0,32,80c0,79.4,64.6,144,144,144a56.26,56.26,0,0,0,55.88-48.92A16,16,0,0,0,222.37,158.46ZM176,208A128.14,128.14,0,0,1,48,80,40.2,40.2,0,0,1,82.87,40a.61.61,0,0,0,0,.12l21,47L83.2,111.86a6.13,6.13,0,0,0-.57.77,16,16,0,0,0-1,15.7c9.06,18.53,27.73,37.06,46.46,46.11a16,16,0,0,0,15.75-1.14,8.44,8.44,0,0,0,.74-.56L168.89,152l47,21.05h0s.08,0,.11,0A40.21,40.21,0,0,1,176,208Z\"/></svg>", "restart": "<svg class=\"ph\" viewBox=\"0 0 256 256\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M224,128a96,96,0,0,1-94.71,96H128A95.38,95.38,0,0,1,62.1,197.8a8,8,0,0,1,11-11.63A80,80,0,1,0,71.43,71.39a3.07,3.07,0,0,1-.26.25L44.59,96H72a8,8,0,0,1,0,16H24a8,8,0,0,1-8-8V56a8,8,0,0,1,16,0V85.8L60.25,60A96,96,0,0,1,224,128Z\"/></svg>", "ok": "<svg class=\"ph\" viewBox=\"0 0 256 256\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z\"/></svg>", "pdf": "<svg class=\"ph\" viewBox=\"0 0 256 256\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Zm-42.34-61.66a8,8,0,0,1,0,11.32l-24,24a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L120,164.69V120a8,8,0,0,1,16,0v44.69l10.34-10.35A8,8,0,0,1,157.66,154.34Z\"/></svg>", "puls": "<svg class=\"ph\" viewBox=\"0 0 256 256\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M72,144H32a8,8,0,0,1,0-16H67.72l13.62-20.44a8,8,0,0,1,13.32,0l25.34,38,9.34-14A8,8,0,0,1,136,128h24a8,8,0,0,1,0,16H140.28l-13.62,20.44a8,8,0,0,1-13.32,0L88,126.42l-9.34,14A8,8,0,0,1,72,144ZM178,40c-20.65,0-38.73,8.88-50,23.89C116.73,48.88,98.65,40,78,40a62.07,62.07,0,0,0-62,62c0,.75,0,1.5,0,2.25a8,8,0,1,0,16-.5c0-.58,0-1.17,0-1.75A46.06,46.06,0,0,1,78,56c19.45,0,35.78,10.36,42.6,27a8,8,0,0,0,14.8,0c6.82-16.67,23.15-27,42.6-27a46.06,46.06,0,0,1,46,46c0,53.61-77.76,102.15-96,112.8-10.83-6.31-42.63-26-66.68-52.21a8,8,0,1,0-11.8,10.82c31.17,34,72.93,56.68,74.69,57.63a8,8,0,0,0,7.58,0C136.21,228.66,240,172,240,102A62.07,62.07,0,0,0,178,40Z\"/></svg>", "info": "<svg class=\"ph\" viewBox=\"0 0 256 256\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm16-40a8,8,0,0,1-8,8,16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40A8,8,0,0,1,144,176ZM112,84a12,12,0,1,1,12,12A12,12,0,0,1,112,84Z\"/></svg>", "uhr": "<svg class=\"ph\" viewBox=\"0 0 256 256\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M200,75.64V40a16,16,0,0,0-16-16H72A16,16,0,0,0,56,40V76a16.07,16.07,0,0,0,6.4,12.8L114.67,128,62.4,167.2A16.07,16.07,0,0,0,56,180v36a16,16,0,0,0,16,16H184a16,16,0,0,0,16-16V180.36a16.09,16.09,0,0,0-6.35-12.77L141.27,128l52.38-39.6A16.05,16.05,0,0,0,200,75.64ZM72,40H184V75.64L178.23,80H77.33L72,76Zm56,78L98.67,96h58.4Zm56,98H72V180l48-36v24a8,8,0,0,0,16,0V144.08l48,36.28Z\"/></svg>", "kalender": "<svg class=\"ph\" aria-hidden=\"true\" focusable=\"false\" viewBox=\"0 0 256 256\"><path d=\"M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Z\"></path></svg>", "mail": "<svg class=\"ph\" viewBox=\"0 0 256 256\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z\"/></svg>", "stift": "<svg class=\"ph\" viewBox=\"0 0 256 256\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M227.31,73.37,182.63,28.68a16,16,0,0,0-22.63,0L36.69,152A15.86,15.86,0,0,0,32,163.31V208a16,16,0,0,0,16,16H92.69A15.86,15.86,0,0,0,104,219.31L227.31,96a16,16,0,0,0,0-22.63ZM92.69,208H48V163.31l88-88L180.69,120ZM192,108.68,147.31,64l24-24L216,84.68Z\"/></svg>", "schloss": "<svg class=\"ph\" viewBox=\"0 0 256 256\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M208,80H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM96,56a32,32,0,0,1,64,0V80H96ZM208,208H48V96H208V208Zm-68-56a12,12,0,1,1-12-12A12,12,0,0,1,140,152Z\"/></svg>", "schloss_auf": "<svg class=\"ph\" viewBox=\"0 0 256 256\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M208,80H96V56a32,32,0,0,1,32-32c15.37,0,29.2,11,32.16,25.59a8,8,0,0,0,15.68-3.18C171.32,24.15,151.2,8,128,8A48.05,48.05,0,0,0,80,56V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80Zm0,128H48V96H208V208Zm-68-56a12,12,0,1,1-12-12A12,12,0,0,1,140,152Z\"/></svg>"};
 const LUECKEN = {"bu_fehlt": {"titel": "Berufsunfähigkeit absichern", "text": "Ohne private BU fehlen Ihnen im Ernstfall rund {b1} im Monat. Das Versorgungswerk zahlt in der Regel erst, wenn Sie gar nicht mehr ärztlich arbeiten können.", "titel_ar": "تأمين ضد العجز المهني", "text_ar": "من دون تأمين خاص ضد العجز المهني ينقصك في حالة العجز نحو {b1} شهريًا. وصندوق التقاعد المهني لا يدفع عادةً إلا عندما تعجز تمامًا عن أي عمل طبي."}, "bu_fehlt_op": {"titel": "Berufsunfähigkeit absichern", "text": "Ohne private BU fehlen Ihnen im Ernstfall rund {b1} im Monat. Können Sie nicht mehr operieren, aber noch anders ärztlich arbeiten, zahlt das Versorgungswerk nichts.", "titel_ar": "تأمين ضد العجز المهني", "text_ar": "من دون تأمين خاص ضد العجز المهني ينقصك في حالة العجز نحو {b1} شهريًا. وإذا لم تعد تستطيع إجراء العمليات لكنك ما زلت قادرًا على عمل طبي آخر، فلن يدفع صندوق التقاعد المهني شيئًا."}, "bu_hoehe": {"titel": "Höhe Ihrer BU prüfen", "text": "Sie kennen die Höhe Ihrer BU-Rente nicht. Viele BU-Verträge stammen aus dem Studium und wurden nie erhöht.", "titel_ar": "تحقّق من قيمة تأمين العجز المهني", "text_ar": "لا تعرف قيمة معاش العجز المهني لديك. وكثير من هذه العقود أُبرمت أثناء الدراسة ولم تُرفع قيمتها أبدًا."}, "bu_niedrig": {"titel": "BU an Ihr Einkommen anpassen", "text": "Ihre BU-Rente deckt {p1} Ihres Nettos. Im Ernstfall fehlen rund {b1} im Monat.", "titel_ar": "اجعل تأمين العجز المهني يناسب دخلك", "text_ar": "معاش العجز المهني لديك يغطي {p1} من صافي دخلك. وفي حالة العجز ينقصك نحو {b1} شهريًا."}, "ktg": {"titel": "Krankentagegeld ergänzen", "text": "Ab der siebten Krankheitswoche fehlen Ihnen rund {b1} im Monat.", "titel_ar": "أضف الراتب اليومي في حال المرض", "text_ar": "ابتداءً من الأسبوع السابع من المرض ينقصك نحو {b1} شهريًا."}, "ktg_praxis": {"titel": "Krankentagegeld ergänzen", "text": "Sind Sie länger krank, fehlen Ihnen rund {b1} im Monat. Als Praxisinhaber bekommen Sie keine Lohnfortzahlung.", "titel_ar": "أضف الراتب اليومي في حال المرض", "text_ar": "إذا مرضت لفترة طويلة ينقصك نحو {b1} شهريًا، فبصفتك صاحب عيادة لا يستمر دفع راتبك."}, "familie_nein": {"titel": "Familie absichern", "text": "Ihre Familie ist im Todesfall nicht abgesichert. Die Risikolebensversicherung gehört auf Miete, Kredite und Kinder abgestimmt.", "titel_ar": "احمِ عائلتك", "text_ar": "عائلتك غير محمية ماليًا في حال الوفاة. ويجب أن يتناسب تأمين الحياة مع الإيجار والقروض والأطفال."}, "familie_teil": {"titel": "Familie absichern", "text": "Ihre Familie ist nur teilweise abgesichert. Die Risikolebensversicherung gehört auf Miete, Kredite und Kinder abgestimmt.", "titel_ar": "احمِ عائلتك", "text_ar": "عائلتك محمية جزئيًا فقط. ويجب أن يتناسب تأمين الحياة مع الإيجار والقروض والأطفال."}, "haftung": {"titel": "Haftung lückenlos machen", "text": "Die Klinik-Police deckt keinen Rückgriff bei grober Fahrlässigkeit. Eine eigene Berufshaftpflicht schließt diese Lücke.", "titel_ar": "سدّ ثغرة المسؤولية", "text_ar": "وثيقة المستشفى لا تغطي رجوعه عليك في حالة الإهمال الجسيم، وتأمين المسؤولية المهنية الخاص بك يسدّ هذه الثغرة."}, "praxis_ausfall": {"titel": "Praxisausfall absichern", "text": "Fallen Sie länger aus, laufen Miete, Gehälter und Kredite weiter. Eine Praxisausfallversicherung zahlt dann die laufenden Kosten.", "titel_ar": "أمّن توقف العيادة", "text_ar": "إذا توقفت عن العمل لفترة طويلة، يستمر الإيجار والرواتب والقروض. وتأمين توقف العيادة يدفع حينها التكاليف الجارية."}, "haende": {"titel": "Hände absichern", "text": "In Ihrem Fach hängt Ihr Einkommen an Ihren Händen. Eine Unfallversicherung mit Ärzte-Gliedertaxe bewertet Verletzungen an Hand und Fingern höher.", "titel_ar": "أمّن يديك", "text_ar": "في تخصصك يعتمد دخلك على يديك. وتأمين الحوادث بجدول تعويضات خاص بالأطباء يقيّم إصابات اليد والأصابع بقيمة أعلى."}, "dispo": {"titel": "Teure Schulden tilgen", "text": "Dispo und Kreditkarte kosten oft zweistellige Zinsen. Erst tilgen, dann anlegen.", "titel_ar": "سدّد الديون المكلفة", "text_ar": "السحب على المكشوف وبطاقات الائتمان تكلّف غالبًا فوائد من خانتين. سدّد أولًا، ثم استثمر."}, "ruecklage": {"titel": "Rücklage aufbauen", "text": "Halten Sie etwa drei Netto-Monatsgehälter griffbereit, bei Ihnen rund {b1}. Dann müssen Sie im Notfall nichts verkaufen.", "titel_ar": "ابنِ احتياطيًا", "text_ar": "احتفظ بما يعادل ثلاثة رواتب صافية تقريبًا في متناول يدك، أي نحو {b1} في حالتك. وعندها لن تضطر إلى بيع شيء في حالة الطوارئ."}, "sparquote": {"titel": "Sparquote erhöhen", "text": "Für Ihre Karrierestufe empfehlen wir {p1} Ihres Nettos, also rund {b1} im Monat. Heute sind es rund {b2}.", "titel_ar": "ارفع نسبة الادخار", "text_ar": "لمرحلتك المهنية نوصي بـ{p1} من صافي دخلك، أي نحو {b1} شهريًا. وهي اليوم نحو {b2}."}, "rente": {"titel": "Rentenlücke schließen", "text": "Bis 70 % Ihres Nettos fehlen im Ruhestand rund {b1} im Monat. Dafür bräuchten Sie heute zusätzlich rund {b2} im Monat.", "titel_ar": "سدّ فجوة التقاعد", "text_ar": "للوصول إلى 70% من صافي دخلك ينقصك في التقاعد نحو {b1} شهريًا. ولتحقيق ذلك تحتاج اليوم إلى ادخار إضافي بنحو {b2} شهريًا."}, "rente_kurz": {"titel": "Rentenlücke schließen", "text": "Bis 70 % Ihres Nettos fehlen im Ruhestand rund {b1} im Monat.", "titel_ar": "سدّ فجوة التقاعد", "text_ar": "للوصول إلى 70% من صافي دخلك ينقصك في التقاعد نحو {b1} شهريًا."}, "konto": {"titel": "Erspartes arbeiten lassen", "text": "Auf dem Konto verliert Erspartes nach Inflation an Wert. Weltweite Aktien brachten von 1900 bis 2024 im Schnitt 5,2 % im Jahr über der Inflation, mit starken Schwankungen.", "titel_ar": "اجعل مدخراتك تعمل", "text_ar": "في الحساب البنكي تفقد المدخرات قيمتها بفعل التضخم. وقد حققت الأسهم العالمية بين 1900 و2024 في المتوسط 5.2% سنويًا فوق التضخم، مع تقلبات قوية."}};
 const VERSION = "2026-12-19b";
 const SPEICHER = "medillion-befund-v6";
@@ -1419,11 +1437,13 @@ function ruhestandHtml(r) {
   <ul class="bf-weg">${kacheln.map(([l, w, u]) => `<li><span class="caption-1 muted">${esc(l)}</span><strong class="heading-6">${esc(w)}</strong><span class="caption-2 muted">${esc(u)}</span></li>`).join("")}</ul>
  </article>`;
 }
+const frei = () => !!(s.frei || s.gesendet); /* Befund vollständig sichtbar erst nach dem Eintragen */
+const knopfText = () => frei() ? T("Befund per E-Mail erhalten", "أرسل التشخيص إلى بريدي") : T("Meinen Befund freischalten", "افتح تشخيصي الكامل");
 function formHtml() {
  const k = s.kontakt, pills = (AR ? [["ar", "العربية"], ["de", "الألمانية"], ["en", "الإنجليزية"]] : [["de", "Deutsch"], ["ar", "Arabisch"], ["en", "Englisch"]]).map(([v, l]) => `<label class="pill body-5"><input type="radio" name="sprache" value="${v}"${k.sprache === v ? " checked" : ""}><span>${l}</span></label>`).join("");
  return `<form class="gate" id="gate" novalidate>
-  <h3 class="heading-5">${T("Ihr Befund per E-Mail", "تشخيصك عبر البريد الإلكتروني")}</h3>
-  <p class="body-6 gate-sub">${T("Mit allen Werten zum Nachlesen. Danach melden wir uns für ein kostenloses Gespräch.", "مع كل القيم للرجوع إليها. وبعدها نتواصل معك لموعد مجاني.")}</p>
+  <h3 class="heading-5">${frei() ? T("Ihr Befund per E-Mail", "تشخيصك عبر البريد الإلكتروني") : T("Vollständigen Befund freischalten", "افتح تشخيصك الكامل")}</h3>
+  <p class="body-6 gate-sub">${frei() ? T("Mit allen Werten zum Nachlesen. Danach melden wir uns für ein kostenloses Gespräch.", "مع كل القيم للرجوع إليها. وبعدها نتواصل معك لموعد مجاني.") : T("Sofort hier auf der Seite und zusätzlich per E-Mail.", "يظهر فورًا هنا في الصفحة، ويصلك أيضًا عبر البريد الإلكتروني.")}</p>
   <div class="gate-felder">
    <div><label class="field body-5" for="vorname">${T("Vorname", "الاسم الأول")}</label><input class="input body-3" id="vorname" type="text" dir="auto" autocomplete="given-name" maxlength="40" value="${esc(k.vorname)}" aria-describedby="vornameErr"><p class="err caption-2" id="vornameErr" hidden>${T("Bitte geben Sie Ihren Vornamen ein.", "يرجى إدخال اسمك الأول.")}</p></div>
    <div><label class="field body-5" for="nachname">${T("Nachname", "اسم العائلة")}</label><input class="input body-3" id="nachname" type="text" dir="auto" autocomplete="family-name" maxlength="40" value="${esc(k.nachname)}" aria-describedby="nachnameErr"><p class="err caption-2" id="nachnameErr" hidden>${T("Bitte geben Sie Ihren Nachnamen ein.", "يرجى إدخال اسم العائلة.")}</p></div>
@@ -1432,7 +1452,7 @@ function formHtml() {
   </div>
   <fieldset class="pills"><legend class="body-5">${T("Gesprächssprache", "لغة المحادثة")}</legend><div class="pill-reihe">${pills}</div></fieldset>
   <input class="hp" id="hp" name="firma" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
-  <button class="btn btn-mint button-lg send" type="submit">${ICON.mail}<span>${T("Befund per E-Mail erhalten", "أرسل التشخيص إلى بريدي")}</span></button>
+  <button class="btn btn-mint button-lg send" type="submit">${frei() ? ICON.mail : ICON.schloss_auf}<span>${knopfText()}</span></button>
   <p class="err caption-2" id="sendErr" role="alert" hidden></p>
   <p class="note caption-2">${T("Mit dem Klick erhalten Sie Ihren Befund per E-Mail. Wir melden uns danach einmal per Telefon oder E-Mail, um ein kostenloses Gespräch zu vereinbaren. Ihre Angaben nutzen wir nur dafür. Widersprechen können Sie jederzeit mit einer kurzen Nachricht.",
    "بالنقر تحصل على تشخيصك عبر البريد الإلكتروني. بعدها نتواصل معك مرة واحدة هاتفيًا أو بالبريد لتحديد موعد مجاني. ولا نستخدم بياناتك إلا لهذا الغرض، ويمكنك الاعتراض في أي وقت برسالة قصيرة.")} <a href="index.html#datenschutz">${T("Datenschutzerklärung", "سياسة الخصوصية")}</a></p>
@@ -1507,8 +1527,7 @@ function ergebnisHtml(r) {
   "Vergleichswerte: TV-Ärzte/VKA ab 1.6.2026, TV-Ärzte/TdL ab 1.4.2026, Kienbaum-Vergütungsreport 2019 (Chefärzte), Zi-Praxis-Panel (Jahresüberschuss je Inhaber 2023), KZBV-Jahrbuch 2025 (Zahnärzte 2023)."
  ];
  const gesendetNeu = s.gesendet;
- return `<div class="bf">
- <header class="bf-kopf">
+ const kopf = ` <header class="bf-kopf">
   <div><p class="eyebrow caption-3">${T("Finanzbefund · Stand", "التشخيص المالي · بتاريخ")} ${heute()}</p><h1 class="heading-2" id="bf-h" tabindex="-1">${T("Ihr Finanzbefund", "تشخيصك المالي")}</h1><p class="body-3 muted">${esc(unter)}</p></div>
   <button type="button" class="btn btn-ghost-d button-sm" data-aendern>${ICON.stift}<span>${T("Antworten ändern", "تعديل الإجابات")}</span></button>
  </header>
@@ -1523,7 +1542,27 @@ function ergebnisHtml(r) {
    ${selbstSatz(r) ? `<p class="caption-2 selbst">${esc(selbstSatz(r))}</p>` : ""}
   </div>
  </section>
- <section class="bf-drei" aria-label="${T("Die drei Bereiche", "المحاور الثلاثة")}">${r.bereiche.map((B, i) => bereichHtml(B, i, r)).join("")}</section>
+`;
+ const hinweis = ` <p class="caption-2 muted bf-hinweis">${T("Diese Auswertung ist eine Hochrechnung mit gerundeten Angaben und den genannten Annahmen. Sie ersetzt keine Beratung und ist keine Anlageempfehlung. Erstinformation nach § 15 VersVermV und Impressum finden Sie auf der Website.",
+  "هذا التحليل تقدير مبني على بيانات مقرَّبة والافتراضات المذكورة، ولا يغني عن الاستشارة، وليس توصية استثمارية. تجد المعلومات الأولية وفق المادة 15 من لائحة وساطة التأمين وبيانات الناشر على الموقع.")}</p>
+ <button type="button" class="link-btn button-sm restart" data-restart>${ICON.restart}${T("Befund neu starten", "ابدأ التشخيص من جديد")}</button>
+`;
+ if (!frei()) {
+  const g = lk[0];
+  const verdeckt = t => esc(t).replace(/\d[\d.,]*[\s\u00a0\u202f]?(?:€|يورو|%)/g, m => `<span class="verdeckt" aria-hidden="true">${m}</span><span class="sr-only">${T("verdeckt", "مخفي")}</span>`);
+  const kurz = r.bereiche.map((B, i) => { const p = B.max ? B.punkte / B.max : 0; return `<article class="ber" style="--p:${p.toFixed(3)};--i:${i}"><header class="ber-kopf"><h3 class="title-2">${esc(B.name)}</h3><p class="ber-pkt"><strong class="heading-5">${B.punkte}</strong><span class="caption-2"> ${T("von", "من")} ${B.max}</span></p></header><div class="ber-bar ${ampel(p)}" role="img" aria-label="${B.punkte} ${T("von", "من")} ${B.max} ${T("Punkten", "نقطة")}"><span></span></div></article>`; }).join("");
+  return `<div class="bf bf-zu">
+${kopf} <section class="bf-drei bf-kurz" aria-label="${T("Die drei Bereiche", "المحاور الثلاثة")}">${kurz}</section>
+ ${g ? `<section class="bf-tz" aria-labelledby="bf-tz-h"><article class="karte tz-luecke"><p class="eyebrow caption-3">${T("Ihre größte Lücke", "أكبر ثغرة لديك")}</p><h2 class="title-2" id="bf-tz-h">${esc(g.titel)}</h2><p class="body-6">${verdeckt(g.text)}</p></article></section>` : ""}
+ <section class="bf-schloss" aria-labelledby="bf-schloss-h">
+  <div class="schloss-vorschau" aria-hidden="true" inert>${r.bereiche.map((B, i) => bereichHtml(B, i, r)).join("")}${ruhestandHtml(r)}</div>
+  <div class="schloss-badge"><span class="schloss-ic">${ICON.schloss}</span><h2 class="title-2" id="bf-schloss-h">${T("Ihr vollständiger Befund", "تشخيصك الكامل")}</h2><p class="caption-2">${T("Alle Teilnoten, Euro-Beträge, Lücken und unsere Empfehlung", "كل الدرجات الفرعية والمبالغ باليورو والثغرات وتوصيتنا")}</p></div>
+ </section>
+ <section class="bf-empf bf-tor" id="anfordern" aria-label="${T("Befund freischalten", "فتح التشخيص")}"><div class="empf-form" id="formBox">${formHtml()}</div></section>
+${hinweis}</div>`;
+ }
+ return `<div class="bf">
+${kopf} <section class="bf-drei" aria-label="${T("Die drei Bereiche", "المحاور الثلاثة")}">${r.bereiche.map((B, i) => bereichHtml(B, i, r)).join("")}</section>
  <section class="bf-sec" aria-labelledby="bf-ruh"><div class="sec-kopf"><h2 class="heading-4" id="bf-ruh">${T("Ihr Ruhestand in Zahlen", "تقاعدك بالأرقام")}</h2></div>${ruhestandHtml(r)}</section>
  <section class="bf-sec" aria-labelledby="bf-lue">
   <div class="sec-kopf"><h2 class="heading-4" id="bf-lue">${AR ? ["الثغرات لديك", "أهم ثغرة لديك", "أهم ثغرتين لديك", "أهم ثلاث ثغرات لديك"][lk.length] : lk.length === 1 ? "Ihre dringendste Lücke" : lk.length ? `Ihre ${["", "eine", "zwei", "drei"][lk.length]} dringendsten Lücken` : "Ihre Lücken"}</h2></div>
@@ -1549,10 +1588,7 @@ function ergebnisHtml(r) {
   </div></details>
   ${hb.length ? `<details class="mehr"><summary class="heading-6">${T("Sofort-Hebel", "خطوات فورية")}${ICON.chev}</summary><div class="mehr-in"><ul class="bf-hebel body-6">${hb.map(([t, x]) => `<li><strong>${esc(t)}</strong> ${esc(x)}</li>`).join("")}</ul></div></details>` : ""}
  </section>
- <p class="caption-2 muted bf-hinweis">${T("Diese Auswertung ist eine Hochrechnung mit gerundeten Angaben und den genannten Annahmen. Sie ersetzt keine Beratung und ist keine Anlageempfehlung. Erstinformation nach § 15 VersVermV und Impressum finden Sie auf der Website.",
-  "هذا التحليل تقدير مبني على بيانات مقرَّبة والافتراضات المذكورة، ولا يغني عن الاستشارة، وليس توصية استثمارية. تجد المعلومات الأولية وفق المادة 15 من لائحة وساطة التأمين وبيانات الناشر على الموقع.")}</p>
- <button type="button" class="link-btn button-sm restart" data-restart>${ICON.restart}${T("Befund neu starten", "ابدأ التشخيص من جديد")}</button>
-</div>`;
+${hinweis}</div>`;
 }
 
 function zeigeErgebnis(scrollen) {
@@ -1587,6 +1623,16 @@ function zeigeErgebnis(scrollen) {
  } else { bfBox.classList.remove("an"); fertigZeigen(); }
 }
 
+function freischalten() {
+ const r = rechne(s.a);
+ bfBox.innerHTML = ergebnisHtml(r);
+ bindeErgebnis();
+ bfBox.classList.add("an");
+ sichtbar();
+ const z = $("#wertZahl"); if (z) z.textContent = String(r.wert);
+ const bf = $(".bf", bfBox); if (bf && !RUHIG.matches) bf.classList.add("frisch");
+ const ziel = $(".bf-drei", bfBox); if (ziel) ziel.scrollIntoView({behavior: RUHIG.matches ? "auto" : "smooth", block: "start"});
+}
 function sichtbar() { /* Klassen für die Balken: seg-vw seg-zv seg-verm */
  const els = $$(".bf .sicht");
  if (RUHIG.matches || !("IntersectionObserver" in window)) { els.forEach(e => e.classList.add("in")); return; }
@@ -1644,7 +1690,12 @@ function bindeForm() {
   btn.disabled = true; lbl.textContent = T("Befund wird gesendet", "جارٍ إرسال التشخيص"); err.hidden = true;
   if (!LIVE) {
    await new Promise(res => setTimeout(res, 700));
-   btn.disabled = false; lbl.textContent = T("Befund per E-Mail erhalten", "أرسل التشخيص إلى بريدي");
+   if (!frei()) { /* Vorschau: ohne Versand freischalten, damit man das Ergebnis sieht */
+    s.frei = true; speichern(); freischalten();
+    const e2 = $("#sendErr"); if (e2) { e2.textContent = T("Vorschau: freigeschaltet, ohne E-Mail. Der Versand funktioniert nur auf www.medillion.de.", "معاينة: فُتح التشخيص من دون بريد. الإرسال يعمل فقط على www.medillion.de."); e2.hidden = false; }
+    return;
+   }
+   btn.disabled = false; lbl.textContent = knopfText();
    err.textContent = T("Vorschau: Der Versand funktioniert nur auf www.medillion.de.", "معاينة: الإرسال يعمل فقط على www.medillion.de."); err.hidden = false;
    return;
   }
@@ -1655,15 +1706,18 @@ function bindeForm() {
    try { antwort = await res.json(); } catch {}
   } catch { status = 0; }
   if (status === 200 && antwort && antwort.ok) {
-   Object.assign(s, {gesendet: true, gesendetAn: maske(kontakt.email), gesendetWert: r.wert});
+   const warZu = !frei();
+   Object.assign(s, {gesendet: true, frei: true, gesendetAn: maske(kontakt.email), gesendetWert: r.wert});
    speichern();
+   if (warZu) { freischalten(); return; }
    $("#formBox").innerHTML = erfolgHtml();
    $("#formBox .sent").focus?.();
    return;
   }
-  btn.disabled = false; lbl.textContent = T("Befund per E-Mail erhalten", "أرسل التشخيص إلى بريدي");
+  btn.disabled = false; lbl.textContent = knopfText();
   if (status === 400 && antwort && antwort.feld && felder[antwort.feld]) { zeigeFehler(antwort.feld, false); felder[antwort.feld][0].focus(); return; }
-  if (status === 429) { err.textContent = T("An diese Adresse ging gerade schon ein Befund. Schauen Sie bitte in Ihr Postfach, auch in den Spam-Ordner.", "أُرسل تشخيص إلى هذا العنوان قبل قليل. يرجى التحقق من بريدك، بما في ذلك الرسائل غير المرغوب فيها."); err.hidden = false; return; }
+  if (status !== 400 && !frei()) { s.frei = true; speichern(); freischalten(); } /* Versand gescheitert oder schon gesendet: Befund trotzdem zeigen */
+  if (status === 429) { const e3 = $("#sendErr"); if (e3) { e3.textContent = T("An diese Adresse ging gerade schon ein Befund. Schauen Sie bitte in Ihr Postfach, auch in den Spam-Ordner.", "أُرسل تشخيص إلى هذا العنوان قبل قليل. يرجى التحقق من بريدك، بما في ذلك الرسائل غير المرغوب فيها."); e3.hidden = false; } return; }
   $("#formBox").innerHTML = ersatzHtml(status === 503 ? T("Der E-Mail-Versand ist gerade noch nicht eingerichtet.", "خدمة إرسال البريد غير مفعّلة بعد.") : T("Der Versand hat gerade nicht geklappt.", "لم ينجح الإرسال هذه المرة."));
  });
 }
@@ -1694,7 +1748,7 @@ $$("[data-start]").forEach(b => b.addEventListener("click", e => {
  if (!m) return;
  try {
   const a = bereinigen(JSON.parse(unb64(m[1])));
-  if (Object.keys(a).length >= 6) { s = {...leer(), kontakt: s.kontakt, a, cur: "ergebnis", tErg: Date.now(), t0: Date.now(), teile: [1, 2, 3, 4]}; speichern(); }
+  if (Object.keys(a).length >= 6) { s = {...leer(), kontakt: s.kontakt, a, cur: "ergebnis", tErg: Date.now(), t0: Date.now(), teile: [1, 2, 3, 4], frei: true}; speichern(); }
  } catch {}
  try { history.replaceState(null, "", location.pathname + location.search); } catch {}
 })();
