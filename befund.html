@@ -1669,7 +1669,7 @@ function erfolgHtml() {
  return `<div class="gate erfolg" role="status">
   <p class="sent">${ICON.ok}<span>${T("Ihr Befund ist unterwegs an", "تشخيصك في الطريق إلى")} <bdi>${esc(s.gesendetAn)}</bdi>.</span></p>
   <p class="body-6 gate-sub">${T("Kommt er in ein paar Minuten nicht an, schauen Sie bitte im Spam-Ordner nach. Wir melden uns in den nächsten Tagen bei Ihnen.", "إذا لم يصل خلال دقائق، فتحقق من مجلد الرسائل غير المرغوب فيها. وسنتواصل معك خلال الأيام القادمة.")}</p>
-  <a class="btn btn-mint button-md" href="${KALENDER}">${ICON.kalender}<span>${T("Lieber direkt einen Termin buchen", "أو احجز موعدًا مباشرة")}</span></a>
+  <a class="btn btn-mint button-md" href="${KALENDER}">${ICON.kalender}<span>${T("Lieber direkt ein kostenfreies Erstgespräch buchen", "أو احجز استشارتك الأولى المجانية مباشرة")}</span></a>
   ${s.gesendetWert != null && s.gesendetWert !== rechne(s.a).wert ? `<button type="button" class="link-btn button-sm" data-neu-senden>${ICON.mail}${T("Aktualisierten Befund noch einmal senden", "أرسل التشخيص المحدَّث مرة أخرى")}</button>` : ""}
  </div>`;
 }
@@ -1681,7 +1681,7 @@ function ersatzHtml(grund) {
   <p class="sent warn">${ICON.info}<span>${esc(grund)}</span></p>
   <p class="body-6 gate-sub">${T("Ihr Befund bleibt hier gespeichert. Schreiben Sie uns kurz, oder buchen Sie direkt einen Termin.", "تشخيصك محفوظ هنا. راسلنا باختصار، أو احجز موعدًا مباشرة.")}</p>
   <div class="gate-knoepfe"><a class="btn btn-mint button-md" href="https://wa.me/${KONTAKT.wa}?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">${ICON.wa}<span>${T("Per WhatsApp schreiben", "راسلنا عبر واتساب")}</span></a>
-  <a class="btn btn-outline-hell button-md" href="${KALENDER}">${ICON.kalender}<span>${T("Termin buchen", "احجز موعدًا")}</span></a></div>
+  <a class="btn btn-outline-hell button-md" href="${KALENDER}">${ICON.kalender}<span>${T("Kostenfreies Erstgespräch buchen", "احجز استشارتك الأولى المجانية")}</span></a></div>
   <button type="button" class="link-btn button-sm" data-nochmal>${T("Noch einmal versuchen", "حاول مرة أخرى")}</button>
  </div>`;
 }
