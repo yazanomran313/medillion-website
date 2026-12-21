@@ -2,38 +2,44 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.medillion.de/</loc>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.medillion.de/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.medillion.de/de/"/>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.medillion.de/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.medillion.de/ar/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.medillion.de/"/>
   </url>
   <url>
-    <loc>https://www.medillion.de/de/</loc>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.medillion.de/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.medillion.de/de/"/>
+    <loc>https://www.medillion.de/ar/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.medillion.de/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.medillion.de/ar/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.medillion.de/"/>
   </url>
   <url>
     <loc>https://www.medillion.de/ueber-mich</loc>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.medillion.de/ueber-mich"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.medillion.de/de/ueber-mich"/>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.medillion.de/ueber-mich"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.medillion.de/ar/ueber-mich"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.medillion.de/ueber-mich"/>
   </url>
   <url>
-    <loc>https://www.medillion.de/de/ueber-mich</loc>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.medillion.de/ueber-mich"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.medillion.de/de/ueber-mich"/>
+    <loc>https://www.medillion.de/ar/ueber-mich</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.medillion.de/ueber-mich"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.medillion.de/ar/ueber-mich"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.medillion.de/ueber-mich"/>
   </url>
   <url>
-    <loc>https://www.medillion.de/befund</loc>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.medillion.de/befund"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.medillion.de/de/befund"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.medillion.de/befund"/>
+    <loc>https://www.medillion.de/termin</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.medillion.de/termin"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.medillion.de/ar/termin"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.medillion.de/termin"/>
   </url>
   <url>
-    <loc>https://www.medillion.de/de/befund</loc>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://www.medillion.de/befund"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://www.medillion.de/de/befund"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.medillion.de/befund"/>
+    <loc>https://www.medillion.de/ar/termin</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.medillion.de/termin"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.medillion.de/ar/termin"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.medillion.de/termin"/>
   </url>
 </urlset>
