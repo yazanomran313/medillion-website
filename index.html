@@ -1583,7 +1583,8 @@ main h2{font-size:30px!important;line-height:36px!important}@media (min-width:64
 
 /* 22.12.2026, Feedback: Logo in der Mitte, Kaesten im Blocksatz, kleine Erklaerungen unter den Zahlen */
 .v2-kopf:not(.v2-kopf-mitte){display:grid;grid-template-columns:1fr auto 1fr;gap:8px}.v2-kopf:not(.v2-kopf-mitte) .v2-logo{grid-column:2;grid-row:1}.v2-kopf:not(.v2-kopf-mitte) .v2-nav{display:contents}.v2-kopf:not(.v2-kopf-mitte) .v2-nl{grid-column:1;grid-row:1;justify-self:start}.v2-kopf:not(.v2-kopf-mitte) .v2-spr{grid-column:3;grid-row:1;justify-self:end}
-.v2-zahlen{padding-bottom:24px}.v2-zahlen sup,.v2-zahlen-note sup{font-size:.7em;line-height:0;vertical-align:super}.v2-zahlen-note{max-width:640px;margin:0 auto;padding:0 16px 48px;color:#4E5D75;font-size:12px;line-height:18px;text-align:center;text-wrap:balance}
+.v2-zahlen sup,.v2-hinweise sup{font-size:.75em;line-height:0;vertical-align:super}.v2-zahlen sup a{display:inline-block;margin:-14px -10px;padding:14px 10px;color:inherit;line-height:1;text-decoration:none}.v2-zahlen sup a:hover{color:#0B7A5E}.v2-zahlen a,.v2-zahlen li{scroll-margin-top:160px}
+.v2-hinweise{margin-top:32px;padding-top:24px;border-top:1px solid rgba(244,247,251,.18);color:#CBD6E5;font-size:14px;line-height:20px}.v2-hinweise p{margin:0;padding:6px 8px;border-radius:8px;transition:background .3s}.v2-hinweise p:target{background:rgba(67,208,177,.18);color:#F4F7FB}.v2-hinweise a{color:#43D0B1;text-decoration:none}
 .v2-figur{width:75%;max-width:314px}@media (min-width:640px){.v2-figur{width:368px;max-width:none}}@media (min-width:1024px){.v2-figur{width:410px}}
 </style></head>
 <body class="v2"><a class="skip button-sm" href="#start">Zum Inhalt</a><a class="v2-neu" href="befund.html"><b>NEU</b><span>Der Finanzbefund für Ärzte ist da:</span><u>Kostenfrei starten<svg aria-hidden="true" class="ph" focusable="false" viewbox="0 0 256 256"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"></path></svg></u></a><header class="v2-kopf"><a aria-label="Medillion, zur Startseite" class="v2-logo" href="#start"><img alt="Medillion" class="logo-quer" height="250" src="logo-medillion-dunkel.svg" width="955"/></a><nav aria-label="Hauptnavigation" class="v2-nav"><span aria-label="Sprache" class="v2-spr" role="group"><a aria-current="true" href="index.html" hreflang="de" lang="de">DE</a><i aria-hidden="true"></i><span class="v2-ar-folgt" lang="ar" title="Arabische Fassung folgt">عربي</span></span><a class="v2-nl" href="ueber-mich.html">Über mich</a></nav></header><main id="start"><section aria-labelledby="hero-h" class="hero v2-held2">
@@ -1594,11 +1595,10 @@ main h2{font-size:30px!important;line-height:36px!important}@media (min-width:64
 </section><section aria-label="Medillion in Zahlen" class="v2-band" data-reveal="">
 <ul class="v2-zahlen">
 <li><strong>120+</strong><span>Kunden betreut</span></li>
-<li><strong>12 Mio. €+</strong><span>Vertragsvolumen vermittelt<sup>1</sup></span></li>
-<li><strong>25 %</strong><span>weniger Beitrag nach dem Wechsel<sup>2</sup></span></li>
+<li><strong>12 Mio. €+</strong><span>Vertragsvolumen vermittelt<sup><a aria-label="Hinweis 1 am Seitenende" href="#hinweis-1" id="zahl-1">1</a></sup></span></li>
+<li><strong>25 %</strong><span>weniger Beitrag nach dem Wechsel<sup><a aria-label="Hinweis 2 am Seitenende" href="#hinweis-2" id="zahl-2">2</a></sup></span></li>
 <li><strong>0 €</strong><span>Kosten für die Beratung</span></li>
 </ul>
-<p class="v2-zahlen-note"><sup>1</sup> Beiträge aller vermittelten Verträge, über die Laufzeit gerechnet. <sup>2</sup> 54 bestehende Verträge von 28 Kunden, bei gleicher oder besserer Leistung, sobald alle Wechsel greifen.</p>
 </section><section aria-labelledby="wz-h" class="v2-werkzeug" data-reveal="" id="selbsttest">
 <span class="v2-etikett">Neu</span>
 <a aria-hidden="true" class="v2-wz-bild" href="befund.html" tabindex="-1"><img alt="Beispiel des Finanzbefunds: zwei gedruckte Seiten auf einem Beratungstisch, mit erfundenen Angaben" decoding="async" height="1080" loading="lazy" src="muster-befund-blaetter.webp" width="1440"/></a>
@@ -1634,7 +1634,11 @@ main h2{font-size:30px!important;line-height:36px!important}@media (min-width:64
 <p>Status nach § 34d GewO eintragen, Registrierungsnummer im Vermittlerregister, zuständige IHK, Schlichtungsstellen (Versicherungsombudsmann, Ombudsmann der privaten Krankenversicherung).</p>
 <h3 class="body-4" id="datenschutz">Datenschutz</h3>
 <p>Datenschutzerklärung eintragen. Darin gehören der Versand des Befunds per E-Mail über Brevo, das Hosting bei Cloudflare, die interne Benachrichtigung per E-Mail und die Speicherung von Antworten, Name, E-Mail, Nummer, Zeitpunkt und Einwilligungstext im CRM von Brevo als Nachweis nach § 7a UWG. Die Seite setzt keine Cookies und lädt keine Inhalte von Dritten. Bis zum Absenden bleibt der Fortschritt im Befund nur in Ihrem Browser.</p>
-</div></div></footer><script>
+</div><div class="v2-hinweise" role="note">
+<p id="hinweis-1"><a aria-label="Zurück zur Zahl" href="#zahl-1"><sup>1</sup></a> Beiträge aller vermittelten Verträge, über die Laufzeit gerechnet.</p>
+<p id="hinweis-2"><a aria-label="Zurück zur Zahl" href="#zahl-2"><sup>2</sup></a> Die Kunden, die wir besser gestellt haben, bei gleicher oder besserer Leistung, sobald alle Wechsel greifen.</p>
+</div>
+</div></footer><script>
 /* Bewegung und Navigation (19.12.2026). Ohne Bibliotheken.
    1 Navigation kompakt   2 Scroll-Einblendung   3 Magnet-Buttons
    4 Lichtkegel   5 Anker mit Fokus   6 Puls-Linie im Hero   7 Unterstreichung.
