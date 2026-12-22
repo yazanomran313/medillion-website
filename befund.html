@@ -769,6 +769,15 @@ body.v2l{background:#FFFFFF;background-image:none;color:#16335F}
 .v2-engpass .e-t{font:600 12px/1 var(--font);fill:#DCE5F0}
 .v2-engpass .e-rot{fill:#F87171}
 .v2-engpass .e-mint{fill:#43D0B1}
+.v2-engpass .e-zu,.v2-engpass .e-auf,.v2-engpass .e-stent,.v2-engpass .e-pfeil{transition:opacity .7s cubic-bezier(.22,1,.36,1),transform 1.2s cubic-bezier(.22,1,.36,1)}
+.v2-engpass .e-auf{opacity:0;transition-delay:.9s}
+.v2-engpass .e-zu{transition-delay:.9s}
+.v2-engpass .e-stent{opacity:0;transform:translateX(-150px)}
+.v2-engpass .e-pfeil{opacity:.35;transition-delay:1.2s}
+.v2-engpass.offen .e-zu{opacity:0}
+.v2-engpass.offen .e-auf,.v2-engpass.offen .e-stent,.v2-engpass.offen .e-pfeil{opacity:1}
+.v2-engpass.offen .e-stent{transform:none}
+@media (prefers-reduced-motion:reduce){.v2-engpass *{transition:none!important}}
 .v2-engpass figcaption{margin-top:12px;color:#B3C2D8;font-size:14px;line-height:20px;text-align:center}
 
 /* ===== Entwurf A, überarbeitet (21.12.2026): Karo-Hintergrund, Schrift und Bewegung wie in Entwurf B ===== */
@@ -866,19 +875,16 @@ a.btn.btn-befund.button-lg{max-width:100%;white-space:normal;text-align:center;t
 <p class="pill-top caption-1"><span aria-hidden="true" class="dot"></span>Kostenfreier Finanzbefund für Ärzte</p>
 <h1 class="heading-1" id="optin-h"><span class="grad">Finden Sie den Engpass,</span> <span class="mint-t">der Ihr Vermögen bremst</span></h1>
 <p class="lead"><span>Ihr persönlicher Befund in 2 Minuten.</span> <span>Wenn Sie möchten, gehen wir ihn in der Finanzsprechstunde mit Ihnen durch.</span></p><figure class="v2-engpass">
-<svg aria-label="Schema: oben ein Gefäß mit einer Engstelle, unten dasselbe Gefäß, durch einen Stent wieder offen, vom Einkommen zum Vermögen." role="img" viewbox="0 0 360 190">
-<path d="M10 20H140C156 20 162 35 180 35C198 35 204 20 220 20H350V60H220C204 60 198 45 180 45C162 45 156 60 140 60H10Z" fill="rgba(244,247,251,.10)"></path>
-<path d="M10 20H140M220 20H350M10 60H140M220 60H350" fill="none" stroke="#B3C2D8" stroke-linecap="round" stroke-width="2"></path>
-<path d="M140 20C156 20 162 35 180 35C198 35 204 20 220 20M140 60C156 60 162 45 180 45C198 45 204 60 220 60" fill="none" stroke="#F87171" stroke-linecap="round" stroke-width="3"></path>
-<path d="M330 40h12m-5-5l5 5-5 5" fill="none" stroke="#B3C2D8" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" opacity=".6"></path>
-<text class="e-t e-rot" text-anchor="middle" x="180" y="80">Engpass</text>
-<path d="M10 100H350V140H10Z" fill="rgba(67,208,177,.10)"></path>
-<path d="M10 100H350M10 140H350" fill="none" stroke="#B3C2D8" stroke-linecap="round" stroke-width="2"></path>
-<path d="M136 100H230V140H136Z" fill="none" stroke="#43D0B1" stroke-width="2.5"></path>
-<path d="M140 100l6 8-6 8 6 8-6 8 6 8" fill="none" stroke="#43D0B1" stroke-linejoin="round" stroke-width="2"></path><path d="M157 100l6 8-6 8 6 8-6 8 6 8" fill="none" stroke="#43D0B1" stroke-linejoin="round" stroke-width="2"></path><path d="M174 100l6 8-6 8 6 8-6 8 6 8" fill="none" stroke="#43D0B1" stroke-linejoin="round" stroke-width="2"></path><path d="M191 100l6 8-6 8 6 8-6 8 6 8" fill="none" stroke="#43D0B1" stroke-linejoin="round" stroke-width="2"></path><path d="M208 100l6 8-6 8 6 8-6 8 6 8" fill="none" stroke="#43D0B1" stroke-linejoin="round" stroke-width="2"></path><path d="M225 100l6 8-6 8 6 8-6 8 6 8" fill="none" stroke="#43D0B1" stroke-linejoin="round" stroke-width="2"></path>
-<path d="M322 120h20m-7-7l7 7-7 7" fill="none" stroke="#43D0B1" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
-<text class="e-t e-mint" text-anchor="middle" x="183" y="160">Stent</text>
-<text class="e-t" x="12" y="182">Einkommen</text><text class="e-t" text-anchor="end" x="348" y="182">Vermögen</text>
+<svg aria-label="Schema: ein Gefäß mit einer Engstelle vom Einkommen zum Vermögen. Ein Stent öffnet die Engstelle." role="img" viewbox="0 0 360 150">
+<path class="e-zu" d="M10 50H140C156 50 162 65 180 65C198 65 204 50 220 50H350V90H220C204 90 198 75 180 75C162 75 156 90 140 90H10Z" fill="rgba(244,247,251,.10)"></path>
+<path class="e-auf" d="M10 50H350V90H10Z" fill="rgba(67,208,177,.10)"></path>
+<path d="M10 50H140M220 50H350M10 90H140M220 90H350" fill="none" stroke="#B3C2D8" stroke-linecap="round" stroke-width="2"></path>
+<path class="e-zu" d="M140 50C156 50 162 65 180 65C198 65 204 50 220 50M140 90C156 90 162 75 180 75C198 75 204 90 220 90" fill="none" stroke="#F87171" stroke-linecap="round" stroke-width="3"></path>
+<path class="e-auf" d="M140 50H220M140 90H220" fill="none" stroke="#B3C2D8" stroke-linecap="round" stroke-width="2"></path>
+<g class="e-stent"><path d="M136 50H230V90H136Z" fill="none" stroke="#43D0B1" stroke-width="2.5"></path><path d="M140 50l6 8-6 8 6 8-6 8 6 8" fill="none" stroke="#43D0B1" stroke-linejoin="round" stroke-width="2"></path><path d="M157 50l6 8-6 8 6 8-6 8 6 8" fill="none" stroke="#43D0B1" stroke-linejoin="round" stroke-width="2"></path><path d="M174 50l6 8-6 8 6 8-6 8 6 8" fill="none" stroke="#43D0B1" stroke-linejoin="round" stroke-width="2"></path><path d="M191 50l6 8-6 8 6 8-6 8 6 8" fill="none" stroke="#43D0B1" stroke-linejoin="round" stroke-width="2"></path><path d="M208 50l6 8-6 8 6 8-6 8 6 8" fill="none" stroke="#43D0B1" stroke-linejoin="round" stroke-width="2"></path><path d="M225 50l6 8-6 8 6 8-6 8 6 8" fill="none" stroke="#43D0B1" stroke-linejoin="round" stroke-width="2"></path></g>
+<path class="e-pfeil" d="M322 70h20m-7-7l7 7-7 7" fill="none" stroke="#43D0B1" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<text class="e-t e-rot e-zu" text-anchor="middle" x="180" y="112">Engpass</text><text class="e-t e-mint e-auf" text-anchor="middle" x="183" y="112">Stent</text>
+<text class="e-t" x="12" y="140">Einkommen</text><text class="e-t" text-anchor="end" x="348" y="140">Vermögen</text>
 </svg>
 <figcaption>Bei einer Engstelle in der Aorta kann das Herz noch so kräftig pumpen, dahinter kommt zu wenig an. Mit Ihrem Geld ist es genauso: Sie verdienen sehr gut, und trotzdem kommt zu wenig bei Ihrem Vermögen an. Der Finanzbefund zeigt, wo Ihr Engpass liegt. In der Finanzsprechstunde planen wir den Stent.</figcaption>
 </figure>
@@ -1975,5 +1981,5 @@ else zeige(0, false);
 startKnoepfe();
 })();
 </script>
-</body>
+<script>(function(){var f=document.querySelector('.v2-engpass');if(!f)return;if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){f.classList.add('offen');return}var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){setTimeout(function(){f.classList.add('offen')},300);o.disconnect()}},{threshold:.6});o.observe(f)})();</script></body>
 </html>
