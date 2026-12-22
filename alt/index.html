@@ -1240,13 +1240,10 @@ html :lang(ar){letter-spacing:0}
 
 /* Hero-Hintergrund: eine feine EKG-Linie mit Herzschlag */
 .hero-puls{position:absolute;top:0;left:0;z-index:-1;width:100%;height:0;overflow:visible;pointer-events:none}
-.hero-puls path,.hp-hell path{fill:none;stroke-linejoin:round;stroke-linecap:round}
-.hp-spur{stroke:#43D0B1;stroke-width:1.5;stroke-opacity:.24}
-/* Der Herzschlag: ein Fenster gleitet über eine helle Kopie der Linie. Nur Verschiebungen, die die Grafikkarte übernimmt. */
-.hp-fenster{position:absolute;top:0;left:0;z-index:-1;width:0;height:0;overflow:hidden;pointer-events:none;will-change:transform;-webkit-mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.35) 50%,#000 88%,rgba(0,0,0,.7));mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.35) 50%,#000 88%,rgba(0,0,0,.7))}
-.hp-hell{position:absolute;top:0;left:0;height:100%;overflow:visible;will-change:transform}
-.hp-hell path{stroke:#BCF1E5;stroke-width:2}
-@media (prefers-reduced-motion:reduce){.hp-fenster{display:none}.hp-spur{stroke-opacity:.45}}
+.hero-puls path{fill:none;stroke-linejoin:round;stroke-linecap:round}
+.hp-spur{stroke:url(#hp-licht);stroke-width:1.75}
+/* Der Herzschlag ist ein Lichtverlauf auf derselben Linie. Es gibt nur eine Linie, sie kann nie doppelt erscheinen. */
+@media (prefers-reduced-motion:reduce){.hp-spur{stroke:#43D0B1;stroke-opacity:.45}}
 
 /* 5 Ohne Vorlagen-Effekte (Startseite) */
 #hero-h [data-t="t6"]{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#fff}
@@ -1356,7 +1353,7 @@ details.mehr>summary:focus-visible{outline:2px solid var(--green);outline-offset
 </header>
 <main id="start">
 <section aria-labelledby="hero-h" class="hero">
-<svg aria-hidden="true" class="hero-puls" focusable="false"><path class="hp-spur"></path></svg><div aria-hidden="true" class="hp-fenster"><svg class="hp-hell" focusable="false"><path></path></svg></div>
+<svg aria-hidden="true" class="hero-puls" focusable="false"><defs><linearGradient id="hp-licht" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="240" y2="0"><stop offset="0" stop-color="#43D0B1" stop-opacity=".24"></stop><stop offset=".5" stop-color="#7FE0CA" stop-opacity=".5"></stop><stop offset=".9" stop-color="#BCF1E5"></stop><stop offset="1" stop-color="#43D0B1" stop-opacity=".24"></stop></linearGradient></defs><path class="hp-spur"></path></svg>
 <div class="wrap hero-top"><p class="hero-fuer caption-1" data-t="t5">Finanzberatung für Oberärzte, Chefärzte und Ärzte mit eigener Praxis</p><h1 class="heading-1 grad" id="hero-h"><span data-t="t6">Als arabischer Arzt in Deutschland</span> <span data-t="t7">endlich einen klaren Finanzplan erhalten</span></h1><p class="lead body-7 muted" data-t="t8">In Ihrer Sprache, evidenzbasiert und simpel erklärt.</p><div class="cta-row">
 <a class="btn btn-befund button-lg" href="termin.html"><span data-t="t990">Termin buchen</span><svg aria-hidden="true" class="ph" focusable="false" viewbox="0 0 256 256"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"></path></svg></a>
 </div></div>
@@ -1993,18 +1990,18 @@ if(rail&&'IntersectionObserver' in window){
      (20.12.2026: auf Yazans Wunsch keine steigende Kurve mehr).
      Darunter: ein Streifen über die ganze Breite zwischen Button und Porträt.
      Die Lage kommt aus den echten Abständen, die Linie geht nie durch Text.
-     Der Herzschlag ist ein Fenster, das über eine helle Kopie der Linie gleitet. Es bewegt sich nur per Verschiebung,
-     das erledigt die Grafikkarte ohne Rechenarbeit pro Bild. Läuft nur, solange der Hero zu sehen ist,
+     Der Herzschlag ist ein Lichtverlauf auf der Linie selbst, keine zweite Kopie. Läuft nur, solange der Hero zu sehen ist,
      und steht bei "weniger Bewegung" still. */
   const puls = document.querySelector('.hero-puls');
-  const fenster = document.querySelector('.hp-fenster');
-  if (puls && fenster) {
+  const licht = document.getElementById('hp-licht');
+  if (puls && licht) {
     const hero = puls.parentElement;
     const spur = puls.querySelector('.hp-spur');
-    const hell = fenster.querySelector('.hp-hell');
-    const hellPfad = hell.querySelector('path');
     const breit = window.matchMedia('(min-width: 1024px)');
-    let laeufe = [];
+    let bild = 0;
+    let zuletzt = 0;
+    let ort = 0;
+    let lauf = null;
     let stand = '';
     let sichtbar = true;
     const lage = (sel, h) => {
@@ -2017,12 +2014,21 @@ if(rail&&'IntersectionObserver' in window){
       pkte.push([x, y0], [x + 8, y0 - A * 0.12], [x + 14, y0], [x + 22, y0], [x + 26, y0 + A * 0.18],
         [x + 32, y0 - A], [x + 38, y0 + A * 0.35], [x + 43, y0], [x + 52, y0], [x + 60, y0 - A * 0.22], [x + 70, y0]);
     };
-    const anhalten = () => { laeufe.forEach((a) => a.cancel()); laeufe = []; };
-    const leeren = () => {
-      anhalten();
-      spur.removeAttribute('d'); hellPfad.removeAttribute('d');
-      fenster.style.width = '0px'; stand = '';
+    const setzen = (x) => licht.setAttribute('gradientTransform', `translate(${x.toFixed(1)} 0)`);
+    const takt = (jetzt) => {
+      ort += Math.min(jetzt - zuletzt, 100) * lauf.tempo / 1000;
+      zuletzt = jetzt;
+      if (ort > lauf.W) ort = -lauf.fb;
+      setzen(ort);
+      bild = requestAnimationFrame(takt);
     };
+    const weiter = () => {
+      cancelAnimationFrame(bild); bild = 0;
+      if (!lauf || ruhig || !sichtbar || document.hidden) return;
+      zuletzt = performance.now();
+      bild = requestAnimationFrame(takt);
+    };
+    const leeren = () => { lauf = null; weiter(); spur.removeAttribute('d'); stand = ''; };
     const bauen = () => {
       const h = hero.getBoundingClientRect();
       const W = h.width;
@@ -2067,25 +2073,14 @@ if(rail&&'IntersectionObserver' in window){
       puls.style.height = `${u - o}px`;
       puls.setAttribute('viewBox', box);
       spur.setAttribute('d', d);
-      fenster.style.top = `${o}px`;
-      fenster.style.height = `${u - o}px`;
-      fenster.style.width = `${fb}px`;
-      hell.setAttribute('viewBox', box);
-      hell.style.width = `${W}px`;
-      hellPfad.setAttribute('d', d);
-      anhalten();
-      if (ruhig || !fenster.animate) return;
-      const dauer = ((W + fb) / tempo) * 1000;
-      const art = { duration: dauer, iterations: Infinity, easing: 'linear' };
-      laeufe = [
-        fenster.animate([{ transform: `translateX(${-fb}px)` }, { transform: `translateX(${W}px)` }], art),
-        hell.animate([{ transform: `translateX(${fb}px)` }, { transform: `translateX(${-W}px)` }], art),
-      ];
-      if (!sichtbar || document.hidden) laeufe.forEach((a) => a.pause());
+      licht.setAttribute('x2', fb);
+      if (!lauf) ort = -fb;
+      lauf = { W, fb, tempo };
+      setzen(ort);
+      weiter();
     };
     bauen();
     new ResizeObserver(() => bauen()).observe(hero);
-    const weiter = () => laeufe.forEach((a) => (sichtbar && !document.hidden ? a.play() : a.pause()));
     if (beobachtbar) new IntersectionObserver(([e]) => { sichtbar = e.isIntersecting; weiter(); }).observe(hero);
     document.addEventListener('visibilitychange', weiter);
   }
