@@ -2010,9 +2010,20 @@ if(rail&&'IntersectionObserver' in window){
       const r = e.getBoundingClientRect();
       return { l: r.left - h.left, t: r.top - h.top, r: r.right - h.left, b: r.bottom - h.top };
     };
-    const schlag = (pkte, x, y0, A) => {
-      pkte.push([x, y0], [x + 8, y0 - A * 0.12], [x + 14, y0], [x + 22, y0], [x + 26, y0 + A * 0.18],
-        [x + 32, y0 - A], [x + 38, y0 + A * 0.35], [x + 43, y0], [x + 52, y0], [x + 60, y0 - A * 0.22], [x + 70, y0]);
+    /* Natürlicher Rhythmus: Abstand und Höhe schwanken leicht mit der Atmung plus etwas Zufall, bei jedem Laden neu.
+       Bewusst klein gehalten, damit es ein gesunder Sinusrhythmus bleibt. Pro Schlag fest, damit beim Ändern der Fenstergröße nichts springt. */
+    const phase = Math.random() * 6.28;
+    const zufall = Array.from({ length: 80 }, () => [Math.random() * 2 - 1, Math.random(), Math.random()]);
+    const reihe = (pkte, x, ende, y0, A, abstand) => {
+      for (let i = 0; x < ende; i += 1) {
+        const [a, b, c] = zufall[i % 80];
+        schlag(pkte, x, y0, A * (0.8 + 0.2 * b), 0.8 + 0.4 * c);
+        x += abstand * (1 + 0.13 * Math.sin(phase + i * 1.3) + 0.07 * a);
+      }
+    };
+    const schlag = (pkte, x, y0, A, welle) => {
+      pkte.push([x, y0], [x + 8, y0 - A * 0.12 * welle], [x + 14, y0], [x + 22, y0], [x + 26, y0 + A * 0.18],
+        [x + 32, y0 - A], [x + 38, y0 + A * 0.35], [x + 43, y0], [x + 52, y0], [x + 60, y0 - A * 0.22 * welle], [x + 70, y0]);
     };
     const setzen = (x) => licht.setAttribute('gradientTransform', `translate(${x.toFixed(1)} 0)`);
     const takt = (jetzt) => {
@@ -2046,7 +2057,7 @@ if(rail&&'IntersectionObserver' in window){
         const y0 = Math.max(links.b + 18 + A, rechts.b + 18 + A, bild.b - 10);
         if (y0 + A * 0.35 > zahlen.t - 16) { leeren(); return; }
         pkte.push([-20, y0]);
-        for (let x = 40; x + 70 < W; x += 170) schlag(pkte, x, y0, A);
+        reihe(pkte, 40, W - 70, y0, A, 170);
         pkte.push([W + 20, y0]);
         tempo = 190; fb = 240;
       } else {
@@ -2056,7 +2067,7 @@ if(rail&&'IntersectionObserver' in window){
         const y0 = oben.b + (unten.t - oben.b) * 0.66;
         const A = Math.min(26, y0 - oben.b - 12);
         pkte.push([-10, y0]);
-        for (let x = 24; x < W; x += 130) schlag(pkte, x, y0, A);
+        reihe(pkte, 24, W, y0, A, 130);
         pkte.push([W + 10, y0]);
         tempo = 150; fb = 170;
       }
