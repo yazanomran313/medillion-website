@@ -763,22 +763,15 @@ body.v2l{background:#FFFFFF;background-image:none;color:#16335F}
 .v2-seitenkopf h1{color:#FFFFFF;font-size:36px;line-height:40px;font-weight:700;letter-spacing:-.02em}
 @media (min-width:1024px){.v2-seitenkopf h1{font-size:48px;line-height:48px}}
 .v2-haken-zeile::before{content:"✓";font-weight:700}
-/* Befund: Engpass und Stent als Schema */
+/* Befund: Ausgaben als Engstelle, Finanzkonzept als Stent */
 .v2-engpass{max-width:420px;margin:24px auto 0}
+.v2-engpass .st-bild{aspect-ratio:360/124}
 .v2-engpass svg{display:block;width:100%;height:auto;overflow:visible}
-.v2-engpass .e-t{font:600 12px/1 var(--font);fill:#DCE5F0}
-.v2-engpass .e-rot{fill:#F87171}
-.v2-engpass .e-mint{fill:#43D0B1}
-.v2-engpass .e-zu,.v2-engpass .e-auf,.v2-engpass .e-stent,.v2-engpass .e-pfeil{transition:opacity .7s cubic-bezier(.22,1,.36,1),transform 1.2s cubic-bezier(.22,1,.36,1)}
-.v2-engpass .e-auf{opacity:0;transition-delay:.9s}
-.v2-engpass .e-zu{transition-delay:.9s}
-.v2-engpass .e-stent{opacity:0;transform:translateX(-150px)}
-.v2-engpass .e-pfeil{opacity:.35;transition-delay:1.2s}
-.v2-engpass.offen .e-zu{opacity:0}
-.v2-engpass.offen .e-auf,.v2-engpass.offen .e-stent,.v2-engpass.offen .e-pfeil{opacity:1}
-.v2-engpass.offen .e-stent{transform:none}
-@media (prefers-reduced-motion:reduce){.v2-engpass *{transition:none!important}}
-.v2-engpass figcaption{margin-top:12px;color:#B3C2D8;font-size:14px;line-height:20px;text-align:center}
+.v2-engpass text{font-family:var(--font);font-size:12px;font-weight:600;fill:#DCE5F0}
+.v2-engpass .st-knoepfe{display:flex;justify-content:center;gap:4px;margin-top:4px}
+.v2-engpass button{min-height:44px;padding:0 14px;border:0;background:none;color:#DCE5F0;font-size:14px;line-height:20px;cursor:pointer}
+.v2-engpass button:focus-visible{outline:2px solid #43D0B1;outline-offset:2px;border-radius:8px}
+.v2-engpass figcaption{margin-top:4px;color:#B3C2D8;font-size:14px;line-height:20px;text-align:center}
 
 /* ===== Entwurf A, überarbeitet (21.12.2026): Karo-Hintergrund, Schrift und Bewegung wie in Entwurf B ===== */
 /* Keine Großbuchstaben mehr */
@@ -874,19 +867,10 @@ a.btn.btn-befund.button-lg{max-width:100%;white-space:normal;text-align:center;t
 <div class="intro">
 <p class="pill-top caption-1"><span aria-hidden="true" class="dot"></span>Kostenfreier Finanzbefund für Ärzte</p>
 <h1 class="heading-1" id="optin-h"><span class="grad">Finden Sie den Engpass,</span> <span class="mint-t">der Ihr Vermögen bremst</span></h1>
-<p class="lead"><span>Ihr persönlicher Befund in 2 Minuten.</span> <span>Wenn Sie möchten, gehen wir ihn in der Finanzsprechstunde mit Ihnen durch.</span></p><figure class="v2-engpass">
-<svg aria-label="Schema: ein Gefäß mit einer Engstelle vom Einkommen zum Vermögen. Ein Stent öffnet die Engstelle." role="img" viewbox="0 0 360 150">
-<path class="e-zu" d="M10 50H140C156 50 162 65 180 65C198 65 204 50 220 50H350V90H220C204 90 198 75 180 75C162 75 156 90 140 90H10Z" fill="rgba(244,247,251,.10)"></path>
-<path class="e-auf" d="M10 50H350V90H10Z" fill="rgba(67,208,177,.10)"></path>
-<path d="M10 50H140M220 50H350M10 90H140M220 90H350" fill="none" stroke="#B3C2D8" stroke-linecap="round" stroke-width="2"></path>
-<path class="e-zu" d="M140 50C156 50 162 65 180 65C198 65 204 50 220 50M140 90C156 90 162 75 180 75C198 75 204 90 220 90" fill="none" stroke="#F87171" stroke-linecap="round" stroke-width="3"></path>
-<path class="e-auf" d="M140 50H220M140 90H220" fill="none" stroke="#B3C2D8" stroke-linecap="round" stroke-width="2"></path>
-<g class="e-stent"><path d="M136 50H230V90H136Z" fill="none" stroke="#43D0B1" stroke-width="2.5"></path><path d="M140 50l6 8-6 8 6 8-6 8 6 8" fill="none" stroke="#43D0B1" stroke-linejoin="round" stroke-width="2"></path><path d="M157 50l6 8-6 8 6 8-6 8 6 8" fill="none" stroke="#43D0B1" stroke-linejoin="round" stroke-width="2"></path><path d="M174 50l6 8-6 8 6 8-6 8 6 8" fill="none" stroke="#43D0B1" stroke-linejoin="round" stroke-width="2"></path><path d="M191 50l6 8-6 8 6 8-6 8 6 8" fill="none" stroke="#43D0B1" stroke-linejoin="round" stroke-width="2"></path><path d="M208 50l6 8-6 8 6 8-6 8 6 8" fill="none" stroke="#43D0B1" stroke-linejoin="round" stroke-width="2"></path><path d="M225 50l6 8-6 8 6 8-6 8 6 8" fill="none" stroke="#43D0B1" stroke-linejoin="round" stroke-width="2"></path></g>
-<path class="e-pfeil" d="M322 70h20m-7-7l7 7-7 7" fill="none" stroke="#43D0B1" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
-<text class="e-t e-rot e-zu" text-anchor="middle" x="180" y="112">Engpass</text><text class="e-t e-mint e-auf" text-anchor="middle" x="183" y="112">Stent</text>
-<text class="e-t" x="12" y="140">Einkommen</text><text class="e-t" text-anchor="end" x="348" y="140">Vermögen</text>
-</svg>
-<figcaption>Bei einer Engstelle in der Aorta kann das Herz noch so kräftig pumpen, dahinter kommt zu wenig an. Mit Ihrem Geld ist es genauso: Sie verdienen sehr gut, und trotzdem kommt zu wenig bei Ihrem Vermögen an. Der Finanzbefund zeigt, wo Ihr Engpass liegt. In der Finanzsprechstunde planen wir den Stent.</figcaption>
+<p class="lead"><span>Ihr persönlicher Befund in 2 Minuten.</span> <span>Wenn Sie möchten, gehen wir ihn in der Finanzsprechstunde mit Ihnen durch.</span></p><figure class="v2-engpass" data-stent='{"ein":"Einkommen","aus":"Vermögen","eng":"Ausgaben","frei":"Weniger Ausgaben","stent":"Unser Finanzkonzept","pause":"Pause","weiter":"Weiter","alt":"Schema: ein Blutgefäß vom Einkommen zum Vermögen. Die Ausgaben verengen es. Unser Finanzkonzept drückt sie wie ein Stent an die Wand, danach fließt mehr zum Vermögen."}'>
+<div class="st-bild"></div>
+<div class="st-knoepfe"><button type="button" data-neu>Nochmal ansehen</button><button type="button" data-pause>Pause</button></div>
+<figcaption>Ihre Ausgaben verschwinden nie ganz, Miete und Auto bleiben. Wir senken, was Sie zu viel zahlen, damit mehr bei Ihrem Vermögen ankommt. Der Finanzbefund zeigt, wo Ihr Engpass liegt. In der Finanzsprechstunde planen wir den Stent.</figcaption>
 </figure>
 <p class="proof"><img alt="" decoding="async" height="40" src="yazan-avatar.jpg" width="40"/><span><strong class="body-1">Über 120 Kunden betreut</strong><span class="caption-2 muted">Medillion, Finanzberatung für Ärzte in Berlin</span></span></p>
 </div>
@@ -1981,5 +1965,120 @@ else zeige(0, false);
 startKnoepfe();
 })();
 </script>
-<script>(function(){var f=document.querySelector('.v2-engpass');if(!f)return;if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){f.classList.add('offen');return}var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){setTimeout(function(){f.classList.add('offen')},300);o.disconnect()}},{threshold:.6});o.observe(f)})();</script></body>
+<script>
+/* Stent-Animation: Geld fließt vom Einkommen zum Vermögen, die Ausgaben verengen das Gefäß */
+{
+const M = 96, R = 26, X0 = 180;                      // Mittellinie, halbe Weite, Ort der Engstelle
+const klemm = v => Math.max(0, Math.min(1, v));
+const ph = (t, a, b) => { const v = klemm((t - a) / (b - a)); return v * v * (3 - 2 * v); };
+const mix = (a, b, p) => a + (b - a) * p;
+const ENDE = 6, N = 34, DT = 1 / 60;
+let nr = 0;
+
+function stent(fig) {
+  const w = JSON.parse(fig.dataset.stent), id = 'st' + (++nr), x = v => w.rtl ? 360 - v : v;
+  fig.querySelector('.st-bild').innerHTML = `<svg viewBox="0 36 360 124" role="img" aria-label="${w.alt}" style="direction:ltr">
+  <defs>
+    <linearGradient id="${id}g"><stop offset="0" stop-color="#000"/><stop offset=".08" stop-color="#fff"/><stop offset=".92" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
+    <mask id="${id}m" maskUnits="userSpaceOnUse" x="0" y="0" width="360" height="170"><rect width="360" height="170" fill="url(#${id}g)"/></mask>
+    <linearGradient id="${id}w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EE7C80"/><stop offset=".5" stop-color="#C9434D"/><stop offset="1" stop-color="#A93440"/></linearGradient>
+  </defs>
+  <g ${w.rtl ? 'transform="translate(360 0) scale(-1 1)"' : ''} mask="url(#${id}m)" fill="none">
+    <rect y="${M - R - 9}" width="360" height="${2 * R + 18}" fill="url(#${id}w)"/>
+    <rect y="${M - R}" width="360" height="${2 * R}" fill="#7A0F1D"/>
+    ${('<g data-z opacity="0"><circle r="7.500" fill="#1F9A80"/><circle r="6" fill="#6FE3C8"/><g' + (w.rtl ? ' transform="scale(-1 1)"' : '') + '><path d="M2.900 -2.700A3.300 3.500 0 1 0 2.900 2.700M-4.300 -.9H.9M-4.300 .9H.5" stroke="#0B3B4A" stroke-width="1.300" stroke-linecap="round"/></g></g>').repeat(N)}
+    <path data-e="plaque" fill="#F5B833"/>
+    <path data-e="draht" d="M0 ${M}H1" stroke="#C6D3E4" stroke-width="1.400"/>
+    <path data-e="gitter" stroke="#F1F6FB" stroke-width="1.500" stroke-linejoin="round"/>
+  </g>
+  <path data-e="zeiger" d="M180 ${M + R + 11}V${M + R + 19}" stroke="#F5B833" stroke-width="1.500"/>
+  <text data-e="tStent" x="180" y="${M - R - 18}" text-anchor="middle" style="fill:#F1F6FB">${w.stent}</text>
+  <text data-e="tEng" x="180" y="153" text-anchor="middle" style="fill:#F5B833">${w.eng}</text>
+  <text data-e="tFrei" x="180" y="153" text-anchor="middle" style="fill:#F5B833">${w.frei}</text>
+  <text x="${x(12)}" y="153" text-anchor="${w.rtl ? 'end' : 'start'}">${w.ein}</text>
+  <text x="${x(348)}" y="153" text-anchor="${w.rtl ? 'start' : 'end'}" data-e="tAus">${w.aus}</text>
+  </svg>`;
+  const svg = fig.querySelector('svg'), e = {}, el = [...svg.querySelectorAll('[data-z]')];
+  svg.querySelectorAll('[data-e]').forEach(n => e[n.dataset.e] = n);
+  const op = (n, v) => n.setAttribute('opacity', v.toFixed(3));
+  const offen = t => ph(t, 1.9, 2.7);
+  const enge = (X, o) => mix(19.5, 5, o) * Math.exp(-(((X - X0) / 27) ** 2));   // Dicke der Ausgaben an der Wand
+
+  // Geld: jede Münze hat eigenes Tempo, eigene Größe und taumelt; der Puls schiebt sie an, sie stoßen sich ab
+  let z, T, s0, pause, tor;
+  const zufall = () => { s0 = (s0 + 0x6D2B79F5) | 0; let a = Math.imul(s0 ^ s0 >>> 15, 1 | s0); a = a + Math.imul(a ^ a >>> 7, 61 | a) ^ a; return ((a ^ a >>> 14) >>> 0) / 4294967296; };
+  const tempo = (X, o) => mix(X < 150 ? 26 : X < 200 ? 24 : 54, 50, o);
+  const puls = t => { const p = (t * 1.05) % 1; return Math.exp(-(((p - .18) / .11) ** 2)) + .35 * Math.exp(-(((p - .45) / .1) ** 2)); };
+  const wurf = o => {
+    if ((pause -= DT) > 0) return;
+    const c = z.find(c => !c.da); if (!c || z.filter(c => c.da && c.x < 150).length >= mix(12, 16, o)) return;
+    const y = (zufall() * 2 - 1) * 15; if (z.some(d => d.da && d.x < 6 && Math.hypot(d.x + 12, d.y - y) < 16)) return;
+    Object.assign(c, {da: 1, frei: 0, x: -12, y, vx: 30, vy: 0, g: .98 + zufall() * .26, f: .78 + zufall() * .5, a: zufall() * 6.3, b: zufall() * 6.3, w: .7 + zufall() * 1.1, d: (zufall() - .5) * 50, dv: (zufall() - .5) * 36});
+    pause = mix(.15, .12, o) + zufall() * .42;
+  };
+  const schritt = () => {
+    const o = offen(T), an = 1 + .75 * (puls(T + 20) - .35);
+    wurf(o);
+    // Durch die Engstelle passt immer nur eine Münze, die anderen warten
+    if (o < .5 && (tor -= DT) <= 0) { const v = z.filter(c => c.da && !c.frei && c.x > 132).sort((a, b) => b.x - a.x)[0]; if (v) { v.frei = 1; tor = 1.5 + zufall() * 1.1; } }
+    for (const c of z) {
+      if (!c.da) continue;
+      const wirbel = Math.sin(T * c.w * 2.1 + c.a) + .6 * Math.sin(T * c.w * 3.7 + c.b);
+      let ax = (tempo(c.x, o) * c.f * an - c.vx) * 5, ay = wirbel * 26 - c.vy * 2.6;
+      if (c.x > 90 && c.x < 182) ay -= c.y * 5 * (1 - o);                     // vor der Engstelle zur Mitte
+      if (!c.frei && o < .5 && c.x > 143) ax -= (c.x - 143) * 70;
+      for (const d of z) {
+        if (d === c || !d.da) continue;
+        const dx = c.x - d.x, dy = c.y - d.y, l = Math.hypot(dx, dy) || .1, r = 7.5 * (c.g + d.g) + 1.5;
+        if (l < r) { const k = (r - l) * 75; if (!c.frei || o > .5) ax += dx / l * k; ay += dy / l * k; }
+      }
+      c.vx += ax * DT; c.vy += ay * DT; c.x += c.vx * DT; c.y += c.vy * DT;
+      const h = Math.max(.6, R - enge(c.x, o) - 7.5 * c.g - .8);
+      if (Math.abs(c.y) > h) { c.y = Math.sign(c.y) * h; c.vy *= -.35; }
+      c.d += (c.dv + c.vy * 1.5) * DT;
+      if (c.x > 376) { c.da = 0; }
+    }
+    T += DT;
+  };
+  const neu = () => { s0 = 11; pause = 0; tor = 0; T = -14; z = Array.from({length: N}, () => ({da: 0})); while (T < 0) schritt(); T = 0; };
+  const male = () => {
+    const t = T, o = offen(t);
+    el.forEach((n, i) => {
+      const c = z[i]; n.setAttribute('opacity', c.da ? 1 : 0); if (!c.da) return;
+      const druck = Math.min(1, (R - enge(c.x, o)) / (7.5 * c.g));       // in der Engstelle wird es knapp
+      const kipp = .86 + .14 * Math.cos(t * c.w * 1.6 + c.b);                 // leichtes Kippen wie eine echte Münze
+      n.setAttribute('transform', `translate(${c.x.toFixed(1)} ${(M + c.y).toFixed(1)}) rotate(${(18 * Math.sin(c.d / 20)).toFixed(1)}) scale(${(c.g * kipp * druck).toFixed(3)} ${(c.g * druck).toFixed(3)})`);
+    });
+    let a = '', b = '';
+    for (let X = 110; X <= 250; X += 5) { const d = enge(X, o); a += `L${X} ${(M - R + d).toFixed(1)}`; b += `L${X} ${(M + R - d).toFixed(1)}`; }
+    e.plaque.setAttribute('d', `M110 ${M - R - .5}${a}V${M - R - .5}ZM110 ${M + R + .5}${b}V${M + R + .5}Z`);
+    // Stent: fährt schmal auf dem Draht hinein und dehnt sich auf
+    const ein = ph(t, 1, 1.8), v = mix(-190, 0, ein), weg = ph(t, 2.8, 3.4);
+    let g = '';
+    for (let j = 0; j < 6; j++) for (const s of [1, -1]) for (let X = -44; X <= 44; X += 4) {
+      const h = mix(4.5, R - enge(X0 + X, o) - .5, o);
+      g += (X === -44 ? 'M' : 'L') + (X0 + v + X) + ' ' + (M + h * Math.cos(j * Math.PI / 3 + s * (X + 44) / 14)).toFixed(1);
+    }
+    e.gitter.setAttribute('d', g); op(e.gitter, klemm((t - 1) / .2));
+    e.draht.setAttribute('d', `M-10 ${M}H${(mix(X0 + v + 62, -10, weg)).toFixed(1)}`); op(e.draht, t > 1 && weg < 1 ? 1 : 0);
+    op(e.tStent, ph(t, 1.6, 2)); op(e.tEng, 1 - ph(t, 2.1, 2.4)); op(e.tFrei, ph(t, 2.4, 2.8));
+    e.tAus.style.fill = t > 4.6 ? '#43D0B1' : '';
+  };
+  const bis = t => { if (!z || t < T) neu(); while (T < t) schritt(); male(); };
+
+  let lauf = 0, letzt = 0, rest = 0, halt = false, sicht = false;
+  const pk = fig.querySelector('[data-pause]');
+  const bild = n => { rest += Math.min(.1, (n - letzt) / 1000); letzt = n; while (rest >= DT) { schritt(); rest -= DT; } male(); lauf = requestAnimationFrame(bild); };
+  const an = () => { cancelAnimationFrame(lauf); lauf = 0; if (sicht && !halt) { letzt = performance.now(); lauf = requestAnimationFrame(bild); } };
+  const stell = v => { halt = v; pk.textContent = v ? w.weiter : w.pause; an(); };
+  pk.addEventListener('click', () => stell(!halt));
+  fig.querySelector('[data-neu]').addEventListener('click', () => { neu(); stell(false); });
+  fig.zeig = t => { stell(true); bis(t); };
+  bis(0);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { bis(ENDE); stell(true); }
+  new IntersectionObserver(l => { sicht = l[0].isIntersecting; an(); }, {threshold: .5}).observe(svg);
+}
+document.querySelectorAll('[data-stent]').forEach(stent);
+}
+</script></body>
 </html>
