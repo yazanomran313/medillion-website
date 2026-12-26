@@ -807,7 +807,7 @@ h1,h2,h3{color:var(--head)}
 
 /* ---------- Hero ---------- */
 .hero{position:relative;isolation:isolate;overflow:hidden;padding:48px 0 80px}
-.hero::before{content:"";position:absolute;inset:0;z-index:-2;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M48 0H0V48' fill='none' stroke='%23F4F7FB' stroke-opacity='.05'/%3E%3C/svg%3E");pointer-events:none}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background-image:none;pointer-events:none}
 
 .hero-top{display:flex;flex-direction:column;align-items:center;text-align:center}
 
@@ -1195,9 +1195,9 @@ main [id][tabindex="-1"]:focus{outline:none}
 .kap::before{display:none}
 .btn-befund{box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
 
-/* Karo-Muster: ein Raster für alle dunklen Flächen. Es liegt einmal auf der Seite und läuft durch alle dunklen
+/* EKG-Papier: ein Raster für alle dunklen Flächen, symmetrisch zur Seitenmitte. Es liegt einmal auf der Seite und läuft durch alle dunklen
    Abschnitte hindurch, die hellen Abschnitte liegen darüber. Der Fuß ist durch eine halbdurchsichtige Schicht etwas dunkler. */
-body:not(.ist-befund){background-color:#16335F;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M48 0H0V48' fill='none' stroke='%23F4F7FB' stroke-opacity='.05'/%3E%3C/svg%3E")}
+body:not(.ist-befund){background-color:#16335F;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' fill='none' stroke='%23F4F7FB'%3E%3Cpath d='M8 0V80M24 0V80M56 0V80M72 0V80M0 8H80M0 24H80M0 56H80M0 72H80' stroke-opacity='.04'/%3E%3Cpath d='M40 0V80M0 40H80' stroke-opacity='.1'/%3E%3C/svg%3E");background-position:50% 0}
 .foot{background-color:rgba(8,25,49,.5)}
 /* Arabisch: kein Zeichenabstand, sonst reißen in Safari die Verbindungen zwischen den Buchstaben */
 html :lang(ar){letter-spacing:0}
@@ -1273,7 +1273,7 @@ html :lang(ar){letter-spacing:0}
 
 /* Dunkle Abschnitte ohne eigene Fläche, damit das Raster der Seite durchläuft */
 .hero,.story,.how,.garantie,.final{background-color:transparent}
-.befund-cta .bc-in{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M48 0H0V48' fill='none' stroke='%23F4F7FB' stroke-opacity='.05'/%3E%3C/svg%3E")}
+.befund-cta .bc-in{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' fill='none' stroke='%23F4F7FB'%3E%3Cpath d='M8 0V80M24 0V80M56 0V80M72 0V80M0 8H80M0 24H80M0 56H80M0 72H80' stroke-opacity='.04'/%3E%3Cpath d='M40 0V80M0 40H80' stroke-opacity='.1'/%3E%3C/svg%3E");background-position:50% 0}
 /* Hero (19.12.): Zielgruppe größer und heller, Befund und Termin direkt am Anfang */
 .hero .hero-fuer{color:#FFFFFF;font-size:16px;line-height:24px;font-weight:600;text-wrap:balance}
 @media (min-width:1024px){.hero .hero-fuer{font-size:18px;line-height:28px}}

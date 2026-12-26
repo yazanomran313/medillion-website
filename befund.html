@@ -116,7 +116,7 @@ strong{font-weight:600}
 @media (min-width:1024px){.wrap{padding:0 32px}}
 .funnel{position:relative;isolation:isolate;padding:24px 0 64px;overflow:hidden}
 @media (min-width:640px){.funnel{padding:48px 0 80px}}
-.funnel::before{content:"";position:absolute;inset:0;z-index:-1;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M48 0H0V48' fill='none' stroke='%23F4F7FB' stroke-opacity='.06'/%3E%3C/svg%3E");pointer-events:none}
+.funnel::before{content:"";position:absolute;inset:0;z-index:-1;background-image:none;pointer-events:none}
 .intro{max-width:800px;margin:0 auto;text-align:center}
 .pill-top{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:9999px;background:rgba(67,208,177,.1);box-shadow:inset 0 0 0 1px rgba(67,208,177,.35);color:var(--mint-2)}
 .pill-top .dot{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px 2px rgba(67,208,177,.6)}
@@ -599,8 +599,8 @@ body:not(.test-offen) .privacy{display:none}
 @keyframes bf-scharf{from{filter:blur(8px);opacity:.5}to{filter:none;opacity:1}}
 .bf.frisch .bf-drei,.bf.frisch .bf-sec{animation:bf-scharf .9s var(--ease) both}
 @media (prefers-reduced-motion:reduce){.bf.frisch .bf-drei,.bf.frisch .bf-sec{animation:none}}
-/* Karo-Muster wie auf den anderen Seiten (19.12.2026) */
-body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M48 0H0V48' fill='none' stroke='%23F4F7FB' stroke-opacity='.05'/%3E%3C/svg%3E")}
+/* EKG-Papier wie auf den anderen Seiten (26.12.2026) */
+body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' fill='none' stroke='%23F4F7FB'%3E%3Cpath d='M8 0V80M24 0V80M56 0V80M72 0V80M0 8H80M0 24H80M0 56H80M0 72H80' stroke-opacity='.04'/%3E%3Cpath d='M40 0V80M0 40H80' stroke-opacity='.1'/%3E%3C/svg%3E");background-position:50% 0}
 .foot{background-color:rgba(8,25,49,.5)}
 </style>
 <link href="/favicon.ico?v=2" rel="icon" sizes="any"/><link href="/favicon.svg" rel="icon" type="image/svg+xml"/><link href="/favicon-32x32.png" rel="icon" sizes="32x32" type="image/png"/><link href="/favicon-16x16.png" rel="icon" sizes="16x16" type="image/png"/><link href="/android-chrome-192x192.png" rel="icon" sizes="192x192" type="image/png"/><link href="/apple-touch-icon.png" rel="apple-touch-icon"/><meta content="https://www.medillion.de/og-medillion.png?v=2" property="og:image"/><meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/><style>
