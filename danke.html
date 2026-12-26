@@ -1565,6 +1565,15 @@ body.v2l{background:#FFFFFF;background-image:none;color:#16335F}
 @media (min-width:1024px){.v2-fuss-logo img{height:96px}.v2-fuss-gruppen summary{font-size:20px}}
 /* Langer Knopftext darf umbrechen (Über mich) */
 a.btn.btn-befund.button-lg{max-width:100%;white-space:normal;text-align:center;text-wrap:balance}
+
+/* Schatten: Ruhe 2px 4px 12px mit 8 % Schwarz, Hover 2px 4px 16px mit 16 % */
+.v2-karte,.vr-box{box-shadow:inset 0 0 0 1px rgba(22,51,95,.12),2px 4px 12px rgba(0,0,0,.08)!important}
+.v2-liste li,.v2-vier li,.v2-fragen article,.fv-kpis li,.preis,.gar-grid li,.vgf-liste li,.fall-acc{box-shadow:inset 0 0 0 1px var(--line),2px 4px 12px rgba(0,0,0,.08)!important}
+.v2-karte{transition:box-shadow .3s cubic-bezier(.22,1,.36,1),transform .3s cubic-bezier(.22,1,.36,1)}
+.fall-acc{transition:box-shadow .3s cubic-bezier(.22,1,.36,1),background-color .25s}
+@media (hover:hover){.v2-karte:hover{box-shadow:inset 0 0 0 1px rgba(22,51,95,.12),2px 4px 16px rgba(0,0,0,.16)!important}
+.fall-acc:hover{box-shadow:inset 0 0 0 1px var(--green),2px 4px 16px rgba(0,0,0,.16)!important}}
+.fall-acc[open]{box-shadow:inset 0 0 0 2px var(--green),2px 4px 16px rgba(0,0,0,.16)!important}
 </style></head>
 <body class="v2"><a class="skip button-sm" href="#start">Zum Inhalt</a><header class="v2-kopf v2-kopf-mitte"><a aria-label="Medillion, zur Startseite" class="v2-logo" href="index.html"><img alt="Medillion" class="logo-quer" height="250" src="logo-medillion-dunkel.svg" width="955"/></a><span aria-label="Sprache" class="v2-spr" role="group"><a aria-current="true" href="danke.html" hreflang="de" lang="de">DE</a><i aria-hidden="true"></i><span class="v2-ar-folgt" lang="ar" title="Arabische Fassung folgt">عربي</span></span></header><main id="start"><section aria-labelledby="d-h" class="v2-o">
 <p class="v2-haken-zeile" data-v2-best="">Bestätigt: Ihr Finanzbefund ist unterwegs in Ihr Postfach</p>

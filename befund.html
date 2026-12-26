@@ -849,6 +849,15 @@ body.v2l{background:#FFFFFF;background-image:none;color:#16335F}
 @media (min-width:1024px){.v2-fuss-logo img{height:96px}.v2-fuss-gruppen summary{font-size:20px}}
 /* Langer Knopftext darf umbrechen (Über mich) */
 a.btn.btn-befund.button-lg{max-width:100%;white-space:normal;text-align:center;text-wrap:balance}
+
+/* Schatten: Ruhe 2px 4px 12px mit 8 % Schwarz, Hover 2px 4px 16px mit 16 % */
+.v2-karte,.vr-box{box-shadow:inset 0 0 0 1px rgba(22,51,95,.12),2px 4px 12px rgba(0,0,0,.08)!important}
+.v2-liste li,.v2-vier li,.v2-fragen article,.fv-kpis li,.preis,.gar-grid li,.vgf-liste li,.fall-acc{box-shadow:inset 0 0 0 1px var(--line),2px 4px 12px rgba(0,0,0,.08)!important}
+.v2-karte{transition:box-shadow .3s cubic-bezier(.22,1,.36,1),transform .3s cubic-bezier(.22,1,.36,1)}
+.fall-acc{transition:box-shadow .3s cubic-bezier(.22,1,.36,1),background-color .25s}
+@media (hover:hover){.v2-karte:hover{box-shadow:inset 0 0 0 1px rgba(22,51,95,.12),2px 4px 16px rgba(0,0,0,.16)!important}
+.fall-acc:hover{box-shadow:inset 0 0 0 1px var(--green),2px 4px 16px rgba(0,0,0,.16)!important}}
+.fall-acc[open]{box-shadow:inset 0 0 0 2px var(--green),2px 4px 16px rgba(0,0,0,.16)!important}
 </style></head>
 <body>
 <a class="skip button-sm" href="#start">Zum Inhalt</a>
