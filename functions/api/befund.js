@@ -104,7 +104,7 @@ ${x.luecken.length ? `<h2 style="margin:28px 0 12px;font-size:20px;line-height:3
 <p style="margin:16px 0 0;font-size:15px;line-height:24px;color:#4E5D75">تفضّل حجز موعد مباشرة؟ <a href="${KALENDER_AR}" style="color:#02795F;font-weight:700">احجزه من هنا.</a></p>
 <p style="margin:24px 0 0;font-size:15px;line-height:24px">مع أطيب التحيات<br><strong>يزن عمران وفريق Medillion</strong><br><span style="color:#4E5D75">Medillion، استشارات مالية للأطباء، برلين · <span dir="ltr">${TELEFON}</span></span></p>
 </td></tr>
-<tr><td style="padding:20px 28px;background:#F4F7FB;font-size:12px;line-height:20px;color:#4E5D75">هذا التحليل تقدير مبني على بيانات مقرَّبة، ولا يغني عن الاستشارة، وليس توصية استثمارية. وصلتك هذه الرسالة لأنك طلبت التقييم على www.medillion.de. إن لم ترغب في اتصال هاتفي، فيكفي رد قصير على هذه الرسالة. <a href="https://www.medillion.de/ar/#datenschutz" style="color:#4E5D75">حماية البيانات</a></td></tr>
+<tr><td style="padding:20px 28px;background:#F4F7FB;font-size:12px;line-height:20px;color:#4E5D75">هذا التحليل تقدير مبني على بيانات مقرَّبة، ولا يغني عن الاستشارة، وليس توصية استثمارية. وصلتك هذه الرسالة لأنك طلبت التقييم على www.medillion.de. إن لم ترغب في اتصال هاتفي، فيكفي رد قصير على هذه الرسالة. <a href="https://www.medillion.de/ar/datenschutz" style="color:#4E5D75">حماية البيانات</a></td></tr>
 </table></td></tr></table></body></html>`;
  const text = [`مرحبًا ${x.vorname} ${x.nachname}،`, "", `تقييمك المالي بتاريخ ${heuteAr()}: ${x.wert} من 100 (${STUFE_AR[x.stufe] || x.stufe}).`,
   ...x.bereiche.map(([id, p, m]) => `${BEREICH_NAME_AR[id]}: ${p} من ${m}`), "",
@@ -136,11 +136,11 @@ ${ruhe}
 ${x.luecken.length ? `<h2 style="margin:28px 0 12px;font-size:20px;line-height:28px">${x.luecken.length === 1 ? "Ihre dringendste Lücke" : `Ihre ${["", "eine", "zwei", "drei"][x.luecken.length]} dringendsten Lücken`}</h2><table role="presentation" width="100%" cellpadding="0" cellspacing="0">${luecken}</table>` : ""}
 <p style="margin:20px 0 0"><a href="${esc(x.link)}" style="display:inline-block;padding:12px 20px;border-radius:12px;background:#43D0B1;color:#16335F;font-weight:700;text-decoration:none">Befund mit allen Werten ansehen</a></p>
 <h2 style="margin:28px 0 8px;font-size:20px;line-height:28px">So geht es weiter</h2>
-<p style="margin:0;font-size:15px;line-height:22px;color:#4E5D75">Wir melden uns in den nächsten Tagen bei Ihnen, um ein kostenloses Gespräch zu vereinbaren. Es dauert 30 Minuten, online oder in Berlin, auf Deutsch oder Arabisch. Im ersten Gespräch unterschreiben Sie nichts.</p>
+<p style="margin:0;font-size:15px;line-height:22px;color:#4E5D75">Wir melden uns in den nächsten Tagen bei Ihnen, um ein kostenfreies Gespräch zu vereinbaren. Es dauert 30 Minuten, online oder in Berlin, auf Deutsch oder Arabisch. Im ersten Gespräch unterschreiben Sie nichts.</p>
 <p style="margin:16px 0 0;font-size:15px;line-height:22px;color:#4E5D75">Lieber direkt einen Termin? <a href="${KALENDER}" style="color:#02795F;font-weight:700">Hier können Sie ihn buchen.</a></p>
 <p style="margin:24px 0 0;font-size:15px;line-height:22px">Viele Grüße<br><strong>Yazan Omran und das Medillion-Team</strong><br><span style="color:#4E5D75">Medillion, Finanzberatung für Ärzte, Berlin · ${TELEFON}</span></p>
 </td></tr>
-<tr><td style="padding:20px 28px;background:#F4F7FB;font-size:12px;line-height:18px;color:#4E5D75">Diese Auswertung ist eine Hochrechnung mit gerundeten Angaben. Sie ersetzt keine Beratung und ist keine Anlageempfehlung. Sie erhalten diese E-Mail, weil Sie den Befund auf www.medillion.de angefordert haben. Möchten Sie keinen Anruf, genügt eine kurze Antwort auf diese E-Mail. <a href="https://www.medillion.de/#datenschutz" style="color:#4E5D75">Datenschutz</a></td></tr>
+<tr><td style="padding:20px 28px;background:#F4F7FB;font-size:12px;line-height:18px;color:#4E5D75">Diese Auswertung ist eine Hochrechnung mit gerundeten Angaben. Sie ersetzt keine Beratung und ist keine Anlageempfehlung. Sie erhalten diese E-Mail, weil Sie den Befund auf www.medillion.de angefordert haben. Möchten Sie keinen Anruf, genügt eine kurze Antwort auf diese E-Mail. <a href="https://www.medillion.de/datenschutz" style="color:#4E5D75">Datenschutz</a></td></tr>
 </table></td></tr></table></body></html>`;
  const text = [`Guten Tag ${x.vorname} ${x.nachname},`, "", `Ihr Finanzbefund vom ${heute()}: ${x.wert} von 100 (${x.stufe}).`,
   ...x.bereiche.map(([id, p, m]) => `${BEREICH_NAME[id]}: ${p} von ${m}`), "",

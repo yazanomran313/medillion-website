@@ -2,28 +2,28 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.medillion.de/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.medillion.de/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.medillion.de/ar/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.medillion.de/"/>
   </url>
   <url>
     <loc>https://www.medillion.de/ar/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.medillion.de/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.medillion.de/ar/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.medillion.de/"/>
   </url>
   <url>
     <loc>https://www.medillion.de/ueber-mich</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.medillion.de/ueber-mich"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.medillion.de/ar/ueber-mich"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.medillion.de/ueber-mich"/>
   </url>
   <url>
     <loc>https://www.medillion.de/ar/ueber-mich</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://www.medillion.de/ueber-mich"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.medillion.de/ar/ueber-mich"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.medillion.de/ueber-mich"/>
@@ -69,5 +69,47 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://www.medillion.de/faelle"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://www.medillion.de/ar/faelle"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.medillion.de/faelle"/>
+  </url>
+  <url>
+    <loc>https://www.medillion.de/impressum</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.medillion.de/impressum"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.medillion.de/ar/impressum"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.medillion.de/impressum"/>
+  </url>
+  <url>
+    <loc>https://www.medillion.de/ar/impressum</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.medillion.de/impressum"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.medillion.de/ar/impressum"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.medillion.de/impressum"/>
+  </url>
+  <url>
+    <loc>https://www.medillion.de/erstinformation</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.medillion.de/erstinformation"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.medillion.de/ar/erstinformation"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.medillion.de/erstinformation"/>
+  </url>
+  <url>
+    <loc>https://www.medillion.de/ar/erstinformation</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.medillion.de/erstinformation"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.medillion.de/ar/erstinformation"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.medillion.de/erstinformation"/>
+  </url>
+  <url>
+    <loc>https://www.medillion.de/datenschutz</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.medillion.de/datenschutz"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.medillion.de/ar/datenschutz"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.medillion.de/datenschutz"/>
+  </url>
+  <url>
+    <loc>https://www.medillion.de/ar/datenschutz</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.medillion.de/datenschutz"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.medillion.de/ar/datenschutz"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.medillion.de/datenschutz"/>
   </url>
 </urlset>
