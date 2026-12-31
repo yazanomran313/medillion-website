@@ -602,6 +602,10 @@ body:not(.test-offen) .privacy{display:none}
 /* EKG-Papier wie auf den anderen Seiten (26.12.2026) */
 body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' fill='none' stroke='%23F4F7FB'%3E%3Cpath d='M8 0V80M24 0V80M56 0V80M72 0V80M0 8H80M0 24H80M0 56H80M0 72H80' stroke-opacity='.04'/%3E%3Cpath d='M40 0V80M0 40H80' stroke-opacity='.1'/%3E%3C/svg%3E");background-position:50% 0}
 .foot{background-color:rgba(8,25,49,.5)}
+
+/* 31.12.2026: längere Überschrift, Unterlängen (g, p) nicht abschneiden */
+#optin-h{text-wrap:balance}#optin-h .grad{padding-bottom:.14em;margin-bottom:-.02em}
+@media (min-width:1024px){#optin-h{font-size:52px;line-height:58px;width:min(960px,calc(100vw - 64px));margin-left:50%;transform:translateX(-50%)}html[lang="ar"] #optin-h{margin-left:0;margin-right:50%;transform:translateX(50%);line-height:1.4}}
 </style>
 <link href="/favicon.ico?v=2" rel="icon" sizes="any"/><link href="/favicon.svg" rel="icon" type="image/svg+xml"/><link href="/favicon-32x32.png" rel="icon" sizes="32x32" type="image/png"/><link href="/favicon-16x16.png" rel="icon" sizes="16x16" type="image/png"/><link href="/android-chrome-192x192.png" rel="icon" sizes="192x192" type="image/png"/><link href="/apple-touch-icon.png" rel="apple-touch-icon"/><meta content="https://www.medillion.de/og-medillion.png?v=2" property="og:image"/><meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/><style>
 /* Sprachwahl als Text „DE | عربي“, immer genau in der Mitte der Leiste, in beiden Sprachen gleich (i18n/bauen.py) */
@@ -918,7 +922,7 @@ html[lang="ar"] .hero .lead{text-wrap:balance}
 <div class="wrap">
 <div class="intro">
 <p class="pill-top caption-1"><span aria-hidden="true" class="dot"></span>تقييم مالي مجاني للأطباء</p>
-<h1 class="heading-1" id="optin-h"><span class="grad">اكتشف ما يعيق</span> <span class="mint-t">نمو ثروتك</span></h1>
+<h1 class="heading-1" id="optin-h"><span class="grad">دخل كبير، ومصاريف كثيرة، ولا خطة واضحة؟</span> <span class="mint-t">هل هذا حالك أيضًا؟</span></h1>
 <p class="lead"><span>تقييمك المالي خلال دقيقتين.</span> <span>وإذا أحببت، نراجعه معك في استشارة مالية.</span></p><figure class="v2-engpass" data-stent='{"rtl":1,"ein":"الدخل","aus":"الثروة","eng":"المصاريف","frei":"مصاريف أقل","stent":"خطتك المالية","pause":"إيقاف","weiter":"متابعة","alt":"رسم توضيحي: المصاريف تضيّق الوعاء الدموي بين الدخل والثروة، وخطتك المالية تضغطها على الجدار مثل الدعامة فيصل مال أكثر إلى الثروة"}'>
 <div class="st-bild"></div>
 <div class="st-knoepfe"><button data-neu="" type="button">شاهد مرة أخرى</button><button data-pause="" type="button">إيقاف</button></div>
