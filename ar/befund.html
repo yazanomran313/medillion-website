@@ -911,17 +911,22 @@ html[lang="ar"] .hero .lead{text-wrap:balance}
 .top .top-in{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;max-width:none;padding:0 16px}
 .top .top-in .marke{grid-column:2;grid-row:1;margin:0;padding:0}
 .top .top-in .logo-quer{display:block;width:auto;height:36px}
-.top .top-in .sprache{grid-column:3;grid-row:1;justify-self:end;position:static;transform:none;gap:8px}
-.top .top-in .sprache a{min-width:0;padding:0;opacity:1;color:#CBD6E5}
-.top .top-in .sprache a[aria-current="true"]{color:#43D0B1}
+.top .top-in .sprache{grid-column:3;grid-row:1;justify-self:end;position:static;transform:none}
 @media (min-width:640px){.top .top-in{padding:0 24px}.top .top-in .logo-quer{height:40px}}
+
+/* 31.12.2026: Sprachwahl wieder als zwei kleine Flaggen (Deutsch links, Arabisch rechts) */
+header .v2-spr,header .top-in .sprache{display:flex;align-items:center;gap:2px;margin-right:-4px;direction:ltr}
+header .v2-spr a[hreflang],header .top-in .sprache a{display:grid;place-items:center;width:32px;min-width:32px;height:32px;padding:0;border-radius:8px;opacity:1}
+header .v2-spr img,header .v2-spr svg,header .sprache img,header .sprache svg{display:block;width:24px;height:16px;border-radius:3px;box-shadow:0 0 0 1px rgba(244,247,251,.3)}
+header .v2-spr a[aria-current="true"]>*,header .sprache a[aria-current="true"]>*{box-shadow:0 0 0 2px #43D0B1}
+@media (hover:hover){header .v2-spr a:hover>*,header .sprache a:hover>*{box-shadow:0 0 0 2px rgba(244,247,251,.8)}}
 </style></head>
 <body>
 <a class="skip button-sm" href="#start">انتقل إلى المحتوى</a>
 <header class="top">
 <div class="top-in">
 <a aria-label="Medillion، إلى الصفحة الرئيسية" class="marke body-1" href="index.html"><img alt="Medillion" class="logo-quer" height="250" src="../logo-medillion-dunkel.svg" width="955"/></a>
-<div aria-label="اللغة" class="sprache" role="group"><a aria-label="DE, Deutsch" href="../befund.html" hreflang="de" lang="de">DE</a><span aria-hidden="true" class="trenner"></span><a aria-current="true" href="befund.html" hreflang="ar" lang="ar">عربي</a></div></div>
+<div aria-label="اللغة" class="sprache" role="group"><a aria-label="Deutsch" href="../befund.html" hreflang="de" lang="de"><svg aria-hidden="true" focusable="false" preserveAspectRatio="none" viewBox="0 0 5 3"><path d="M0 0h5v1H0z" fill="#000"/><path d="M0 1h5v1H0z" fill="#DD0000"/><path d="M0 2h5v1H0z" fill="#FFCE00"/></svg></a><a aria-label="العربية" aria-current="true" href="befund.html" hreflang="ar" lang="ar"><img alt="" height="16" src="../flagge-ar.webp" width="24"/></a></div></div>
 </header>
 <main id="start">
 <section aria-labelledby="bf-h" class="befund papier" hidden="" id="befund">
