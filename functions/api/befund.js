@@ -136,7 +136,7 @@ ${ruhe}
 ${x.luecken.length ? `<h2 style="margin:28px 0 12px;font-size:20px;line-height:28px">${x.luecken.length === 1 ? "Ihre dringendste Lücke" : `Ihre ${["", "eine", "zwei", "drei"][x.luecken.length]} dringendsten Lücken`}</h2><table role="presentation" width="100%" cellpadding="0" cellspacing="0">${luecken}</table>` : ""}
 <p style="margin:20px 0 0"><a href="${esc(x.link)}" style="display:inline-block;padding:12px 20px;border-radius:12px;background:#43D0B1;color:#16335F;font-weight:700;text-decoration:none">Befund mit allen Werten ansehen</a></p>
 <h2 style="margin:28px 0 8px;font-size:20px;line-height:28px">So geht es weiter</h2>
-<p style="margin:0;font-size:15px;line-height:22px;color:#4E5D75">Wir melden uns in den nächsten Tagen bei Ihnen, um ein kostenfreies Gespräch zu vereinbaren. Es dauert 30 Minuten, online oder in Berlin, auf Deutsch oder Arabisch. Im ersten Gespräch unterschreiben Sie nichts.</p>
+<p style="margin:0;font-size:15px;line-height:22px;color:#4E5D75">Wir melden uns in den nächsten Tagen bei Ihnen, um ein kostenfreies Gespräch zu vereinbaren. Es dauert 30 Minuten, online oder in Berlin, auf Arabisch oder Deutsch. Im ersten Gespräch unterschreiben Sie nichts.</p>
 <p style="margin:16px 0 0;font-size:15px;line-height:22px;color:#4E5D75">Lieber direkt einen Termin? <a href="${KALENDER}" style="color:#02795F;font-weight:700">Hier können Sie ihn buchen.</a></p>
 <p style="margin:24px 0 0;font-size:15px;line-height:22px">Viele Grüße<br><strong>Yazan Omran und das Medillion-Team</strong><br><span style="color:#4E5D75">Medillion, Finanzberatung für Ärzte, Berlin · ${TELEFON}</span></p>
 </td></tr>
