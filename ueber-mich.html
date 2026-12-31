@@ -811,11 +811,10 @@ header .v2-spr a[aria-current="true"]>*,header .sprache a[aria-current="true"]>*
 .v2-o .drei-karte .drei-zahl{margin-top:4px;font-size:52px;line-height:1.1}
 .v2-o .drei-karte .drei-was{margin-top:2px}
 .v2-o .drei-karte .drei-wer{margin-top:16px;font-size:15px;line-height:22px}
-.drei.warte .drei-l{stroke-dashoffset:1}.drei.warte .drei-fl,.drei.warte .drei-t{opacity:0}
-.drei:not(.warte) .drei-l{transition:stroke-dashoffset 1.4s cubic-bezier(.4,0,.2,1)}
-.drei:not(.warte) .drei-l.zwei{transition-delay:.7s}
-.drei:not(.warte) :is(.drei-fl,.drei-t){transition:opacity .8s ease-out .7s}
-.drei>li:nth-child(2) .drei-l{transition-delay:.15s}
+.drei>.warte .drei-l{stroke-dashoffset:1}.drei>.warte .drei-fl,.drei>.warte .drei-t{opacity:0}
+.drei>:not(.warte) .drei-l{transition:stroke-dashoffset 1.4s cubic-bezier(.4,0,.2,1)}
+.drei>:not(.warte) .drei-l.zwei{transition-delay:.7s}
+.drei>:not(.warte) :is(.drei-fl,.drei-t){transition:opacity .8s ease-out .7s}
 :lang(ar) .drei-karte{text-align:right}
 :lang(ar) .drei-karte h3{letter-spacing:0}
 html[dir="rtl"] .drei-zahl{letter-spacing:-.03em}
@@ -825,6 +824,54 @@ html[dir="rtl"] .drei-zahl{letter-spacing:-.03em}
 @media (min-width:640px) and (max-width:899px){.drei-karte{padding:32px}.drei-bild{max-width:520px}}
 @media (prefers-reduced-motion:reduce){.drei *{transition:none!important}.drei-licht{display:none}}
 @media (max-width:639px){.u-hero .v2-ulink{margin-left:0;margin-right:0}}
+
+/* 31.12.2026: Regal zum Wischen, vermessen am Apple Store. Karte 309 px breit, Radius 28 px, Abstand 20 px, rastet am Kartenanfang ein.
+   Pfeile 36 px, 20 px unter der Karte. Ein Klick schiebt eine Karte weiter, 0,5 s mit „ease“. Unter der Maus wird die Karte in 0,3 s 1 % größer. */
+.rg{--rg-rand:16px;--rg-breit:min(309px,calc(100vw - 72px));margin:12px calc(-1*var(--rg-rand)) 0}
+.rg-lauf{overflow-x:scroll;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.rg-lauf::-webkit-scrollbar{display:none}
+.rg-lauf>.rg-platte{display:flex;gap:0;width:max-content;max-width:none;min-width:100%;margin:0;padding:16px 0 40px;list-style:none}
+.rg-platte>li{flex:none;display:flex;box-sizing:content-box;width:var(--rg-breit);min-width:0;margin:0;padding:0 10px;scroll-snap-align:start}
+.rg-platte>li:first-child{padding-inline-start:var(--rg-rand)}
+.rg-platte>li:last-child{padding-inline-end:var(--rg-rand)}
+.rg-platte>li>a{width:100%;transition:box-shadow .3s cubic-bezier(0,0,.5,1),transform .3s cubic-bezier(0,0,.5,1)}
+.rg-platte.rg-faehrt{transition:transform .5s ease}
+.rg-leiste{display:flex;align-items:center;justify-content:space-between;gap:16px;height:36px;margin-top:-20px;padding:0 var(--rg-rand)}
+.rg-leiste .v2-knopf{margin:0;padding:10px 22px;font-size:15px}
+.rg-pfeile{display:flex;gap:20px;margin-inline-start:auto}
+.rg-pfeile[hidden]{display:none}
+.rg-pfeile button{position:relative;display:block;width:36px;height:36px;margin:0;padding:0;border:0;border-radius:36px;background:rgba(22,51,95,.12);color:rgba(22,51,95,.72);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .1s linear,color .1s linear,opacity .1s linear}
+.rg-pfeile button::after{content:"";position:absolute;inset:-6px -10px}
+.rg-pfeile button:active{background:rgba(22,51,95,.2)}
+.rg-pfeile button:disabled{opacity:.42;pointer-events:none}
+.rg-pfeile button:focus-visible{outline:2px solid #02795F;outline-offset:3px}
+.rg-pfeile svg{display:block;width:36px;height:36px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.rg-pfeile .rg-zurueck svg,[dir=rtl] .rg-pfeile .rg-weiter svg{transform:scaleX(-1)}
+[dir=rtl] .rg-pfeile .rg-zurueck svg{transform:none}
+@media (hover:hover){.rg-pfeile button:hover{background:rgba(22,51,95,.16);color:#16335F}.rg-platte:not(.rg-faehrt)>li>a:hover{transform:scale3d(1.01,1.01,1.01)}}
+@media (min-width:640px){.rg{--rg-rand:24px}}
+@media (min-width:1024px){.rg{--rg-rand:32px}}
+@media (prefers-reduced-motion:reduce){.rg-platte>li>a{transition:none}.rg-platte>li>a:hover{transform:none!important}}
+
+/* Die drei Grafiken liegen am Handy im selben Regal, ab 900 px nebeneinander */
+@media (max-width:899px){
+.v2-o>.rg.drei-rg{width:auto;max-width:none;margin:12px calc(-1*var(--rg-rand)) 0}
+section:has(>.drei-rg)>h2{text-align:start;margin-inline:0}
+.rg .drei-karte{padding:28px;border-radius:28px;box-shadow:2px 4px 12px rgba(0,0,0,.08)}
+.rg .drei-bild{margin-top:auto;padding-top:20px;box-sizing:content-box}
+.rg .drei-t text{font-size:15.5px}.rg .drei-t .n{font-size:14px}
+.drei-rg+.drei-mehr{position:relative;display:flex;align-items:center;width:max-content;height:36px;margin-top:-36px}
+.drei-rg+.drei-mehr a{margin:0}
+}
+@media (max-width:380px){.rg .rg-lauf .drei-karte .drei-zahl{font-size:46px}}
+@media (max-width:349px){.rg .rg-lauf .drei-karte .drei-zahl{font-size:38px}}
+@media (min-width:900px){
+.drei-rg,.v2-o>.rg.drei-rg{width:auto;max-width:1088px;margin:0 auto}
+.drei-rg .rg-lauf{overflow:visible}
+.drei-rg .rg-lauf>.drei{display:grid;gap:16px;width:auto;max-width:none;padding:0;margin:40px 0 0}
+.drei-rg .rg-platte>li{width:auto;padding:0}
+.drei-rg .rg-leiste{display:none}
+}
 </style><link href="https://www.medillion.de/ueber-mich" rel="canonical"/><link href="https://www.medillion.de/ueber-mich" hreflang="de" rel="alternate"/><link href="https://www.medillion.de/ar/ueber-mich" hreflang="ar" rel="alternate"/><link href="https://www.medillion.de/ueber-mich" hreflang="x-default" rel="alternate"/></head>
 <body>
 <a class="skip button-sm" href="#start">Zum Inhalt</a>
@@ -908,8 +955,7 @@ html[dir="rtl"] .drei-zahl{letter-spacing:-.03em}
 <section aria-labelledby="f-h" class="u-erfolge" data-reveal="" id="ergebnisse">
 <div class="wrap">
 <h2 class="heading-2" id="f-h">Das haben meine Kunden davon</h2>
-
-<ul class="drei"><li><a class="drei-karte" href="faelle.html#fall-1"><h3>Sie zahlen weniger.</h3><p class="drei-zahl">−78 €</p><p class="drei-was">im Monat</p><svg aria-hidden="true" class="drei-bild" focusable="false" viewbox="0 0 320 150"><defs><lineargradient gradientunits="userSpaceOnUse" id="d1-l" x1="104" x2="180" y1="0" y2="0"><stop offset="0" stop-color="#F87171"></stop><stop offset="1" stop-color="#43D0B1"></stop></lineargradient><lineargradient id="d1-f" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8FB4E3" stop-opacity=".34"></stop><stop offset="1" stop-color="#8FB4E3" stop-opacity=".04"></stop></lineargradient></defs><path class="drei-fl" d="M0 34H112C142 34 142 60 172 60H320V142H0Z" fill="url(#d1-f)"></path><path class="drei-fl" d="M112 34H320V60H172C142 60 142 34 112 34Z" fill="#43D0B1" fill-opacity=".3"></path><path class="drei-fl" d="M112 34H320" fill="none" stroke="#F87171" stroke-dasharray="3 5" stroke-opacity=".8" stroke-width="1.5"></path><path class="drei-l" d="M0 34H112C142 34 142 60 172 60H320" pathlength="1" stroke="url(#d1-l)"></path><g class="drei-t"><text class="m" text-anchor="start" x="0" y="22">vorher <tspan class="dw">324 €</tspan></text><text class="m" text-anchor="end" x="320" y="84">heute <tspan class="dw">246 €</tspan></text><text class="g" text-anchor="middle" x="246" y="51.5">gespart</text></g></svg><p class="drei-wer"><b>Mein Vater, Chefarzt</b>Die Leistung ist gleich oder besser.</p></a></li><li><a class="drei-karte" href="faelle.html#fall-4"><h3>Sie sind länger geschützt.</h3><p class="drei-zahl">bis 67</p><p class="drei-was">statt bis 56</p><svg aria-hidden="true" class="drei-bild" focusable="false" viewbox="0 0 320 150"><path class="drei-fl" d="M133.8 34V112M316 34V112" fill="none" stroke="#CBD6E5" stroke-opacity=".35" stroke-width="1"></path><path class="drei-l" d="M4 88L12 88L16 83L20 88L24 88L26.5 95.6L30 46L33.5 102.7L36 88L40 88L44.5 78.8L49 88L62 88L66 83L70 88L74 88L76.5 95.6L80 46L83.5 102.7L86 88L90 88L94.5 78.8L99 88L133.8 88" pathlength="1" stroke="#8FB4E3"></path><path class="drei-l zwei" d="M133.8 88L147.8 88L151.8 83L155.8 88L159.8 88L162.3 95.6L165.8 46L169.3 102.7L171.8 88L175.8 88L180.3 78.8L184.8 88L195.8 88L199.8 83L203.8 88L207.8 88L210.3 95.6L213.8 46L217.3 102.7L219.8 88L223.8 88L228.3 78.8L232.8 88L243.8 88L247.8 83L251.8 88L255.8 88L258.3 95.6L261.8 46L265.3 102.7L267.8 88L271.8 88L276.3 78.8L280.8 88L316 88" pathlength="1" stroke="#43D0B1"></path><path class="drei-licht" d="M4 88L12 88L16 83L20 88L24 88L26.5 95.6L30 46L33.5 102.7L36 88L40 88L44.5 78.8L49 88L62 88L66 83L70 88L74 88L76.5 95.6L80 46L83.5 102.7L86 88L90 88L94.5 78.8L99 88L133.8 88L147.8 88L151.8 83L155.8 88L159.8 88L162.3 95.6L165.8 46L169.3 102.7L171.8 88L175.8 88L180.3 78.8L184.8 88L195.8 88L199.8 83L203.8 88L207.8 88L210.3 95.6L213.8 46L217.3 102.7L219.8 88L223.8 88L228.3 78.8L232.8 88L243.8 88L247.8 83L251.8 88L255.8 88L258.3 95.6L261.8 46L265.3 102.7L267.8 88L271.8 88L276.3 78.8L280.8 88L316 88" pathlength="1"></path><g class="drei-t"><text class="g" text-anchor="middle" x="224.9" y="30">+11 Jahre</text><text class="m" text-anchor="start" x="0" y="136">heute</text><text class="m" text-anchor="middle" x="133.8" y="136">56</text><text text-anchor="end" x="320" y="136">67</text></g></svg><p class="drei-wer"><b>Dr. E., Oberarzt</b>Er bekommt 5.000 € im Monat, falls er nicht mehr arbeiten kann.</p></a></li><li><a class="drei-karte" href="faelle.html#fall-2"><h3>Sie bauen Vermögen auf.</h3><p class="drei-zahl">274.000 €</p><p class="drei-was">mit 67, aus 200 € im Monat</p><svg aria-hidden="true" class="drei-bild" focusable="false" viewbox="0 0 320 150"><defs><lineargradient id="d3-f" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#43D0B1" stop-opacity=".62"></stop><stop offset="1" stop-color="#43D0B1" stop-opacity=".1"></stop></lineargradient></defs><path class="drei-fl" d="M0 142L10 140.9L20 139.8L30 138.6L40 137.2L50 135.8L60 134.3L70 132.7L80 131L90 129.2L100 127.2L110 125.1L120 122.8L130 120.4L140 117.9L150 115.1L160 112.1L170 109L180 105.6L190 102L200 98.1L210 94L220 89.5L230 84.8L240 79.7L250 74.3L260 68.5L270 62.3L280 55.6L290 48.5L300 40.9L310 32.7L320 24V108.8L0 142Z" fill="url(#d3-f)"></path><path class="drei-fl" d="M0 142L320 108.8V142Z" fill="#8FB4E3"></path><path class="drei-l" d="M0 142L10 140.9L20 139.8L30 138.6L40 137.2L50 135.8L60 134.3L70 132.7L80 131L90 129.2L100 127.2L110 125.1L120 122.8L130 120.4L140 117.9L150 115.1L160 112.1L170 109L180 105.6L190 102L200 98.1L210 94L220 89.5L230 84.8L240 79.7L250 74.3L260 68.5L270 62.3L280 55.6L290 48.5L300 40.9L310 32.7L320 24" pathlength="1" stroke="#43D0B1"></path><circle class="drei-fl" cx="320" cy="24" fill="#fff" r="4.5"></circle><g class="drei-t"><text class="n" text-anchor="end" x="312" y="136">eingezahlt 76.800 €</text></g></svg><p class="drei-wer"><b>Dr. M., Zahnarzt</b>Gerechnet mit durchschnittlich 7 % Gewinn im Jahr.</p></a></li></ul><p class="drei-mehr"><a class="v2-ulink" href="faelle.html">Alle Fälle ansehen</a></p>
+<div aria-label="Karten zum Wischen" class="rg drei-rg" data-regal="" role="group"><div class="rg-lauf"><ul class="drei rg-platte"><li><a class="drei-karte" href="faelle.html#fall-1"><h3>Sie zahlen weniger.</h3><p class="drei-zahl">−78 €</p><p class="drei-was">im Monat</p><svg aria-hidden="true" class="drei-bild" focusable="false" viewbox="0 0 320 150"><defs><lineargradient gradientunits="userSpaceOnUse" id="d1-l" x1="104" x2="180" y1="0" y2="0"><stop offset="0" stop-color="#F87171"></stop><stop offset="1" stop-color="#43D0B1"></stop></lineargradient><lineargradient id="d1-f" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8FB4E3" stop-opacity=".34"></stop><stop offset="1" stop-color="#8FB4E3" stop-opacity=".04"></stop></lineargradient></defs><path class="drei-fl" d="M0 34H112C142 34 142 60 172 60H320V142H0Z" fill="url(#d1-f)"></path><path class="drei-fl" d="M112 34H320V60H172C142 60 142 34 112 34Z" fill="#43D0B1" fill-opacity=".3"></path><path class="drei-fl" d="M112 34H320" fill="none" stroke="#F87171" stroke-dasharray="3 5" stroke-opacity=".8" stroke-width="1.5"></path><path class="drei-l" d="M0 34H112C142 34 142 60 172 60H320" pathlength="1" stroke="url(#d1-l)"></path><g class="drei-t"><text class="m" text-anchor="start" x="0" y="22">vorher <tspan class="dw">324 €</tspan></text><text class="m" text-anchor="end" x="320" y="84">heute <tspan class="dw">246 €</tspan></text><text class="g" text-anchor="middle" x="246" y="51.5">gespart</text></g></svg><p class="drei-wer"><b>Mein Vater, Chefarzt</b>Die Leistung ist gleich oder besser.</p></a></li><li><a class="drei-karte" href="faelle.html#fall-4"><h3>Sie sind länger geschützt.</h3><p class="drei-zahl">bis 67</p><p class="drei-was">statt bis 56</p><svg aria-hidden="true" class="drei-bild" focusable="false" viewbox="0 0 320 150"><path class="drei-fl" d="M133.8 34V112M316 34V112" fill="none" stroke="#CBD6E5" stroke-opacity=".35" stroke-width="1"></path><path class="drei-l" d="M4 88L12 88L16 83L20 88L24 88L26.5 95.6L30 46L33.5 102.7L36 88L40 88L44.5 78.8L49 88L62 88L66 83L70 88L74 88L76.5 95.6L80 46L83.5 102.7L86 88L90 88L94.5 78.8L99 88L133.8 88" pathlength="1" stroke="#8FB4E3"></path><path class="drei-l zwei" d="M133.8 88L147.8 88L151.8 83L155.8 88L159.8 88L162.3 95.6L165.8 46L169.3 102.7L171.8 88L175.8 88L180.3 78.8L184.8 88L195.8 88L199.8 83L203.8 88L207.8 88L210.3 95.6L213.8 46L217.3 102.7L219.8 88L223.8 88L228.3 78.8L232.8 88L243.8 88L247.8 83L251.8 88L255.8 88L258.3 95.6L261.8 46L265.3 102.7L267.8 88L271.8 88L276.3 78.8L280.8 88L316 88" pathlength="1" stroke="#43D0B1"></path><path class="drei-licht" d="M4 88L12 88L16 83L20 88L24 88L26.5 95.6L30 46L33.5 102.7L36 88L40 88L44.5 78.8L49 88L62 88L66 83L70 88L74 88L76.5 95.6L80 46L83.5 102.7L86 88L90 88L94.5 78.8L99 88L133.8 88L147.8 88L151.8 83L155.8 88L159.8 88L162.3 95.6L165.8 46L169.3 102.7L171.8 88L175.8 88L180.3 78.8L184.8 88L195.8 88L199.8 83L203.8 88L207.8 88L210.3 95.6L213.8 46L217.3 102.7L219.8 88L223.8 88L228.3 78.8L232.8 88L243.8 88L247.8 83L251.8 88L255.8 88L258.3 95.6L261.8 46L265.3 102.7L267.8 88L271.8 88L276.3 78.8L280.8 88L316 88" pathlength="1"></path><g class="drei-t"><text class="g" text-anchor="middle" x="224.9" y="30">+11 Jahre</text><text class="m" text-anchor="start" x="0" y="136">heute</text><text class="m" text-anchor="middle" x="133.8" y="136">56</text><text text-anchor="end" x="320" y="136">67</text></g></svg><p class="drei-wer"><b>Dr. E., Oberarzt</b>Er bekommt 5.000 € im Monat, falls er nicht mehr arbeiten kann.</p></a></li><li><a class="drei-karte" href="faelle.html#fall-2"><h3>Sie bauen Vermögen auf.</h3><p class="drei-zahl">274.000 €</p><p class="drei-was">mit 67, aus 200 € im Monat</p><svg aria-hidden="true" class="drei-bild" focusable="false" viewbox="0 0 320 150"><defs><lineargradient id="d3-f" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#43D0B1" stop-opacity=".62"></stop><stop offset="1" stop-color="#43D0B1" stop-opacity=".1"></stop></lineargradient></defs><path class="drei-fl" d="M0 142L10 140.9L20 139.8L30 138.6L40 137.2L50 135.8L60 134.3L70 132.7L80 131L90 129.2L100 127.2L110 125.1L120 122.8L130 120.4L140 117.9L150 115.1L160 112.1L170 109L180 105.6L190 102L200 98.1L210 94L220 89.5L230 84.8L240 79.7L250 74.3L260 68.5L270 62.3L280 55.6L290 48.5L300 40.9L310 32.7L320 24V108.8L0 142Z" fill="url(#d3-f)"></path><path class="drei-fl" d="M0 142L320 108.8V142Z" fill="#8FB4E3"></path><path class="drei-l" d="M0 142L10 140.9L20 139.8L30 138.6L40 137.2L50 135.8L60 134.3L70 132.7L80 131L90 129.2L100 127.2L110 125.1L120 122.8L130 120.4L140 117.9L150 115.1L160 112.1L170 109L180 105.6L190 102L200 98.1L210 94L220 89.5L230 84.8L240 79.7L250 74.3L260 68.5L270 62.3L280 55.6L290 48.5L300 40.9L310 32.7L320 24" pathlength="1" stroke="#43D0B1"></path><circle class="drei-fl" cx="320" cy="24" fill="#fff" r="4.5"></circle><g class="drei-t"><text class="n" text-anchor="end" x="312" y="136">eingezahlt 76.800 €</text></g></svg><p class="drei-wer"><b>Dr. M., Zahnarzt</b>Gerechnet mit durchschnittlich 7 % Gewinn im Jahr.</p></a></li></ul></div><div class="rg-leiste"><span class="rg-pfeile" hidden=""><button aria-label="Vorherige Karte" class="rg-zurueck" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 36 36"><path d="M15.25 11.75 21.5 18l-6.25 6.25"></path></svg></button><button aria-label="Nächste Karte" class="rg-weiter" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 36 36"><path d="M15.25 11.75 21.5 18l-6.25 6.25"></path></svg></button></span></div></div><p class="drei-mehr"><a class="v2-ulink" href="faelle.html">Alle Fälle ansehen</a></p>
 </div>
 </section>
 <section aria-labelledby="a-h" class="u-ablauf" data-reveal="" id="arbeitsweise">
@@ -1198,9 +1244,37 @@ html[dir="rtl"] .drei-zahl{letter-spacing:-.03em}
 })();
 </script>
 <script>
-/* Drei Linien: zeichnen sich einmal, sobald sie im Bild sind */
-(function(){var u=document.querySelector('.drei');if(!u||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-if(u.getBoundingClientRect().top<innerHeight*.8)return;u.classList.add('warte');
-var b=new IntersectionObserver(function(e){if(e.some(function(x){return x.isIntersecting})){b.disconnect();requestAnimationFrame(function(){u.classList.remove('warte')})}},{threshold:.25});b.observe(u)})();
+/* Regal: Wischen macht der Browser selbst, die Pfeile schieben eine Karte weiter (0,5 s, Kurve „ease“) */
+(function(){
+var ruhig=matchMedia('(prefers-reduced-motion: reduce)').matches;
+[].forEach.call(document.querySelectorAll('[data-regal]'),function(r){
+ var lauf=r.querySelector('.rg-lauf'),platte=lauf.firstElementChild,karten=[].slice.call(platte.children),pfeile=r.querySelector('.rg-pfeile'),
+  zurueck=r.querySelector('.rg-zurueck'),weiter=r.querySelector('.rg-weiter'),rtl=getComputedStyle(r).direction==='rtl',vz=rtl?-1:1,ziel=null,uhr=0,bild=0;
+ function ende(){return lauf.scrollWidth-lauf.clientWidth}
+ function ort(){return Math.abs(lauf.scrollLeft)}
+ function stellen(){var l=lauf.getBoundingClientRect(),s=ort(),m=ende(),p=karten.map(function(k){var b=k.getBoundingClientRect();return (rtl?l.right-b.right:b.left-l.left)+s}).filter(function(x){return x<m-1});p.push(m);return p}
+ function naechste(p,s){return p.reduce(function(b,x,i){return Math.abs(x-s)<Math.abs(p[b]-s)?i:b},0)}
+ function knoepfe(i,n){pfeile.hidden=ende()<2;zurueck.disabled=i<1;weiter.disabled=i>=n-1}
+ function stand(){if(ziel!==null)return;var p=stellen();knoepfe(naechste(p,ort()),p.length)}
+ function fertig(){if(ziel===null)return;var z=ziel;ziel=null;clearTimeout(uhr);platte.classList.remove('rg-faehrt');platte.style.transform='';lauf.scrollLeft=z*vz;lauf.style.overflowX='';lauf.style.scrollSnapType='';stand()}
+ function schieben(schritt){
+  if(ziel!==null)return;
+  var p=stellen(),s=ort(),i=Math.min(Math.max(naechste(p,s)+schritt,0),p.length-1),weg=s-p[i];
+  if(Math.abs(weg)<1)return;
+  knoepfe(i,p.length);ziel=p[i];
+  if(ruhig){fertig();return}
+  lauf.style.overflowX='hidden';lauf.style.scrollSnapType='none';
+  platte.classList.add('rg-faehrt');platte.style.transform='translateX('+weg*vz+'px)';uhr=setTimeout(fertig,700)
+ }
+ platte.addEventListener('transitionend',function(e){if(e.target===platte&&e.propertyName==='transform')fertig()});
+ zurueck.addEventListener('click',function(){schieben(-1)});weiter.addEventListener('click',function(){schieben(1)});
+ lauf.addEventListener('scroll',function(){if(!bild)bild=requestAnimationFrame(function(){bild=0;stand()})},{passive:true});
+ addEventListener('resize',function(){fertig();stand()});addEventListener('load',stand);stand();
+ /* Balken und Linien laufen einmal, sobald die Karte ins Bild kommt */
+ if(!ruhig&&'IntersectionObserver' in window&&r.getBoundingClientRect().top>innerHeight*.8){
+  var b=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){b.unobserve(x.target);requestAnimationFrame(function(){x.target.classList.remove('warte')})}})},{threshold:.12});
+  karten.forEach(function(k){k.classList.add('warte');b.observe(k)})
+ }
+})})();
 </script></body>
 </html>

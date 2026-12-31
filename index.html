@@ -1578,40 +1578,8 @@ main h2{font-size:30px!important;line-height:36px!important}@media (min-width:64
 .fall-acc:hover{box-shadow:inset 0 0 0 1px var(--green),2px 4px 16px rgba(0,0,0,.16)!important}}
 .fall-acc[open]{box-shadow:inset 0 0 0 2px var(--green),2px 4px 16px rgba(0,0,0,.16)!important}
 
-/* 29.12.2026: „4 Ärzte und ihre echten Zahlen“. Vier Tafeln: am Handy zwei und zwei, am Computer nebeneinander. Jede Tafel ist ein Link zu ihrem Fall.
-   Die Zeilen liegen über subgrid in allen Tafeln auf gleicher Höhe. Raster und Farben wie auf der ganzen Seite.
-   Balken und Kurve laufen auch auf der arabischen Seite von links nach rechts. */
-.trio{--ragt:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;margin:calc(24px + var(--ragt)) 0 0;padding:0;list-style:none}
-.trio li{display:grid;grid-row:span 7;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid;min-width:0}
-.trio li:nth-child(-n+2){margin-bottom:calc(var(--ragt) + 20px)}
-.trio-tafel{position:relative;isolation:isolate;display:grid;grid-row:span 7;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid;justify-items:center;padding:0 12px 20px;border-radius:20px;background:radial-gradient(75% 38% at 50% 22%,rgba(120,160,215,.34),rgba(120,160,215,0)),linear-gradient(180deg,#16335F 45%,#0F2648);color:#F4F7FB;text-align:center;text-decoration:none;box-shadow:0 20px 40px -22px rgba(15,38,72,.7);transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
-.trio-tafel::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' fill='none' stroke='%23F4F7FB'%3E%3Cpath d='M8 0V80M24 0V80M56 0V80M72 0V80M0 8H80M0 24H80M0 56H80M0 72H80' stroke-opacity='.04'/%3E%3Cpath d='M40 0V80M0 40H80' stroke-opacity='.1'/%3E%3C/svg%3E");background-position:50% 0;-webkit-mask-image:linear-gradient(#000 34%,transparent 66%);mask-image:linear-gradient(#000 34%,transparent 66%)}
-.trio-tafel:focus-visible{outline:3px solid #02795F;outline-offset:3px}
-.trio-bild{display:block;width:100%;max-width:none;height:auto;aspect-ratio:1;margin-top:calc(-1*var(--ragt));filter:drop-shadow(0 14px 18px rgba(8,22,44,.45));transition:transform .9s var(--ease)}
-.trio-rolle{margin-top:8px;color:#43D0B1;font-size:16px;line-height:24px;font-weight:600}
-.trio-wer{color:#CBD6E5;font-size:13px;line-height:20px;font-weight:500;text-wrap:balance}
-.trio-zahl{margin-top:4px;font-size:clamp(26px,8.6vw,44px);line-height:1.15;font-weight:700;letter-spacing:-.05em;white-space:nowrap;font-variant-numeric:tabular-nums}
-.trio-was{color:#CBD6E5;font-size:13px;line-height:20px;font-weight:500;text-wrap:balance}
-.trio-weg{display:grid;align-content:end;gap:8px;width:100%;margin-top:16px;font-size:13px;line-height:20px}
-.trio-weg>span{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 2px;color:#B3C2D8}
-.trio-weg b{color:#F4F7FB;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
-.trio-weg .nach b{color:#81DFCB}
-.trio-weg i{flex:0 0 100%;direction:ltr;height:4px;border-radius:9999px;background:rgba(244,247,251,.14);overflow:hidden}
-.trio-weg i::before{content:"";display:block;width:var(--w);height:100%;border-radius:inherit;background:#F87171;transition:width .9s var(--ease) .3s}
-.trio-weg .nach i::before{background:#43D0B1}
-.trio li.rv:not(.rv-an) .trio-weg i::before{width:0}
-.trio-kurve{gap:4px}
-.trio-kurve svg{display:block;width:100%;height:36px;direction:ltr;overflow:visible}
-.trio-satz{margin-top:12px;color:#CBD6E5;font-size:13px;line-height:20px;text-wrap:balance}
 .v2-karten.v2-trio .v2-unter{max-width:none;text-wrap:balance}
-.v2-trio .v2-knopf{margin-top:32px}
-@media (max-width:359px){.v2-zahlen strong{font-size:26px}.trio{gap:0 8px}.trio-tafel{padding:0 8px 16px}}
-@media (min-width:640px){.trio{--ragt:44px;gap:0 20px}.trio-tafel{padding:0 24px 28px;border-radius:24px}.trio-bild{width:270px;max-width:100%}.trio-rolle{margin-top:12px;font-size:18px;line-height:28px}.trio-wer,.trio-was,.trio-satz{font-size:16px;line-height:24px}.trio-zahl{margin-top:8px;font-size:clamp(44px,7vw,64px);line-height:1.05}.trio-was{margin-top:4px}.trio-weg{margin-top:24px;gap:12px;font-size:16px;line-height:24px}.trio-weg i{height:6px}.trio-kurve{gap:8px}.trio-kurve svg{height:64px;margin-top:-12px}.trio-satz{margin-top:20px;font-size:15px}}
-@media (min-width:1024px){.v2-trio .wrap{max-width:1312px}.trio{--ragt:52px;grid-template-columns:repeat(4,minmax(0,1fr))}.trio li:nth-child(-n+2){margin-bottom:0}.trio-tafel{padding:0 16px 28px}.trio-zahl{font-size:clamp(42px,4.15vw,54px)}}
-@media (min-width:1280px){.trio-tafel{padding:0 24px 28px}.trio-was{font-size:15px}}
-@media (hover:hover){.trio-tafel:hover{transform:translateY(-6px);box-shadow:0 32px 56px -24px rgba(15,38,72,.8)}.trio-tafel:hover .trio-bild{transform:translateY(-6px) scale(1.04)}}
-@media (prefers-reduced-motion:reduce){.trio-tafel,.trio-bild,.trio-weg i::before{transition:none}.trio-tafel:hover,.trio-tafel:hover .trio-bild{transform:none}}
-html[dir="rtl"] .trio-zahl{letter-spacing:-.03em}
+@media (max-width:359px){.v2-zahlen strong{font-size:26px}}
 
 /* 31.12.2026: Bausteine-Kreis statt Bild des Musterbefunds */
 .v2-werkzeug.bk{--s:min(100vw - 16px,400px);--hw:calc(var(--s)*.25);--kw:calc(var(--s)*.372);overflow:hidden;overflow:clip}
@@ -1676,6 +1644,67 @@ header .v2-spr a[aria-current="true"]>*,header .sprache a[aria-current="true"]>*
 .v2-knopf.dunkel:hover{background:#1D3F70}
 .btn:active,.btn-befund:active,.btn-termin:active,.v2-knopf:active{transform:none;opacity:.85}
 .btn .ph,.btn-befund:hover .ph,.v2-knopf:hover svg{transform:none}
+
+/* 31.12.2026: Regal zum Wischen, vermessen am Apple Store. Karte 309 px breit, Radius 28 px, Abstand 20 px, rastet am Kartenanfang ein.
+   Pfeile 36 px, 20 px unter der Karte. Ein Klick schiebt eine Karte weiter, 0,5 s mit „ease“. Unter der Maus wird die Karte in 0,3 s 1 % größer. */
+.rg{--rg-rand:16px;--rg-breit:min(309px,calc(100vw - 72px));margin:12px calc(-1*var(--rg-rand)) 0}
+.rg-lauf{overflow-x:scroll;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.rg-lauf::-webkit-scrollbar{display:none}
+.rg-lauf>.rg-platte{display:flex;gap:0;width:max-content;max-width:none;min-width:100%;margin:0;padding:16px 0 40px;list-style:none}
+.rg-platte>li{flex:none;display:flex;box-sizing:content-box;width:var(--rg-breit);min-width:0;margin:0;padding:0 10px;scroll-snap-align:start}
+.rg-platte>li:first-child{padding-inline-start:var(--rg-rand)}
+.rg-platte>li:last-child{padding-inline-end:var(--rg-rand)}
+.rg-platte>li>a{width:100%;transition:box-shadow .3s cubic-bezier(0,0,.5,1),transform .3s cubic-bezier(0,0,.5,1)}
+.rg-platte.rg-faehrt{transition:transform .5s ease}
+.rg-leiste{display:flex;align-items:center;justify-content:space-between;gap:16px;height:36px;margin-top:-20px;padding:0 var(--rg-rand)}
+.rg-leiste .v2-knopf{margin:0;padding:10px 22px;font-size:15px}
+.rg-pfeile{display:flex;gap:20px;margin-inline-start:auto}
+.rg-pfeile[hidden]{display:none}
+.rg-pfeile button{position:relative;display:block;width:36px;height:36px;margin:0;padding:0;border:0;border-radius:36px;background:rgba(22,51,95,.12);color:rgba(22,51,95,.72);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .1s linear,color .1s linear,opacity .1s linear}
+.rg-pfeile button::after{content:"";position:absolute;inset:-6px -10px}
+.rg-pfeile button:active{background:rgba(22,51,95,.2)}
+.rg-pfeile button:disabled{opacity:.42;pointer-events:none}
+.rg-pfeile button:focus-visible{outline:2px solid #02795F;outline-offset:3px}
+.rg-pfeile svg{display:block;width:36px;height:36px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.rg-pfeile .rg-zurueck svg,[dir=rtl] .rg-pfeile .rg-weiter svg{transform:scaleX(-1)}
+[dir=rtl] .rg-pfeile .rg-zurueck svg{transform:none}
+@media (hover:hover){.rg-pfeile button:hover{background:rgba(22,51,95,.16);color:#16335F}.rg-platte:not(.rg-faehrt)>li>a:hover{transform:scale3d(1.01,1.01,1.01)}}
+@media (min-width:640px){.rg{--rg-rand:24px}}
+@media (min-width:1024px){.rg{--rg-rand:32px}}
+@media (prefers-reduced-motion:reduce){.rg-platte>li>a{transition:none}.rg-platte>li>a:hover{transform:none!important}}
+
+/* Die vier Ärzte: Text oben, Bild unten groß und angeschnitten, wie die Karten im Apple Store */
+.az{position:relative;isolation:isolate;display:block;height:500px;overflow:hidden;border-radius:28px;background:radial-gradient(90% 40% at 50% 84%,rgba(120,160,215,.36),rgba(120,160,215,0)),linear-gradient(180deg,#16335F 50%,#0F2648);color:#F4F7FB;text-align:start;text-decoration:none;box-shadow:2px 4px 12px rgba(0,0,0,.08)}
+.az::before{content:"";position:absolute;inset:0;z-index:-2;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' fill='none' stroke='%23F4F7FB'%3E%3Cpath d='M8 0V80M24 0V80M56 0V80M72 0V80M0 8H80M0 24H80M0 56H80M0 72H80' stroke-opacity='.035'/%3E%3Cpath d='M40 0V80M0 40H80' stroke-opacity='.09'/%3E%3C/svg%3E");background-position:50% 0}
+.az:focus-visible{outline:3px solid #02795F;outline-offset:3px}
+.az>span{display:block;margin-inline:28px}
+.az .az-rolle{margin-top:28px;color:#43D0B1;font-size:17px;line-height:22px;font-weight:600}
+.az .az-wer{color:#CBD6E5;font-size:14px;line-height:20px;font-weight:500}
+.az .az-zahl{display:block;margin:10px 28px 0;font-size:52px;line-height:56px;font-weight:700;letter-spacing:-.05em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.az .az-was{font-size:15px;line-height:20px;font-weight:600}
+.az .az-satz{margin-top:12px;color:#CBD6E5;font-size:14px;line-height:20px;text-wrap:pretty}
+.az-weg{display:grid!important;gap:10px;margin-top:16px;font-size:14px;line-height:20px}
+.az-weg>span{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 2px;color:#B3C2D8}
+.az-weg b{color:#F4F7FB;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.az-weg .nach b{color:#81DFCB}
+.az-weg i{flex:0 0 100%;direction:ltr;height:4px;border-radius:9999px;background:rgba(244,247,251,.14);overflow:hidden}
+.az-weg i::before{content:"";display:block;width:var(--w);height:100%;border-radius:inherit;background:#F87171;transition:width .9s var(--ease) .1s}
+.az-weg .nach i::before{background:#43D0B1}
+.rg-platte>li.warte .az-weg i::before{width:0}
+.az-kurve{gap:4px}
+.az-kurve svg{display:block;width:100%;height:40px;direction:ltr;overflow:visible}
+.az-bild{position:absolute;z-index:-1;left:50%;bottom:var(--b,-100px);width:var(--g,300px);max-width:none;height:auto;transform:translateX(-50%);filter:drop-shadow(0 14px 18px rgba(8,22,44,.45))}
+.az-mehr{position:absolute;inset-inline-end:16px;bottom:16px;width:24px;height:24px;margin:0!important;border-radius:50%;background:#2F4F7F;color:#F4F7FB}
+.az-mehr svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+[dir=rtl] .az-mehr svg{transform:scaleX(-1)}
+[dir=rtl] .az .az-zahl{letter-spacing:-.03em}
+@media (hover:hover){.az:hover{box-shadow:2px 4px 16px rgba(0,0,0,.16)}}
+@media (max-width:380px){.az{height:520px}.az .az-zahl{font-size:46px}}
+@media (min-width:1240px) and (max-width:1339px){.az{height:520px}.az .az-zahl{font-size:46px}}
+@media (max-width:349px){.az>span{margin-inline:20px}.az .az-zahl{margin-inline:20px;font-size:42px}}
+@media (max-width:1239px){.v2-trio h2,.v2-karten.v2-trio .v2-unter{text-align:start;text-wrap:pretty;margin-inline:0}}
+@media (min-width:1240px){.v2-trio .wrap{max-width:1376px}.v2-trio .rg{margin:24px 0 0}.v2-trio .rg-lauf{overflow:visible}.v2-trio .rg-lauf>.rg-platte{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;width:auto;padding-bottom:52px}.v2-trio .rg-platte>li{width:auto;padding:0}.v2-trio .rg-leiste{justify-content:center}.v2-trio .rg-pfeile{display:none}}
+@media (prefers-reduced-motion:reduce){.az-weg i::before{transition:none}}
 </style><link href="https://www.medillion.de/" hreflang="de" rel="alternate"/><link href="https://www.medillion.de/ar/" hreflang="ar" rel="alternate"/><link href="https://www.medillion.de/" hreflang="x-default" rel="alternate"/></head>
 <body class="v2"><a class="skip button-sm" href="#start">Zum Inhalt</a><a class="v2-neu" href="befund.html"><b>NEU</b><span>Der Finanzbefund für Ärzte ist da:</span><u>Kostenfrei starten<svg aria-hidden="true" class="ph" focusable="false" viewbox="0 0 256 256"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"></path></svg></u></a><header class="v2-kopf"><a aria-label="Medillion, zur Startseite" class="v2-logo" href="#start"><img alt="Medillion" class="logo-quer" height="250" src="logo-medillion-dunkel.svg" width="955"/></a><nav aria-label="Hauptnavigation" class="v2-nav"><span aria-label="Sprache" class="v2-spr" role="group"><a aria-current="true" aria-label="Deutsch" href="index.html" hreflang="de" lang="de"><svg aria-hidden="true" focusable="false" preserveaspectratio="none" viewbox="0 0 5 3"><path d="M0 0h5v1H0z" fill="#000"></path><path d="M0 1h5v1H0z" fill="#DD0000"></path><path d="M0 2h5v1H0z" fill="#FFCE00"></path></svg></a><a aria-label="العربية" href="ar/index.html" hreflang="ar" lang="ar"><img alt="" height="16" src="flagge-ar.webp" width="24"/></a></span><a class="v2-nl" href="ueber-mich.html">Über mich</a></nav></header><main id="start"><section aria-labelledby="hero-h" class="hero v2-held2">
 <svg aria-hidden="true" class="hero-puls" focusable="false"><defs><lineargradient gradientunits="userSpaceOnUse" id="hp-licht" x1="0" x2="240" y1="0" y2="0"><stop offset="0" stop-color="#43D0B1" stop-opacity=".24"></stop><stop offset=".5" stop-color="#7FE0CA" stop-opacity=".5"></stop><stop offset=".9" stop-color="#BCF1E5"></stop><stop offset="1" stop-color="#43D0B1" stop-opacity=".24"></stop></lineargradient></defs><path class="hp-spur"></path></svg>
@@ -1705,13 +1734,13 @@ header .v2-spr a[aria-current="true"]>*,header .sprache a[aria-current="true"]>*
 </section><section aria-labelledby="aerzte-h" class="v2-karten v2-trio" data-reveal=""><div class="wrap">
 <h2 id="aerzte-h">4 Ärzte und ihre <span class="hl">echten Zahlen</span></h2>
 <p class="v2-unter">Die Zahlen kommen aus ihren Konzepten von 2026. Namen und Angaben zur Gesundheit lassen wir weg.</p>
-<ul class="trio">
-<li><a class="trio-tafel" href="faelle.html#fall-1"><img alt="" class="trio-bild" decoding="async" height="800" loading="lazy" sizes="(min-width:1024px) 270px, (min-width:640px) 270px, 45vw" src="fall-gefaess-400.webp" srcset="fall-gefaess-400.webp 400w, fall-gefaess-800.webp 800w" width="800"/><span class="trio-rolle">Chefarzt</span><span class="trio-wer">Vater des Gründers</span><strong class="trio-zahl">−78 €</strong><span class="trio-was">im Monat</span><span class="trio-weg"><span class="vor">vorher <b>324 €</b><i style="--w:100%"></i></span><span class="nach">nachher <b>246 €</b><i style="--w:76.1%"></i></span></span><span class="trio-satz">Die Leistung ist gleich oder besser.</span></a></li>
-<li><a class="trio-tafel" href="faelle.html#fall-2"><img alt="" class="trio-bild" decoding="async" height="800" loading="lazy" sizes="(min-width:1024px) 270px, (min-width:640px) 270px, 45vw" src="fall-zahn-400.webp" srcset="fall-zahn-400.webp 400w, fall-zahn-800.webp 800w" width="800"/><span class="trio-rolle">Zahnarzt</span><span class="trio-wer">Dr. M., eigene Praxis</span><strong class="trio-zahl">274.000 €</strong><span class="trio-was">kann er mit 67 haben</span><span class="trio-weg trio-kurve"><svg aria-hidden="true" focusable="false" preserveaspectratio="none" viewbox="0 0 200 60"><defs><lineargradient id="tk" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#43D0B1" stop-opacity=".75"></stop><stop offset="1" stop-color="#43D0B1" stop-opacity=".12"></stop></lineargradient></defs><path d="M0 60 L6.2 59.5 12.5 58.9 18.8 58.3 25 57.6 31.2 56.9 37.5 56.2 43.8 55.4 50 54.5 56.2 53.6 62.5 52.6 68.8 51.5 75 50.4 81.2 49.2 87.5 47.9 93.8 46.5 100 45 106.2 43.5 112.5 41.8 118.8 40 125 38 131.2 35.9 137.5 33.7 143.8 31.3 150 28.8 156.2 26.1 162.5 23.2 168.8 20.1 175 16.7 181.2 13.2 187.5 9.3 193.8 5.3 200 0.9 L200.0 43.5 L0.0 60Z" fill="url(#tk)"></path><path d="M0 60 L200 43.5 L200.0 60Z" fill="#8FB4E3"></path><path d="M0 60 L6.2 59.5 12.5 58.9 18.8 58.3 25 57.6 31.2 56.9 37.5 56.2 43.8 55.4 50 54.5 56.2 53.6 62.5 52.6 68.8 51.5 75 50.4 81.2 49.2 87.5 47.9 93.8 46.5 100 45 106.2 43.5 112.5 41.8 118.8 40 125 38 131.2 35.9 137.5 33.7 143.8 31.3 150 28.8 156.2 26.1 162.5 23.2 168.8 20.1 175 16.7 181.2 13.2 187.5 9.3 193.8 5.3 200 0.9" fill="none" stroke="#43D0B1" stroke-linecap="round" stroke-width="2.5" vector-effect="non-scaling-stroke"></path></svg><span class="ein">eingezahlt <b>76.800 €</b></span></span><span class="trio-satz">Er spart 200 € im Monat, gerechnet mit durchschnittlich 7 % Gewinn im Jahr.</span></a></li>
-<li><a class="trio-tafel" href="faelle.html#fall-3"><img alt="" class="trio-bild" decoding="async" height="800" loading="lazy" sizes="(min-width:1024px) 270px, (min-width:640px) 270px, 45vw" src="fall-chef-400.webp" srcset="fall-chef-400.webp 400w, fall-chef-800.webp 800w" width="800"/><span class="trio-rolle">Chefarzt</span><span class="trio-wer">Dr. B., Allgemeinchirurgie</span><strong class="trio-zahl">−175 €</strong><span class="trio-was">im Monat</span><span class="trio-weg"><span class="vor">vorher <b>536 €</b><i style="--w:100%"></i></span><span class="nach">nachher <b>361 €</b><i style="--w:67.4%"></i></span></span><span class="trio-satz">Die Leistung ist gleich oder besser.</span></a></li>
-<li><a class="trio-tafel" href="faelle.html#fall-4"><img alt="" class="trio-bild" decoding="async" height="800" loading="lazy" sizes="(min-width:1024px) 270px, (min-width:640px) 270px, 45vw" src="fall-ober-400.webp" srcset="fall-ober-400.webp 400w, fall-ober-800.webp 800w" width="800"/><span class="trio-rolle">Oberarzt</span><span class="trio-wer">Dr. E., Kardiologie</span><strong class="trio-zahl">5.000 €</strong><span class="trio-was">im Monat, falls er nicht mehr arbeiten kann</span><span class="trio-weg"><span class="vor">vorher <b>3.716 €</b><i style="--w:74.3%"></i></span><span class="nach">nachher <b>5.000 €</b><i style="--w:100%"></i></span></span><span class="trio-satz">Das Geld kommt bis 67. Vorher war mit 56 Schluss.</span></a></li>
-</ul>
-<a class="v2-knopf dunkel" href="faelle.html">Fälle ansehen</a>
+<div aria-label="Karten zum Wischen" class="rg" data-regal="" role="group"><div class="rg-lauf"><ul class="rg-platte">
+<li><a class="az" href="faelle.html#fall-1"><span class="az-rolle">Chefarzt</span><span class="az-wer">Vater des Gründers</span><strong class="az-zahl">−78 €</strong><span class="az-was">im Monat</span><span class="az-weg"><span class="vor">vorher <b>324 €</b><i style="--w:100%"></i></span><span class="nach">nachher <b>246 €</b><i style="--w:76.1%"></i></span></span><span class="az-satz">Die Leistung ist gleich oder besser.</span><span class="az-mehr"><svg aria-hidden="true" focusable="false" viewbox="0 0 36 36"><path d="M15.25 11.75 21.5 18l-6.25 6.25"></path></svg></span><img alt="" class="az-bild" decoding="async" height="800" loading="lazy" sizes="330px" src="fall-gefaess-400.webp" srcset="fall-gefaess-400.webp 400w, fall-gefaess-800.webp 800w" style="--g:330px;--b:-132px" width="800"/></a></li>
+<li><a class="az" href="faelle.html#fall-2"><span class="az-rolle">Zahnarzt</span><span class="az-wer">Dr. M., eigene Praxis</span><strong class="az-zahl">274.000 €</strong><span class="az-was">kann er mit 67 haben</span><span class="az-weg az-kurve"><svg aria-hidden="true" focusable="false" preserveaspectratio="none" viewbox="0 0 200 60"><defs><lineargradient id="tk" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#43D0B1" stop-opacity=".75"></stop><stop offset="1" stop-color="#43D0B1" stop-opacity=".12"></stop></lineargradient></defs><path d="M0 60 L6.2 59.5 12.5 58.9 18.8 58.3 25 57.6 31.2 56.9 37.5 56.2 43.8 55.4 50 54.5 56.2 53.6 62.5 52.6 68.8 51.5 75 50.4 81.2 49.2 87.5 47.9 93.8 46.5 100 45 106.2 43.5 112.5 41.8 118.8 40 125 38 131.2 35.9 137.5 33.7 143.8 31.3 150 28.8 156.2 26.1 162.5 23.2 168.8 20.1 175 16.7 181.2 13.2 187.5 9.3 193.8 5.3 200 0.9 L200.0 43.5 L0.0 60Z" fill="url(#tk)"></path><path d="M0 60 L200 43.5 L200.0 60Z" fill="#8FB4E3"></path><path d="M0 60 L6.2 59.5 12.5 58.9 18.8 58.3 25 57.6 31.2 56.9 37.5 56.2 43.8 55.4 50 54.5 56.2 53.6 62.5 52.6 68.8 51.5 75 50.4 81.2 49.2 87.5 47.9 93.8 46.5 100 45 106.2 43.5 112.5 41.8 118.8 40 125 38 131.2 35.9 137.5 33.7 143.8 31.3 150 28.8 156.2 26.1 162.5 23.2 168.8 20.1 175 16.7 181.2 13.2 187.5 9.3 193.8 5.3 200 0.9" fill="none" stroke="#43D0B1" stroke-linecap="round" stroke-width="2.5" vector-effect="non-scaling-stroke"></path></svg><span class="ein">eingezahlt <b>76.800 €</b></span></span><span class="az-satz">Er spart 200 € im Monat, gerechnet mit durchschnittlich 7 % Gewinn im Jahr.</span><span class="az-mehr"><svg aria-hidden="true" focusable="false" viewbox="0 0 36 36"><path d="M15.25 11.75 21.5 18l-6.25 6.25"></path></svg></span><img alt="" class="az-bild" decoding="async" height="800" loading="lazy" sizes="312px" src="fall-zahn-400.webp" srcset="fall-zahn-400.webp 400w, fall-zahn-800.webp 800w" style="--g:312px;--b:-92px" width="800"/></a></li>
+<li><a class="az" href="faelle.html#fall-3"><span class="az-rolle">Chefarzt</span><span class="az-wer">Dr. B., Allgemeinchirurgie</span><strong class="az-zahl">−175 €</strong><span class="az-was">im Monat</span><span class="az-weg"><span class="vor">vorher <b>536 €</b><i style="--w:100%"></i></span><span class="nach">nachher <b>361 €</b><i style="--w:67.4%"></i></span></span><span class="az-satz">Die Leistung ist gleich oder besser.</span><span class="az-mehr"><svg aria-hidden="true" focusable="false" viewbox="0 0 36 36"><path d="M15.25 11.75 21.5 18l-6.25 6.25"></path></svg></span><img alt="" class="az-bild" decoding="async" height="800" loading="lazy" sizes="290px" src="fall-chef-400.webp" srcset="fall-chef-400.webp 400w, fall-chef-800.webp 800w" style="--g:290px;--b:-96px" width="800"/></a></li>
+<li><a class="az" href="faelle.html#fall-4"><span class="az-rolle">Oberarzt</span><span class="az-wer">Dr. E., Kardiologie</span><strong class="az-zahl">5.000 €</strong><span class="az-was">im Monat, falls er nicht mehr arbeiten kann</span><span class="az-weg"><span class="vor">vorher <b>3.716 €</b><i style="--w:74.3%"></i></span><span class="nach">nachher <b>5.000 €</b><i style="--w:100%"></i></span></span><span class="az-satz">Das Geld kommt bis 67. Vorher war mit 56 Schluss.</span><span class="az-mehr"><svg aria-hidden="true" focusable="false" viewbox="0 0 36 36"><path d="M15.25 11.75 21.5 18l-6.25 6.25"></path></svg></span><img alt="" class="az-bild" decoding="async" height="800" loading="lazy" sizes="312px" src="fall-ober-400.webp" srcset="fall-ober-400.webp 400w, fall-ober-800.webp 800w" style="--g:312px;--b:-130px" width="800"/></a></li>
+</ul></div><div class="rg-leiste"><a class="v2-knopf dunkel" href="faelle.html">Fälle ansehen</a><span class="rg-pfeile" hidden=""><button aria-label="Vorherige Karte" class="rg-zurueck" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 36 36"><path d="M15.25 11.75 21.5 18l-6.25 6.25"></path></svg></button><button aria-label="Nächste Karte" class="rg-weiter" type="button"><svg aria-hidden="true" focusable="false" viewbox="0 0 36 36"><path d="M15.25 11.75 21.5 18l-6.25 6.25"></path></svg></button></span></div></div>
+
 </div></section><section aria-labelledby="faq-h" class="v2-faq" data-reveal=""><h2 id="faq-h">Ihre Fragen</h2><div class="qa"><details><summary class="title-2"><span>Was ist die Finanzsprechstunde?</span><svg aria-hidden="true" class="ph" focusable="false" viewbox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></summary><p class="body-3 muted">Wir reden 30 Minuten auf Arabisch oder Deutsch über Ihre finanzielle Situation. Wir schauen, wo Sie Kosten sparen, Geld anlegen und für sich und Ihre Familie vorsorgen können. Befund, Sprechstunde und Umsetzung sind für Sie komplett kostenfrei. Schließen Sie später einen Vertrag ab, bezahlt uns der Versicherer. Eines versprechen wir: Im ersten Termin wird niemals etwas unterschrieben.</p></details><details><summary class="title-2"><span>Wie buche ich einen Termin?</span><svg aria-hidden="true" class="ph" focusable="false" viewbox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></summary><p class="body-3 muted">Öffnen Sie <a href="termin.html#buchen">unseren Kalender</a> und wählen Sie eine freie Zeit. Wir betreuen höchstens 8 neue Ärzte im Monat, damit wir uns für jeden genug Zeit nehmen und ihn individuell beraten können.</p></details><details><summary class="title-2"><span>Für wen ist die Finanzsprechstunde gedacht?</span><svg aria-hidden="true" class="ph" focusable="false" viewbox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></summary><p class="body-3 muted">Für Oberärzte, Chefärzte und Ärzte mit eigener Praxis. Sie sind Assistenzarzt oder Facharzt? Starten Sie mit dem kostenfreien Finanzbefund.</p></details><details><summary class="title-2"><span>Wer berät mich?</span><svg aria-hidden="true" class="ph" focusable="false" viewbox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path></svg></summary><p class="body-3 muted">Yazan Omran, der Gründer von Medillion. Er kommt aus Latakia in Syrien und spricht Arabisch und Deutsch als Muttersprache.</p></details></div></section><section aria-labelledby="gr-h" class="v2-gruender" data-reveal=""><h2 id="gr-h">Unser <span class="hl">Gründer</span></h2>
 <figure><img alt="Yazan Omran mit seinem Vater" decoding="async" height="867" loading="lazy" src="vater-quer.webp" width="1300"/><figcaption>Gründer Yazan Omran mit seinem Vater Dr. med. Safwan Omran, Chefarzt für Gefäßchirurgie</figcaption></figure>
 <p>Yazan Omran berät Ärzte in ganz Deutschland. Sein erster Kunde war sein Vater, ein Chefarzt. Falsche Beratung hatte ihn über 10.000 € gekostet. Deshalb hat Yazan Medillion gegründet.</p>
@@ -2003,4 +2032,37 @@ new IntersectionObserver(function(e){
 },{threshold:.3}).observe(kreis);
 })();
 </script>
-</body></html>
+<script>
+/* Regal: Wischen macht der Browser selbst, die Pfeile schieben eine Karte weiter (0,5 s, Kurve „ease“) */
+(function(){
+var ruhig=matchMedia('(prefers-reduced-motion: reduce)').matches;
+[].forEach.call(document.querySelectorAll('[data-regal]'),function(r){
+ var lauf=r.querySelector('.rg-lauf'),platte=lauf.firstElementChild,karten=[].slice.call(platte.children),pfeile=r.querySelector('.rg-pfeile'),
+  zurueck=r.querySelector('.rg-zurueck'),weiter=r.querySelector('.rg-weiter'),rtl=getComputedStyle(r).direction==='rtl',vz=rtl?-1:1,ziel=null,uhr=0,bild=0;
+ function ende(){return lauf.scrollWidth-lauf.clientWidth}
+ function ort(){return Math.abs(lauf.scrollLeft)}
+ function stellen(){var l=lauf.getBoundingClientRect(),s=ort(),m=ende(),p=karten.map(function(k){var b=k.getBoundingClientRect();return (rtl?l.right-b.right:b.left-l.left)+s}).filter(function(x){return x<m-1});p.push(m);return p}
+ function naechste(p,s){return p.reduce(function(b,x,i){return Math.abs(x-s)<Math.abs(p[b]-s)?i:b},0)}
+ function knoepfe(i,n){pfeile.hidden=ende()<2;zurueck.disabled=i<1;weiter.disabled=i>=n-1}
+ function stand(){if(ziel!==null)return;var p=stellen();knoepfe(naechste(p,ort()),p.length)}
+ function fertig(){if(ziel===null)return;var z=ziel;ziel=null;clearTimeout(uhr);platte.classList.remove('rg-faehrt');platte.style.transform='';lauf.scrollLeft=z*vz;lauf.style.overflowX='';lauf.style.scrollSnapType='';stand()}
+ function schieben(schritt){
+  if(ziel!==null)return;
+  var p=stellen(),s=ort(),i=Math.min(Math.max(naechste(p,s)+schritt,0),p.length-1),weg=s-p[i];
+  if(Math.abs(weg)<1)return;
+  knoepfe(i,p.length);ziel=p[i];
+  if(ruhig){fertig();return}
+  lauf.style.overflowX='hidden';lauf.style.scrollSnapType='none';
+  platte.classList.add('rg-faehrt');platte.style.transform='translateX('+weg*vz+'px)';uhr=setTimeout(fertig,700)
+ }
+ platte.addEventListener('transitionend',function(e){if(e.target===platte&&e.propertyName==='transform')fertig()});
+ zurueck.addEventListener('click',function(){schieben(-1)});weiter.addEventListener('click',function(){schieben(1)});
+ lauf.addEventListener('scroll',function(){if(!bild)bild=requestAnimationFrame(function(){bild=0;stand()})},{passive:true});
+ addEventListener('resize',function(){fertig();stand()});addEventListener('load',stand);stand();
+ /* Balken und Linien laufen einmal, sobald die Karte ins Bild kommt */
+ if(!ruhig&&'IntersectionObserver' in window&&r.getBoundingClientRect().top>innerHeight*.8){
+  var b=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){b.unobserve(x.target);requestAnimationFrame(function(){x.target.classList.remove('warte')})}})},{threshold:.12});
+  karten.forEach(function(k){k.classList.add('warte');b.observe(k)})
+ }
+})})();
+</script></body></html>
