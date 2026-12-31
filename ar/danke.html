@@ -1610,6 +1610,11 @@ html[lang="ar"] .hero .lead{text-wrap:balance}
 [data-v2-slot],.v2-slot,.leer-aus{display:none!important}
 .v2-karten-grid>li:last-child{grid-column:1/-1}
 @media (min-width:1024px){.v2-karten-grid{grid-template-columns:repeat(3,minmax(0,1fr));max-width:900px;margin-inline:auto}.v2-karten-grid>li:last-child{grid-column:auto}}
+
+/* 31.12.2026: Logo auf jeder Seite genau in der Mitte, Sprachwahl immer rechts */
+.v2-kopf.v2-kopf-mitte{display:grid;grid-template-columns:1fr auto 1fr;gap:8px}
+.v2-kopf.v2-kopf-mitte .v2-logo{grid-column:2;grid-row:1}
+.v2-kopf.v2-kopf-mitte .v2-spr{grid-column:3;grid-row:1;justify-self:end}
 </style></head>
 <body class="v2"><a class="skip button-sm" href="#start">انتقل إلى المحتوى</a><header class="v2-kopf v2-kopf-mitte"><a aria-label="Medillion، إلى الصفحة الرئيسية" class="v2-logo" href="index.html"><img alt="Medillion" class="logo-quer" height="250" src="../logo-medillion-dunkel.svg" width="955"/></a><span aria-label="اللغة" class="v2-spr" role="group"><a href="../danke.html" hreflang="de" lang="de">DE</a><i aria-hidden="true"></i><a aria-current="true" href="danke.html" hreflang="ar" lang="ar">عربي</a></span></header><main id="start"><section aria-labelledby="d-h" class="v2-o">
 <p class="v2-haken-zeile" data-v2-best="">وصلنا طلبك، وتقييمك المالي في طريقه إلى بريدك الإلكتروني</p>

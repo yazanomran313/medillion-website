@@ -906,6 +906,15 @@ html[lang="ar"] .hero .lead{text-wrap:balance}
 [data-v2-slot],.v2-slot,.leer-aus{display:none!important}
 .v2-karten-grid>li:last-child{grid-column:1/-1}
 @media (min-width:1024px){.v2-karten-grid{grid-template-columns:repeat(3,minmax(0,1fr));max-width:900px;margin-inline:auto}.v2-karten-grid>li:last-child{grid-column:auto}}
+
+/* 31.12.2026: Logo auf jeder Seite genau in der Mitte, Sprachwahl immer rechts */
+.top .top-in{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;max-width:none;padding:0 16px}
+.top .top-in .marke{grid-column:2;grid-row:1;margin:0;padding:0}
+.top .top-in .logo-quer{display:block;width:auto;height:36px}
+.top .top-in .sprache{grid-column:3;grid-row:1;justify-self:end;position:static;transform:none;gap:8px}
+.top .top-in .sprache a{min-width:0;padding:0;opacity:1;color:#CBD6E5}
+.top .top-in .sprache a[aria-current="true"]{color:#43D0B1}
+@media (min-width:640px){.top .top-in{padding:0 24px}.top .top-in .logo-quer{height:40px}}
 </style></head>
 <body>
 <a class="skip button-sm" href="#start">انتقل إلى المحتوى</a>
