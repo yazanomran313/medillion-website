@@ -1667,6 +1667,56 @@ html[lang="ar"] .hero .lead{text-wrap:balance}
 @media (hover:hover){.trio-tafel:hover{transform:translateY(-6px);box-shadow:0 32px 56px -24px rgba(15,38,72,.8)}.trio-tafel:hover .trio-bild{transform:translateY(-6px) scale(1.04)}}
 @media (prefers-reduced-motion:reduce){.trio-tafel,.trio-bild,.trio-weg i::before{transition:none}.trio-tafel:hover,.trio-tafel:hover .trio-bild{transform:none}}
 html[dir="rtl"] .trio-zahl{letter-spacing:-.03em}
+
+/* 31.12.2026: Bausteine-Kreis statt Bild des Musterbefunds */
+.v2-werkzeug.bk{--s:min(100vw - 16px,400px);--hw:calc(var(--s)*.25);--kw:calc(var(--s)*.372);overflow:hidden;overflow:clip}
+.v2-werkzeug.bk h2{max-width:none;margin:16px auto 20px;font-size:clamp(29px,4vw,44px);line-height:1.12;letter-spacing:-.03em;text-wrap:balance}
+:lang(ar) .v2-werkzeug.bk h2{letter-spacing:0;line-height:1.35}
+.bk-feld{position:relative;max-width:1240px;margin:0 auto}
+.bk-kreis{position:relative;height:calc(var(--s)*1.05)}
+.bk-netz{position:absolute;left:50%;top:50%;width:var(--s);height:var(--s);transform:translate(-50%,-50%);transition:opacity .7s .7s}
+.bk-netz line{stroke:rgba(203,214,229,.28);stroke-width:1;vector-effect:non-scaling-stroke}
+.bk-netz line.an{stroke:#43D0B1;stroke-width:1.5}
+.bk-b,.bk-k{position:absolute;display:grid;place-items:center;padding:0;border:0;background:none;text-align:center;-webkit-tap-highlight-color:transparent;transition:transform .8s cubic-bezier(.22,.7,.2,1),opacity .45s ease-out}
+.bk-b{width:var(--hw);height:calc(var(--hw)*1.1547);left:calc(50% + var(--x)*var(--s) - var(--hw)*.5);top:calc(50% + var(--y)*var(--s) - var(--hw)*.57735);color:#F4F7FB;font:700 clamp(12px,calc(var(--hw)*.128),17px)/1.2 var(--font);cursor:pointer;touch-action:manipulation;transition-delay:var(--w)}
+.bk-k{width:var(--kw);height:calc(var(--kw)*1.1547);left:calc(50% - var(--kw)*.5);top:calc(50% - var(--kw)*.57735);color:#16335F;text-decoration:none;z-index:1}
+.bk-f{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.bk-f path{fill:none;stroke:rgba(203,214,229,.5);stroke-width:1}
+.bk-f .bk-r{stroke:#43D0B1;stroke-width:2.6;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .3s}
+.bk-b.an .bk-r{stroke-dashoffset:0;transition:stroke-dashoffset .9s cubic-bezier(.4,0,.2,1)}
+.bk-i{position:absolute;inset:0;clip-path:polygon(50% .6%,99.4% 25.3%,99.4% 74.7%,50% 99.4%,.6% 74.7%,.6% 25.3%);background:#16335F;overflow:hidden}
+.v2-werkzeug.bk .bk-i img{width:100%;max-width:none;height:100%;margin:0;border-radius:0;box-shadow:none;object-fit:cover;filter:saturate(.9) brightness(.92);transition:transform 1.4s cubic-bezier(.22,.8,.24,1),filter .5s}
+.bk-i::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(15,38,72,0) 42%,rgba(15,38,72,.84) 70%)}
+.bk-b b{position:absolute;left:0;right:0;top:63%}
+.v2-werkzeug.bk .bk-b.an img,.v2-werkzeug.bk .bk-b:hover img{filter:brightness(1.08);transform:scale(1.12)}
+.bk-k .bk-f path{fill:#43D0B1;stroke:none;transition:fill .2s}
+.bk-k:hover .bk-f path{fill:#81DFCB}
+.bk-k span{position:relative}
+.bk-k b{display:block;font-weight:700;font-size:clamp(14px,calc(var(--kw)*.118),23px);line-height:1.2;letter-spacing:-.02em}
+.bk-k small{display:block;margin-top:6px;font-size:clamp(12.5px,calc(var(--kw)*.08),16px);line-height:1.35;font-weight:600}
+:lang(ar) .bk-b,:lang(ar) .bk-k{font-family:var(--ar)}
+:lang(ar) .bk-k b{letter-spacing:0;line-height:1.4}
+.bk-b:focus-visible,.bk-k:focus-visible{outline:0}
+.bk-b:focus-visible .bk-f path,.bk-k:focus-visible .bk-f path{stroke:#fff;stroke-width:3;stroke-dashoffset:0}
+.bk-text{max-width:440px;min-height:160px;margin:12px auto 0;transition:opacity .5s .45s}
+.bk-text strong{display:block;font-size:20px;line-height:1.35;font-weight:700;letter-spacing:-.02em;color:#fff}
+.bk-text p{margin:6px 0 0;font-size:16px;line-height:24px;color:#CBD6E5;text-wrap:pretty}
+:lang(ar) .bk-text strong{letter-spacing:0}
+:lang(ar) .bk-text p{line-height:28px}
+.bk-text.neu>*{animation:bkrein .3s ease-out}
+@keyframes bkrein{from{opacity:0}}
+.bk-zeiger{display:none}
+.bk.warte .bk-b{opacity:0;transform:translate3d(calc(var(--x)*var(--s)*-.42),calc(var(--y)*var(--s)*-.42),0) scale(.82)}
+.bk.warte .bk-netz,.bk.warte .bk-text{opacity:0}
+.bk.warte *{transition:none}
+@media (min-width:1100px){
+.v2-werkzeug.bk{--s:560px;--tw:min(310px,calc(50vw - var(--s)*.5 - 56px))}
+.bk-text{position:absolute;top:var(--ty,18px);left:calc(50% + var(--s)*.5 + 40px);width:var(--tw);margin:0;min-height:0;text-align:left;transform:translateY(-16px)}
+:lang(ar) .bk-text{text-align:right}
+.bk-text.links{left:auto;right:calc(50% + var(--s)*.5 + 40px);text-align:right}
+.bk-text strong{font-size:24px}.bk-text p{font-size:17px;line-height:26px}
+}
+@media (prefers-reduced-motion:reduce){.bk *{transition:none!important;animation:none!important}}
 </style></head>
 <body class="v2"><a class="skip button-sm" href="#start">انتقل إلى المحتوى</a><a class="v2-neu" href="befund.html"><b>جديد</b><span>التقييم المالي للأطباء متاح الآن:</span><u>ابدأ مجانًا<svg aria-hidden="true" class="ph" focusable="false" viewbox="0 0 256 256"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"></path></svg></u></a><header class="v2-kopf"><a aria-label="Medillion، إلى الصفحة الرئيسية" class="v2-logo" href="#start"><img alt="Medillion" class="logo-quer" height="250" src="../logo-medillion-dunkel.svg" width="955"/></a><nav aria-label="القائمة الرئيسية" class="v2-nav"><span aria-label="اللغة" class="v2-spr" role="group"><a href="../index.html" hreflang="de" lang="de">DE</a><i aria-hidden="true"></i><a aria-current="true" href="index.html" hreflang="ar" lang="ar">عربي</a></span><a class="v2-nl" href="ueber-mich.html">من أنا</a></nav></header><main id="start"><section aria-labelledby="hero-h" class="hero v2-held2">
 <svg aria-hidden="true" class="hero-puls" focusable="false"><defs><lineargradient gradientunits="userSpaceOnUse" id="hp-licht" x1="0" x2="240" y1="0" y2="0"><stop offset="0" stop-color="#43D0B1" stop-opacity=".24"></stop><stop offset=".5" stop-color="#7FE0CA" stop-opacity=".5"></stop><stop offset=".9" stop-color="#BCF1E5"></stop><stop offset="1" stop-color="#43D0B1" stop-opacity=".24"></stop></lineargradient></defs><path class="hp-spur"></path></svg>
@@ -1679,11 +1729,20 @@ html[dir="rtl"] .trio-zahl{letter-spacing:-.03em}
 <li><strong>25%</strong><span>أقساط أقل بعد تغيير العقود<sup><a aria-label="ملاحظة 2 في أسفل الصفحة" href="#hinweis-2" id="zahl-2">2</a></sup></span></li>
 <li><strong>مجانًا</strong><span>الاستشارة المالية</span></li>
 </ul>
-</section><section aria-labelledby="wz-h" class="v2-werkzeug" data-reveal="" id="selbsttest">
-<span class="v2-etikett">جديد</span>
-<a aria-hidden="true" class="v2-wz-bild" href="befund.html" tabindex="-1"><img alt="مثال على التقييم المالي: صفحتان مطبوعتان على طاولة، ببيانات افتراضية" decoding="async" height="1080" loading="lazy" src="../muster-befund-blaetter-ar.webp?v=2" width="1440"/></a>
-<h2 id="wz-h">التقييم المالي للأطباء</h2>
-<a class="v2-knopf breit gross" href="befund.html">ابدأ تقييم وضعك المالي</a>
+</section><section aria-labelledby="wz-h" class="v2-werkzeug bk" id="selbsttest">
+<span class="v2-etikett">التقييم المالي للأطباء</span>
+<h2 id="wz-h">اكتشف ما يعيق نمو ثروتك</h2>
+<div class="bk-feld"><div class="bk-kreis"><svg aria-hidden="true" class="bk-netz" viewBox="-50 -50 100 100"><line class="an" x1="0" y1="0" x2="0" y2="-37.5"/><line x1="0" y1="0" x2="26.52" y2="-26.52"/><line x1="0" y1="0" x2="37.5" y2="0"/><line x1="0" y1="0" x2="26.52" y2="26.52"/><line x1="0" y1="0" x2="0" y2="37.5"/><line x1="0" y1="0" x2="-26.52" y2="26.52"/><line x1="0" y1="0" x2="-37.5" y2="0"/><line x1="0" y1="0" x2="-26.52" y2="-26.52"/><line x1="0" y1="-37.5" x2="26.52" y2="-26.52"/><line x1="26.52" y1="-26.52" x2="37.5" y2="0"/><line x1="37.5" y1="0" x2="26.52" y2="26.52"/><line x1="26.52" y1="26.52" x2="0" y2="37.5"/><line x1="0" y1="37.5" x2="-26.52" y2="26.52"/><line x1="-26.52" y1="26.52" x2="-37.5" y2="0"/><line x1="-37.5" y1="0" x2="-26.52" y2="-26.52"/><line x1="-26.52" y1="-26.52" x2="0" y2="-37.5"/></svg>
+<button aria-pressed="true" class="bk-b an" data-t="تأمين دخلك" data-p="إذا لم تعد قادرًا على ممارسة مهنتك، ولم يكن لديك تأمين خاص ضد العجز المهني ⁦(BU)⁩، توقّف دخلك. وصندوق تقاعد الأطباء ⁦(Versorgungswerk)⁩ لا يدفع عادةً إلا إذا عجزت تمامًا عن أي عمل طبي." style="--x:0;--y:-0.375;--w:0ms" type="button"><span class="bk-i"><img alt="" decoding="async" height="416" loading="lazy" src="../bausteine/absicherung.webp" width="360"/></span><svg aria-hidden="true" class="bk-f" viewBox="0 0 100 115.47"><path d="M46.54 2.00Q50.00 0.00 53.46 2.00L96.54 26.87Q100.00 28.87 100.00 32.87L100.00 82.60Q100.00 86.60 96.54 88.60L53.46 113.47Q50.00 115.47 46.54 113.47L3.46 88.60Q0.00 86.60 0.00 82.60L0.00 32.87Q0.00 28.87 3.46 26.87Z"/><path class="bk-r" d="M46.54 2.00Q50.00 0.00 53.46 2.00L96.54 26.87Q100.00 28.87 100.00 32.87L100.00 82.60Q100.00 86.60 96.54 88.60L53.46 113.47Q50.00 115.47 46.54 113.47L3.46 88.60Q0.00 86.60 0.00 82.60L0.00 32.87Q0.00 28.87 3.46 26.87Z" pathLength="1"/></svg><b>الدخل</b></button>
+<button aria-pressed="false" class="bk-b" data-t="احمِ عائلتك" data-p="تأمين الحياة ⁦(Risikoleben)⁩ يجب أن يغطي الإيجار والقروض ومصاريف الأولاد." style="--x:0.2652;--y:-0.2652;--w:45ms" type="button"><span class="bk-i"><img alt="" decoding="async" height="416" loading="lazy" src="../bausteine/familie.webp" width="360"/></span><svg aria-hidden="true" class="bk-f" viewBox="0 0 100 115.47"><path d="M46.54 2.00Q50.00 0.00 53.46 2.00L96.54 26.87Q100.00 28.87 100.00 32.87L100.00 82.60Q100.00 86.60 96.54 88.60L53.46 113.47Q50.00 115.47 46.54 113.47L3.46 88.60Q0.00 86.60 0.00 82.60L0.00 32.87Q0.00 28.87 3.46 26.87Z"/><path class="bk-r" d="M46.54 2.00Q50.00 0.00 53.46 2.00L96.54 26.87Q100.00 28.87 100.00 32.87L100.00 82.60Q100.00 86.60 96.54 88.60L53.46 113.47Q50.00 115.47 46.54 113.47L3.46 88.60Q0.00 86.60 0.00 82.60L0.00 32.87Q0.00 28.87 3.46 26.87Z" pathLength="1"/></svg><b>العائلة</b></button>
+<button aria-pressed="false" class="bk-b" data-t="سدّ ثغرة المسؤولية المهنية" data-p="تأمين المستشفى لا يحميك إذا طالبك المستشفى نفسه بالتعويض بسبب إهمال جسيم. وتأمين مسؤولية مهنية باسمك يسدّ هذه الثغرة." style="--x:0.375;--y:0;--w:90ms" type="button"><span class="bk-i"><img alt="" decoding="async" height="416" loading="lazy" src="../bausteine/haftung.webp" width="360"/></span><svg aria-hidden="true" class="bk-f" viewBox="0 0 100 115.47"><path d="M46.54 2.00Q50.00 0.00 53.46 2.00L96.54 26.87Q100.00 28.87 100.00 32.87L100.00 82.60Q100.00 86.60 96.54 88.60L53.46 113.47Q50.00 115.47 46.54 113.47L3.46 88.60Q0.00 86.60 0.00 82.60L0.00 32.87Q0.00 28.87 3.46 26.87Z"/><path class="bk-r" d="M46.54 2.00Q50.00 0.00 53.46 2.00L96.54 26.87Q100.00 28.87 100.00 32.87L100.00 82.60Q100.00 86.60 96.54 88.60L53.46 113.47Q50.00 115.47 46.54 113.47L3.46 88.60Q0.00 86.60 0.00 82.60L0.00 32.87Q0.00 28.87 3.46 26.87Z" pathLength="1"/></svg><b>المسؤولية</b></button>
+<button aria-pressed="false" class="bk-b" data-t="افتتاح عيادتك" data-p="نساعدك من البداية، من التمويل مع مختصينا حتى تأمين العيادة." style="--x:0.2652;--y:0.2652;--w:135ms" type="button"><span class="bk-i"><img alt="" decoding="async" height="416" loading="lazy" src="../bausteine/praxis.webp" width="360"/></span><svg aria-hidden="true" class="bk-f" viewBox="0 0 100 115.47"><path d="M46.54 2.00Q50.00 0.00 53.46 2.00L96.54 26.87Q100.00 28.87 100.00 32.87L100.00 82.60Q100.00 86.60 96.54 88.60L53.46 113.47Q50.00 115.47 46.54 113.47L3.46 88.60Q0.00 86.60 0.00 82.60L0.00 32.87Q0.00 28.87 3.46 26.87Z"/><path class="bk-r" d="M46.54 2.00Q50.00 0.00 53.46 2.00L96.54 26.87Q100.00 28.87 100.00 32.87L100.00 82.60Q100.00 86.60 96.54 88.60L53.46 113.47Q50.00 115.47 46.54 113.47L3.46 88.60Q0.00 86.60 0.00 82.60L0.00 32.87Q0.00 28.87 3.46 26.87Z" pathLength="1"/></svg><b>العيادة</b></button>
+<button aria-pressed="false" class="bk-b" data-t="العقار والتمويل" data-p="شراء بيتك أو عقارك وتمويله، مع مختصينا في التمويل العقاري." style="--x:0;--y:0.375;--w:180ms" type="button"><span class="bk-i"><img alt="" decoding="async" height="416" loading="lazy" src="../bausteine/immobilien.webp" width="360"/></span><svg aria-hidden="true" class="bk-f" viewBox="0 0 100 115.47"><path d="M46.54 2.00Q50.00 0.00 53.46 2.00L96.54 26.87Q100.00 28.87 100.00 32.87L100.00 82.60Q100.00 86.60 96.54 88.60L53.46 113.47Q50.00 115.47 46.54 113.47L3.46 88.60Q0.00 86.60 0.00 82.60L0.00 32.87Q0.00 28.87 3.46 26.87Z"/><path class="bk-r" d="M46.54 2.00Q50.00 0.00 53.46 2.00L96.54 26.87Q100.00 28.87 100.00 32.87L100.00 82.60Q100.00 86.60 96.54 88.60L53.46 113.47Q50.00 115.47 46.54 113.47L3.46 88.60Q0.00 86.60 0.00 82.60L0.00 32.87Q0.00 28.87 3.46 26.87Z" pathLength="1"/></svg><b>العقار</b></button>
+<button aria-pressed="false" class="bk-b" data-t="دعم الدولة" data-p="التقاعد الأساسي ⁦(Basisrente)⁩ والتقاعد عن طريق جهة العمل ⁦(bAV)⁩ وغيرهما، بالتنسيق مع مستشارك الضريبي." style="--x:-0.2652;--y:0.2652;--w:225ms" type="button"><span class="bk-i"><img alt="" decoding="async" height="416" loading="lazy" src="../bausteine/steuern.webp" width="360"/></span><svg aria-hidden="true" class="bk-f" viewBox="0 0 100 115.47"><path d="M46.54 2.00Q50.00 0.00 53.46 2.00L96.54 26.87Q100.00 28.87 100.00 32.87L100.00 82.60Q100.00 86.60 96.54 88.60L53.46 113.47Q50.00 115.47 46.54 113.47L3.46 88.60Q0.00 86.60 0.00 82.60L0.00 32.87Q0.00 28.87 3.46 26.87Z"/><path class="bk-r" d="M46.54 2.00Q50.00 0.00 53.46 2.00L96.54 26.87Q100.00 28.87 100.00 32.87L100.00 82.60Q100.00 86.60 96.54 88.60L53.46 113.47Q50.00 115.47 46.54 113.47L3.46 88.60Q0.00 86.60 0.00 82.60L0.00 32.87Q0.00 28.87 3.46 26.87Z" pathLength="1"/></svg><b>الضرائب</b></button>
+<button aria-pressed="false" class="bk-b" data-t="بناء الثروة" data-p="المال النائم في الحساب يفقد من قيمته بسبب التضخم. ننصحك بتوفير 10 أو 15 أو 20% من صافي دخلك حسب مرحلتك المهنية، بتحويل تلقائي أول كل شهر. ووزّع استثماراتك، فلا تضع كل البيض في سلة واحدة." style="--x:-0.375;--y:0;--w:270ms" type="button"><span class="bk-i"><img alt="" decoding="async" height="416" loading="lazy" src="../bausteine/investment.webp" width="360"/></span><svg aria-hidden="true" class="bk-f" viewBox="0 0 100 115.47"><path d="M46.54 2.00Q50.00 0.00 53.46 2.00L96.54 26.87Q100.00 28.87 100.00 32.87L100.00 82.60Q100.00 86.60 96.54 88.60L53.46 113.47Q50.00 115.47 46.54 113.47L3.46 88.60Q0.00 86.60 0.00 82.60L0.00 32.87Q0.00 28.87 3.46 26.87Z"/><path class="bk-r" d="M46.54 2.00Q50.00 0.00 53.46 2.00L96.54 26.87Q100.00 28.87 100.00 32.87L100.00 82.60Q100.00 86.60 96.54 88.60L53.46 113.47Q50.00 115.47 46.54 113.47L3.46 88.60Q0.00 86.60 0.00 82.60L0.00 32.87Q0.00 28.87 3.46 26.87Z" pathLength="1"/></svg><b>الاستثمار</b></button>
+<button aria-pressed="false" class="bk-b" data-t="التخطيط للتقاعد" data-p="الهدف أن يبقى لك بعد التقاعد 70% على الأقل من صافي دخلك: من صندوق تقاعد الأطباء، ومن التقاعد التكميلي ⁦(Zusatzversorgung)⁩، ومن ثروتك الخاصة." style="--x:-0.2652;--y:-0.2652;--w:315ms" type="button"><span class="bk-i"><img alt="" decoding="async" height="416" loading="lazy" src="../bausteine/ruhestand.webp" width="360"/></span><svg aria-hidden="true" class="bk-f" viewBox="0 0 100 115.47"><path d="M46.54 2.00Q50.00 0.00 53.46 2.00L96.54 26.87Q100.00 28.87 100.00 32.87L100.00 82.60Q100.00 86.60 96.54 88.60L53.46 113.47Q50.00 115.47 46.54 113.47L3.46 88.60Q0.00 86.60 0.00 82.60L0.00 32.87Q0.00 28.87 3.46 26.87Z"/><path class="bk-r" d="M46.54 2.00Q50.00 0.00 53.46 2.00L96.54 26.87Q100.00 28.87 100.00 32.87L100.00 82.60Q100.00 86.60 96.54 88.60L53.46 113.47Q50.00 115.47 46.54 113.47L3.46 88.60Q0.00 86.60 0.00 82.60L0.00 32.87Q0.00 28.87 3.46 26.87Z" pathLength="1"/></svg><b>التقاعد</b></button>
+<a class="bk-k" href="befund.html"><svg aria-hidden="true" class="bk-f" viewBox="0 0 100 115.47"><path d="M46.54 2.00Q50.00 0.00 53.46 2.00L96.54 26.87Q100.00 28.87 100.00 32.87L100.00 82.60Q100.00 86.60 96.54 88.60L53.46 113.47Q50.00 115.47 46.54 113.47L3.46 88.60Q0.00 86.60 0.00 82.60L0.00 32.87Q0.00 28.87 3.46 26.87Z"/></svg><span><b>ابدأ تقييم<br/>وضعك المالي</b><small>مجاني<br/>خلال دقيقتين</small></span></a></div>
+<div class="bk-text"><strong>تأمين دخلك</strong><p>إذا لم تعد قادرًا على ممارسة مهنتك، ولم يكن لديك تأمين خاص ضد العجز المهني ⁦(BU)⁩، توقّف دخلك. وصندوق تقاعد الأطباء ⁦(Versorgungswerk)⁩ لا يدفع عادةً إلا إذا عجزت تمامًا عن أي عمل طبي.</p></div></div>
 </section><section aria-labelledby="aerzte-h" class="v2-karten v2-trio" data-reveal=""><div class="wrap">
 <h2 id="aerzte-h">4 أطباء <span class="hl">وأرقامهم الحقيقية</span></h2>
 <p class="v2-unter">أرقام من خطط حقيقية لعام 2026، من دون أسماء ولا معلومات صحية.</p>
@@ -1996,4 +2055,47 @@ html[dir="rtl"] .trio-zahl{letter-spacing:-.03em}
     }
   }
 })();
-</script></body></html>
+</script><script>
+/* Bausteine-Kreis: öffnet sich einmal aus der Mitte, danach wechselt die Auswahl alle 7 Sekunden, bis jemand ihn berührt */
+(function(){
+var bk=document.querySelector('.bk');if(!bk)return;
+var b=[].slice.call(bk.querySelectorAll('.bk-b')),l=bk.querySelectorAll('.bk-netz line'),kreis=bk.querySelector('.bk-kreis'),feld=bk.querySelector('.bk-feld'),knopf=bk.querySelector('.bk-k'),t=bk.querySelector('.bk-text'),n=0,fest=false,uhr=0;
+var ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function lage(){
+ /* Kreismitte auf eine Linie des EKG-Papiers legen (Linien alle 16 px, erste bei 8) */
+ feld.style.paddingTop='0px';var r=kreis.getBoundingClientRect(),m=r.top+scrollY+r.height/2;feld.style.paddingTop=(((8-m)%16)+16)%16+'px';
+ var x=parseFloat(b[n].style.getPropertyValue('--x')),y=parseFloat(b[n].style.getPropertyValue('--y')),s=r.height/1.05;
+ t.classList.toggle('links',x<-.01);
+ var o=parseFloat(feld.style.paddingTop);
+ t.style.setProperty('--ty',Math.max(18,Math.min(o+r.height/2+y*s,o+r.height-t.offsetHeight+10))+'px');
+}
+/* Platz für den längsten Text frei halten, damit die Seite beim Wechsel nicht springt */
+function platz(){
+ t.style.minHeight='';if(innerWidth<1100){var k=t.cloneNode(true),h=0;k.style.cssText='position:absolute;left:0;right:0;visibility:hidden;min-height:0';k.className='bk-text';feld.appendChild(k);
+ b.forEach(function(e){k.children[0].textContent=e.dataset.t;k.children[1].textContent=e.dataset.p;h=Math.max(h,k.offsetHeight)});feld.removeChild(k);t.style.minHeight=h+'px'}
+ lage();
+}
+function waehle(i){
+ if(i===n)return;n=i;
+ b.forEach(function(e,j){e.classList.toggle('an',j===i);e.setAttribute('aria-pressed',j===i);l[j].classList.toggle('an',j===i)});
+ t.children[0].textContent=b[i].dataset.t;t.children[1].textContent=b[i].dataset.p;
+ t.classList.remove('neu');void t.offsetWidth;t.classList.add('neu');lage();
+}
+function halt(){fest=true;clearInterval(uhr);t.setAttribute('aria-live','polite')}
+b.forEach(function(e,i){
+ e.addEventListener('click',function(){halt();waehle(i)});e.addEventListener('focus',function(){halt();waehle(i)});
+ e.addEventListener('pointerenter',function(v){if(v.pointerType==='mouse'){halt();waehle(i)}});
+});
+knopf.addEventListener('pointerenter',halt);knopf.addEventListener('focus',halt);
+platz();addEventListener('resize',platz);addEventListener('load',platz);if('ResizeObserver' in window)new ResizeObserver(lage).observe(document.body);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(platz);
+if(ruhig||!('IntersectionObserver' in window))return;
+bk.classList.add('warte');
+new IntersectionObserver(function(e){
+ clearInterval(uhr);if(!e[0].isIntersecting)return;
+ if(bk.classList.contains('warte')){lage();void bk.offsetWidth;bk.classList.remove('warte')}
+ if(!fest)uhr=setInterval(function(){if(!document.hidden)waehle((n+1)%b.length)},7000);
+},{threshold:.3}).observe(kreis);
+})();
+</script>
+</body></html>
